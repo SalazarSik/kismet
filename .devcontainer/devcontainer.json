@@ -1,0 +1,12 @@
+{
+  "name": "Kısmet",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22-bookworm",
+  "postCreateCommand": "npm run setup",
+  "portsAttributes": {
+    "4173": {
+      "label": "Kısmet · Önizleme",
+      "onAutoForward": "notify",
+      "requireLocalPort": false
+    }
+  }
+}

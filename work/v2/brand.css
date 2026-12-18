@@ -1,0 +1,90 @@
+/* The painting sits behind the title as one uninterrupted scene on phones. */
+:root{--lapis:#1048b6;--inkSea:#061d55;--saffron:#ffc543;--foam:#fffbea;--turquoise:#35e1ef}
+body.lobby{background:#061d55}
+body.lobby #port{height:100dvh;min-height:0;background:linear-gradient(160deg,#1264ce,#061943 83%)}
+#port #harbour{height:auto;inset:0;z-index:-1;background:#0b3891}
+#harbour:before,body:has(.schoolSheet[open])::before{content:"";position:absolute;inset:0;background:url(BOSPHORUS) center/100% 100% no-repeat}
+#harbour:after{background:linear-gradient(#03194828,transparent 48%,transparent 69%,#00174880 84%,#041537d9)}
+#port #welcome{height:100%;min-height:0;padding:max(8px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-left)) max(9px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-right));justify-content:space-between}
+#port .seaIcon{background:#08296280;border:1px solid #c2eeff82;box-shadow:inset 0 1px #fff1;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#port .soundbar,#port .installbar{z-index:1}
+#port .installbar button{border-radius:24px}
+#port .library{white-space:nowrap}
+@media(min-height:720px) and (max-aspect-ratio:63/100){#port .kLockup{margin-top:max(calc(58px - env(safe-area-inset-top)),4.2dvh)}}
+.lobby .amulet,.kLockup img{display:block;pointer-events:none}
+.kLockup{display:flex;align-items:center;flex-direction:column;width:min(90vw,44dvh,480px);margin-top:max(calc(57px - env(safe-area-inset-top)),6.3dvh);position:relative;text-align:center}
+.kLockup .amulet{height:auto;width:min(32%,13.5dvh);aspect-ratio:1;filter:drop-shadow(0 5px 7px #03196966)}
+.kLockup h1{margin:-3.9% 0 0;width:100%;filter:drop-shadow(0 .45dvh 0 #00132c33)}
+.kLockup h1 img{width:100%;height:auto}
+.kLockup p{font-size:clamp(16px,min(5.05vw,2.66dvh),26px);font-weight:900;color:#fff9e3;letter-spacing:-.35px;line-height:1.3;margin:1.4% 0 0;text-shadow:0 2px 3px #092d6acd,0 1px 12px #224499}
+.kLockup>span{letter-spacing:.34em;text-indent:.34em;font-size:clamp(10px,1.36dvh,15px);display:flex;align-items:center;gap:10px;font-weight:1000;color:white;text-shadow:0 1px 3px #103064b8;margin-top:3.7%}
+.kLockup>span:before,.kLockup>span:after{content:"";width:27px;height:2px;background:linear-gradient(90deg,transparent,#ffe295)}
+.kLockup>span:after{transform:scaleX(-1)}
+#port .landing{gap:clamp(8px,1.4dvh,14px);width:min(100%,370px);grid-template-columns:1fr;grid-auto-flow:row}
+#port .landing.continuing:has(.newLife){grid-template-columns:1fr 1.26fr}
+#port .resume,#port .menuFoot{grid-column:1/-1}
+#port .resume .fill{min-width:0}
+#port .sail{min-width:0;border-radius:18px;background:linear-gradient(#ffe79a,#ffc64d 86%);color:#142a50;border:1px solid #ffeac0;box-shadow:inset 0 2px #fffa,0 4px #c37229,0 8px 14px #00133b66;min-height:clamp(46px,6.9dvh,62px);padding:6px 12px;font-weight:1000;gap:8px}
+#port .sail.frosted{font-weight:900;background:#072661cf;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fffbea;border:1px solid #8ccdfaaa;box-shadow:inset 0 1px #ffffff26,0 3px #00123e99;min-height:clamp(42px,6.2dvh,56px)}
+#port .continuing:has(.newLife) .frosted{gap:6px;font-size:clamp(13px,3.85vw,16px);padding:5px}
+#port .continuing .frosted svg{width:18px;height:18px}
+#port .counter{color:#d7edff;background:#538fdf40;padding:3px 8px;letter-spacing:0;font-size:.85em;white-space:nowrap}
+#port .bare{color:#f6fcff;min-height:40px;text-shadow:0 1px 4px #071945}
+#port .landing .menuFoot{gap:24px;line-height:1.15}
+#port .landing .news{background:var(--foam);color:var(--inkSea);font-size:13px;gap:4px;padding:0 10px;min-height:39px}
+#port.arriving .landing,body.arriving :is(.landing,.installbar,.soundbar){opacity:0;visibility:hidden}
+.nightSky{position:absolute;inset:0;pointer-events:none}
+.twinkle{display:block;position:absolute;background:#fffde2;aspect-ratio:1;clip-path:polygon(50% 0%,62% 37%,100% 50%,62% 63%,50% 100%,38% 63%,0 50%,38% 37%);animation:luckyStar 3.3s ease-in-out infinite alternate}
+.arriving .kLockup .amulet{animation:beadIn .78s cubic-bezier(.2,.75,.31,1.28) both}
+.arriving .kLockup h1{animation:titleIn .65s .23s both}
+.arriving .kLockup :is(p,span){animation:titleIn .55s .62s both}
+@keyframes luckyStar{0%,15%{opacity:.24;transform:scale(.5)}80%,100%{opacity:1;transform:scale(1.2)}}
+@keyframes beadIn{from{opacity:0;transform:translateY(-18%) scale(.5) rotate(-28deg)}}
+@keyframes titleIn{from{opacity:0;transform:translateY(14%) scale(.92)}}
+@media(max-height:700px){
+ #port #welcome{padding-bottom:max(3px,env(safe-area-inset-bottom))}
+ #port .sail{min-height:42px;font-size:16px;padding:4px 10px;border-radius:14px}
+ #port .sail.frosted{min-height:40px;font-size:15px}
+ #port .menuFoot .bare{font-size:13px;min-height:36px}
+ #port .landing{gap:8px}
+ .kLockup{width:min(85vw,43dvh);margin-top:max(47px,6dvh)}
+ .kLockup .amulet{width:26%}
+ .kLockup>span{margin-top:2%}
+ #port .seaIcon{height:38px;min-width:38px}
+}
+@media(min-aspect-ratio:63/100) and (max-aspect-ratio:99/100){
+ #harbour:before{background-size:100% auto;background-position:50% 65%}
+ #port #harbour:after{background:linear-gradient(#0e47aaad,transparent 44%,transparent 66%,#041537dc 98%)}
+}
+@media(min-aspect-ratio:1/1){
+ #port #harbour{width:54%;margin-left:auto;overflow:visible}
+ #port #harbour:before{background-size:cover;background-position:50% 67%}
+ #port #harbour:after{background:linear-gradient(to right,#0a2a74,transparent 21%)}
+ body.lobby #port{background:radial-gradient(ellipse at 19% 25%,#1766c9,transparent 40%),#0a2a74}
+ #port #welcome{width:46%;justify-content:center;gap:clamp(20px,9dvh,92px);padding-inline:24px}
+ #port .kLockup{margin:0;width:min(100%,46dvh,496px)}
+ #port .landing{margin:0}
+ #port .nightSky{left:-86%;right:100%}
+ #port .soundbar{right:18px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ #port #welcome{gap:4dvh;padding:6px 12px;width:50%}
+ #port #harbour{width:50%}
+ #port .kLockup{width:55dvh}
+ #port .kLockup>span{display:none}
+ #port .kLockup .amulet{width:30%}
+ #port .kLockup p{font-size:14px}
+ #port .installbar{left:auto;right:74px}
+ #port .landing{width:min(100%,315px)}
+ #port .continuing .frosted{font-size:13px!important}
+ #port .sail{min-height:38px}
+}
+.brandSignature{display:flex;align-items:center;gap:9px;background:linear-gradient(130deg,#1048b6,#061d55);padding:12px 14px;color:var(--foam);border-radius:16px}
+.brandSignature b{font-size:21px;line-height:1.1}
+.brandSignature small{color:#ffe9ad;font-weight:800;margin-top:1px}
+body #nav button.goSeason{color:#0c409c}
+body #nav button.goSeason>span{background:linear-gradient(#257ce8,#14369d);color:#ffe582;box-shadow:0 3px 12px #0b2e9255}
+body #map #filterBar button.active,#mapfoot button.location{background:var(--inkSea)}
+body .creator .steps .lit,body .creator .btn:not(.light),body .saves .btn:not(.light),body .eventSheet .btn:not(.light){background:var(--lapis)}
+body .creator .choice.selected{background:#eaf4ff;border-color:#2f62c1}
+body .creator .choice.selected .tags b{background:#d5e7ff;color:var(--inkSea)}

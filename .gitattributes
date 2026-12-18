@@ -1,0 +1,5 @@
+# Do not normalize file contents. The archived builds and updates are verified byte for byte.
+* -text
+*.png binary
+*.webp binary
+/work/v2/balance/next59/Kismet.html -diff

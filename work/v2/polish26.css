@@ -1,0 +1,18 @@
+nav .morLogo,nav .spLogo{width:25px;height:24px;font-size:14px;border-radius:6px;letter-spacing:-.7px}
+.marketTools,.jobFilters{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.marketTools button,.jobFilters button{min-height:36px;padding:6px 11px;font-size:13px;border-radius:12px;gap:5px;background:#edf2f5;color:#29455a;font-weight:850}
+.marketTools .priceSort{margin-left:auto;background:#fff3ba;color:#573e05}
+.jobFilters button{color:#5e506d;background:#e9e5f0}
+.jobFilters .active{color:white;background:#6224b3}
+.vacancy.openJob{border:1px solid #cbb2f4;background:white;box-shadow:inset 4px 0 #7a40c2}
+.openJob small{display:inline-block;background:#e0f5eb;color:#136855;font-weight:900;margin-top:6px;border-radius:8px;padding:3px 7px}
+.openJob>svg{color:#6224b3}
+.vacancy.closedJob{border-color:#dce1e6;background:#e9edf1;color:#506074}
+.closedJob small,.closedJob strong{color:#536477}
+.closedJob strong{font-weight:700}
+.rung.lockedRank,.rung.pastRank{background:#e5e8ee;color:#596573}
+.rung:not(.atRank) small,.rung:not(.atRank)>b{color:#536070}
+.rung:not(.atRank)>span{background:#d5dbe3;color:#526376}
+.rung.atRank>span{background:#6927b5;color:white}
+.rung.atRank small{color:#6024a2;font-weight:850}
+@media(max-width:355px){.marketTools button{padding-inline:7px;font-size:12px}.marketTools{gap:4px}.rung{font-size:13px}.rung>b{font-size:12px}}

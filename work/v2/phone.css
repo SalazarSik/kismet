@@ -1,0 +1,139 @@
+html,body{overscroll-behavior:none;touch-action:manipulation}
+button,a,input,textarea,dialog,#pane,.stack{touch-action:manipulation}
+dialog,.creator{overscroll-behavior:contain;overflow-x:hidden;overflow-y:auto}
+input[type=text],textarea,#name{font-size:max(16px,1em)}
+.spLogo,.morLogo{display:inline-grid;place-items:center;width:33px;height:33px;background:#ffdb00;color:#080800;font-size:18px;letter-spacing:-1px;line-height:1;font-weight:1000;border-radius:8px;flex:none}
+.morLogo{background:#6827ba;color:white}
+nav .spLogo{width:25px;height:24px;font-size:15px;border-radius:6px}
+.marketBanner .spLogo{box-shadow:0 0 0 1px #e6b400}
+.marketBanner .between{gap:3px;flex-wrap:wrap}
+.jobHero{background:#6024b6;color:white;padding:14px;border-radius:18px;display:grid;gap:12px}
+.jobHero strong{font-size:19px}
+.jobHero small,.jobHero .mtabs button{color:white}
+.jobHero .morLogo{background:white;color:#6024b6}
+.jobHero .mtabs{background:#4a168c}
+.jobHero .mtabs .active{background:white;color:#502091}
+.jobboard .stack{background:#f6f4fb;gap:9px}
+.vacancy{background:white;text-align:left;padding:13px 16px;border-radius:16px;border:1px solid #e1daed}
+.vacancy strong{display:block;font-size:14px;color:#632aa8;margin-top:6px}
+.vacancy small{font-size:13px}
+.ladder,.checklist{display:grid;gap:8px;padding:12px;border-radius:16px;background:#f4f1fb}
+.rung{display:flex;align-items:center;gap:8px;padding:7px;font-size:14px;border-radius:12px;background:white}
+.rung>span{display:grid;place-items:center;color:#6525ad;background:#eee5ff;border-radius:50%;width:24px;height:24px;font-weight:900}
+.rung>b{font-size:13px;color:#56218d}
+.rung small,.ladder>small,.checklist small{font-size:12px}
+.rung.atRank{outline:2px solid #8754cb}
+.checklist{background:#f4f7f9;font-size:14px}
+.checklist .row{align-items:baseline}
+.checklist svg{align-self:flex-start}
+#score{white-space:nowrap}
+@media(max-width:800px),(max-height:520px) and (max-width:1000px){
+ html,body{height:100%;overflow:hidden}
+ body{--space:7px;--dock:61px;--cut:env(safe-area-inset-bottom,0px);height:100dvh;min-height:0;padding:env(safe-area-inset-top,0px) 0 calc(var(--dock) + var(--cut) + var(--space));display:flex;flex-direction:column}
+ header{margin-bottom:var(--space);flex:none}
+ .top{height:46px}
+ .top nav{display:flex;position:fixed;align-items:center;justify-content:space-around;left:0;right:0;bottom:0;height:calc(var(--dock) + var(--cut));padding:3px 4px calc(3px + var(--cut));z-index:5;background:white;border-top:1px solid #dce5ed;gap:1px}
+ .top nav button{display:flex;flex-direction:column;gap:1px;width:19.5%;font-size:12px;line-height:1.25;padding:4px 0;min-height:44px}
+ nav button svg,nav .spLogo{width:23px;height:23px}
+ main.wrap{flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:var(--space);margin:0 auto}
+ .layout{min-height:0;grid-template-rows:auto minmax(0,1fr) auto;gap:var(--space)}
+ #profile{padding:8px 11px;row-gap:6px;min-width:0}
+ .who,.who .fill{min-width:0}
+ .who h2,.who .fill,.trail>span,#mail h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .who{gap:6px}
+ .who .portrait{max-height:44px;width:auto}
+ .cash{white-space:nowrap;padding-inline:7px}
+ .stats{gap:5px 15px}
+ #map:not(.big){aspect-ratio:auto;min-height:0;height:100%;width:100%;max-height:none;align-self:stretch}
+ #map{--filters:53px;container-type:size}
+ #filterBar{height:var(--filters)}
+ #map #scene,#map #labels{top:var(--filters);bottom:0;height:auto}
+ #map.big{overflow:hidden;inset:env(safe-area-inset-top,0px) 0 var(--cut);width:100%;height:auto;max-height:none;aspect-ratio:auto}
+ #map.big #scene,#map.big #labels{width:100%;height:calc(100% - var(--filters))}
+ #map.big .mapfoot{bottom:12px;position:absolute;left:10px;right:10px}
+ #period{padding:6px 12px;row-gap:0}
+ #period .btn{min-height:42px}
+ #mail,#pathway{margin:0;min-width:0}
+ #mail{padding:6px 10px;gap:8px}
+ #mail .fill{min-width:0}
+ #mail h3{display:block;line-height:1.32}
+ #mail .dot{display:inline-block;margin-right:6px}
+ #mail p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.25;margin:0}
+ #mail .mailimage svg{width:40px;height:40px}
+ .trail{padding:6px 11px}
+ @container (height < 300px){
+ #map .marker,#map .marker:not(:disabled):hover{font-size:12px;gap:2px;padding:4px 7px}
+ .pinIcons .caticon{height:16px;width:18px}
+ .mapfoot .location{display:none}
+ .mapfoot{justify-content:flex-end;bottom:3px;right:4px}
+ }
+ @container (height < 230px){
+ #map .marker,#map .marker:not(:disabled):hover{flex-direction:row;min-width:0;font-size:11px;gap:3px;padding:6px 4px;border-radius:10px}
+ .pinIcons .caticon:nth-child(2){display:none}
+ .mapfoot .square{min-height:25px;width:25px;height:25px}
+ }
+}
+@media(max-height:735px) and (max-width:800px){
+ body{--space:5px;--dock:55px}
+ .top{height:40px}
+ #profile{padding:6px 9px;row-gap:4px}
+ .stats{gap:4px 10px}
+ #period{padding:4px 9px}
+ #mail p{-webkit-line-clamp:1}
+ #map{--filters:44px}
+ .caticon{width:23px;height:22px}
+ .trail{padding-block:4px}
+}
+@media(max-height:635px) and (max-width:800px){
+ body{--space:4px;--dock:51px}
+ #mail p,#mail .mailimage,.cash svg{display:none}
+ #mail{padding:3px 10px}
+ #profile .who .portrait{max-height:36px}
+ #profile .stat{font-size:11px}
+ #profile .meter{height:4px}
+ #profile .stats{row-gap:2px}
+ #pathway .trail{padding:3px 10px}
+ .trail .meter{display:none}
+ #period .date{font-size:13px}
+ .energyLink{font-size:12px}
+}
+@media(orientation:landscape) and (max-height:520px) and (max-width:1000px){
+ body{--space:4px;--dock:48px;padding-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px)}
+ .top{height:37px}
+ .wrap{width:98%;max-width:none}
+ main.wrap{grid-template-columns:minmax(226px,36%) 1fr;grid-template-rows:1fr auto auto auto;grid-template-areas:"profile map" "period map" "path map" "mail map"}
+ .layout{display:contents}
+ #mail{grid-area:mail}
+ #pathway{grid-area:path}
+ #mail p,#mail .mailimage,#mail .btn span,.cash svg,.trail .meter{display:none}
+ #mail{padding:2px 6px}
+ #mail .btn{min-height:32px;padding:3px}
+ #profile{align-self:stretch;gap:3px;padding:5px}
+ .who .plain{display:none}
+ .who .portrait{max-height:36px}
+ #period{padding:4px}
+ #period .date,.energyLink,#period .btn,.who h2{font-size:12px}
+ .top nav button{flex-direction:row;gap:5px}
+ #map{--filters:42px}
+ .caticon{height:21px}
+}
+
+@media(orientation:landscape) and (max-height:520px) and (max-width:1000px){
+ #profile .stats{grid-template-columns:1fr 1fr;gap:3px 9px}
+ #profile .meter{height:5px}
+ #profile .stat{font-size:11px}
+ .top .square{height:33px;min-height:33px}
+ .top .brand svg{height:31px}
+ #profile .cash{padding-inline:4px}
+ .trail{font-size:11px;padding:4px 6px;gap:4px}
+ #map:not(.big){min-height:0}
+ #period .btn{min-height:36px}
+ #mail h3{font-size:13px}
+ .top nav{padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+}
+@media(orientation:landscape) and (max-height:350px){
+ #pathway{display:none}
+ .layout #profile{max-height:104px}
+ .top nav button{min-height:37px}
+ body{--dock:40px}
+}

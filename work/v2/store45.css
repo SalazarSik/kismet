@@ -1,0 +1,38 @@
+.gearShelf{display:grid;gap:8px;margin:6px 0 12px}.gearShelf>.pick{padding:10px;text-align:left}.gearShelf .kitArt,.kitName .kitArt{display:block;width:58px;height:52px;border-radius:13px;flex:none;padding:3px}.gearShelf small b{color:#116956}.kitName{display:flex;align-items:center;gap:14px;font-weight:900;font-size:18px}.kitName .kitArt{width:88px;height:78px}.kitName span{display:grid}
+.bagMark{width:46px;height:46px;background:#df1857;border-radius:14px;display:grid;place-items:center;flex:none}
+.parcelLink.pick{border:1px solid #ffbdd0;background:#fff7fa}.parcelLink .fill{color:#bc1047}
+.bagHero,.bagBox{padding:16px;border-radius:18px;display:grid;gap:9px}
+.bagHero{color:white;background:linear-gradient(120deg,#c80d49,#ee2467);gap:16px}
+.bagHero .bagMark{background:#ffffff26}
+.bagHero strong{font-size:clamp(18px,5.4vw,24px);font-weight:1000;letter-spacing:-.9px;font-style:italic}
+.bagHero small{display:block;color:#fff}.bagHero .between{font-size:13px}.bagHero b{border-radius:24px;background:#fff;color:#bb1147;padding:6px 10px}
+.bagBox{background:white;border:1px solid #f2dce5}.bagBox strong{font-size:25px}.bagBox p{font-size:14px;margin:0}
+#popup:has(.bagHero) .btn.wide{background:#d50c50;color:white}
+#popup.rollTable.playing[open]{background:#0c3336}
+#popup.rollTable .head,#popup.rollTable .head :is(h2,button){background:#0c3336;color:#fff;border:0}
+#popup.rollTable .tabletop{border:2px solid #d3bc7661;box-shadow:inset 0 0 0 5px #082f36}
+#betColors .btn{min-height:54px;color:white;padding:10px 3px;border:1px solid #ffffff45}
+#betColors[inert]{opacity:.65}
+#rouletteLayer:not([hidden]){position:fixed;inset:0;display:flex;align-items:flex-end;justify-content:center;padding: max(10px,env(safe-area-inset-top)) 14px max(10px,env(safe-area-inset-bottom));z-index:10;background:linear-gradient(#02191816,#04191b91);overscroll-behavior:contain}
+.rollCard{background:#fffdf7;color:#152e37;text-align:center;display:flex;flex-direction:column;gap:11px;width:min(100%,365px);max-height:100%;overflow:auto;border-radius:24px;padding:20px;box-shadow:0 18px 70px #001f25a1;border:2px solid #efdbab}
+#popup.rollTable:has(.rollCard) .tabletop{justify-content:flex-start;padding-top:34px}
+#popup.rollTable:has(.rollCard) #spinNote{display:none}
+#popup.rollTable:has(.rollCard) .wheelbox{width:min(40dvh,98%,370px)}
+@media(max-height:700px){
+ .rollCard{padding:12px;gap:6px}
+ .rollCard .rollMoney{font-size:27px}
+ .rollCard>small{font-size:12px}
+}
+.rollCard>*{flex-shrink:0}.rollCard .between{font-size:14px}.rollCard>.plain{min-height:44px;color:#304554}
+.rollTitle{display:flex;justify-content:center;align-items:center;gap:10px;font-weight:900}.rollTitle span{color:white;border-radius:100%;width:38px;line-height:38px}
+.rollMoney{font-size:34px;line-height:1.1;letter-spacing:-1px;font-weight:1000}
+#popup .stake .btn{min-height:48px}
+#popup.rollTable #wheel b{text-align:center}
+@media(prefers-reduced-motion:reduce){#popup #wheel{transition:none}}
+@media(max-height:550px) and (orientation:landscape){
+ #popup.rollTable #pane{height:100%}
+ #popup.rollTable #pane .stack{flex-flow:row;align-items:stretch}
+ #popup.rollTable .wheelbox{width:min(44vw,55dvh)}
+ #popup.rollTable .tabletop{gap:12px;padding:8px}
+ #popup.rollTable #betColors{flex-direction:column;width:32%;align-items:stretch}
+}

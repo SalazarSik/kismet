@@ -1,0 +1,71 @@
+#port{display:none}
+body.lobby{background:#0b354b;padding:0}
+.lobby>header,.lobby>main{display:none}
+.lobby #port{display:block;position:relative;isolation:isolate;color:white;overflow:hidden;min-height:100svh}
+#harbour{position:absolute;inset:0 0 auto;overflow:hidden;height:calc(100% - 220px - env(safe-area-inset-bottom));z-index:-2}
+#harbour svg{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:100%;width:auto;aspect-ratio:3.2;min-width:100%;max-width:none}
+#harbour:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 82%,#0b354b 100%)}
+#welcome{display:flex;flex-direction:column;justify-content:space-between;align-items:center;min-height:max(100dvh,625px);padding:max(12px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-left)) max(13px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-right));font-family:'Nunito Variable',sans-serif}
+.installbar{position:absolute;top:calc(12px + env(safe-area-inset-top));left:16px}.installbar button{width:auto;padding:0 14px;font-size:14px}.soundbar{position:absolute;top:calc(12px + env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right))}
+.seaIcon{height:44px;width:44px;border-radius:50%;border:1px solid #fff6;background:#08375552;color:white}
+.wordmark{margin:clamp(54px,9dvh,125px) auto 0;text-align:center;filter:drop-shadow(0 5px 5px #123f582e)}
+.wordmark h1{font-size:clamp(49px,min(16vw,9.3dvh),92px);color:#fff9e3;font-weight:1000;line-height:1.12;letter-spacing:-.061em;text-shadow:0 .065em #164762;-webkit-text-stroke:.036em #164762;paint-order:stroke fill}
+.wordmark div{color:#123e57;font-size:clamp(13px,1.8dvh,19px);letter-spacing:.36em;font-weight:1000;display:flex;align-items:center;justify-content:center;gap:13px;margin-top:10px;text-indent:.36em}
+.wordmark div:before,.wordmark div:after{content:"";display:block;width:34px;border-radius:8px;background:#164762;height:2px}
+.landing{width:min(100%,360px);display:grid;gap:12px;margin-top:auto;position:relative;transition:opacity .38s,transform .48s}
+.sail{color:#12354b;border-radius:20px;min-height:58px;letter-spacing:-.35px;font-size:19px;background:linear-gradient(#ffe99d,#ffc25d);box-shadow:inset 0 2px #fff8,0 4px #c47738,0 10px 20px #00244345;padding:9px 18px;font-weight:1000;gap:12px}
+.sail:active,.slot:active,.seaIcon:active{transform:scale(.975)}
+.sail.frosted{border:1px solid #a0d5df6b;background:#204c60;color:white;box-shadow:0 3px #072d41;min-height:54px;font-size:17px}
+.counter{font-size:14px;letter-spacing:1px;background:#0c3449;padding:4px 10px;border-radius:20px;color:#bee8ec}
+.resume{justify-content:start;padding:10px 16px 10px 11px;text-align:left}
+.resume small{color:#69421e;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.resume .portrait{background:#fffae3}
+.resume svg:last-child{fill:currentColor}
+.menuFoot{display:flex;align-items:center;justify-content:center;gap:26px}
+.bare{color:#cae4ea;font-size:14px;min-height:44px;font-weight:800}
+.version{font-variant-numeric:tabular-nums}
+#menuUpdate:empty{display:none}.news{background:#dcfff6;color:#0d554c;border-radius:18px;width:100%;min-height:44px}
+#skipIntro:not([hidden]){position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.arriving .landing,.arriving .soundbar{transform:translateY(20px);opacity:0;visibility:hidden}
+.arriving .wordmark{animation:riseLogo 1s ease both}
+.arriving .sunUp{animation:daylight 1.5s ease-out both}
+.arriving .ferry{animation:arrive 1.65s cubic-bezier(.2,.7,.3,1) both}
+.ferry{animation:bob 3.1s ease-in-out infinite alternate;transform-origin:800px 410px}
+.skyDrift{animation:drift 42s linear infinite alternate}
+.gulls{animation:drift 10s ease-in-out infinite alternate-reverse}
+.glints{animation:shineWater 2s ease-in-out infinite alternate}
+@keyframes riseLogo{from{opacity:0;transform:translateY(18px) scale(.88)}}
+@keyframes daylight{from{transform:translateY(55px);opacity:.2}}
+@keyframes arrive{from{transform:translateX(-268px)}}
+@keyframes bob{from{transform:translateY(-1px) rotate(-.4deg)}to{transform:translateY(3px) rotate(.35deg)}}
+@keyframes drift{to{transform:translate(51px,-6px)}}
+@keyframes shineWater{from{opacity:.12}to{opacity:.88}}
+.saves .stack{gap:10px}
+.slot{display:flex;align-items:center;text-align:left;gap:0;border-radius:17px;background:#edf6f5;border:1px solid #d8ebe6;min-height:68px}
+.slotOpen,.slot.empty{flex:1;min-width:0;padding:9px 0 9px 10px;text-align:left;justify-content:flex-start;gap:11px}
+.slot strong{display:block;overflow-wrap:anywhere;line-height:1.2;font-size:17px}
+.slot small{font-size:13px}
+.slotMore{flex:0 0 44px;height:56px;color:#397067}
+.slot.empty{border:1.5px dashed #c3d7d9;color:#106c67;background:#f9fbfc;padding-right:13px}
+.slotPlus{display:grid;place-items:center;border-radius:16px;width:54px;height:48px;background:#def3ed}
+.lobby #toast{z-index:80}
+@media(prefers-reduced-motion:reduce){#port *{animation:none!important;transition:none!important}}
+@media(max-height:680px){
+ #welcome{min-height:max(100dvh,530px);padding-bottom:max(6px,env(safe-area-inset-bottom))}
+ .landing{gap:8px}
+ .sail,.sail.frosted{min-height:45px;padding-block:6px;border-radius:16px}
+ .resume .portrait{width:40px;height:40px}
+ .wordmark{margin-top:46px}
+ .wordmark h1{font-size:44px}
+ .wordmark div{margin-top:6px;font-size:12px}
+ #harbour{height:calc(100% - 175px - env(safe-area-inset-bottom))}
+}
+@media(min-aspect-ratio:2/1){
+ #harbour svg{min-width:0}
+ #harbour{background:linear-gradient(#387cb0,#89c7da 32%,#ffd49f 54%,#ff8860 70%,#68bcb8 70%,#1e929a 80%,#0b354b)}
+}
+#welcome:has(.news) .landing{gap:7px}
+#welcome:has(.news) .menuFoot .version{display:none}
+#welcome:has(.news) .menuFoot{justify-content:start}
+#menuUpdate:not(:empty){position:absolute;right:0;bottom:0}
+.news{padding-inline:15px}

@@ -1,0 +1,117 @@
+/* Shared reading order and touch targets */
+#popup:not(.playing) .stack :is(.peek,.metric,.cashSummary,.requirements,.originStory,.roleHero,.personHero,.seasonNext){min-width:0}
+#popup:is(.turnSheet,.walletSheet,.profilePage,.jobboard,.myCareer,.roleSheet,.familySheet,.diaryPage) #pane>.stack{gap:10px;background:#f4f7fa}
+#popup:not(.playing) :is(.infoDot,.head .plain,.square,.subTabs button,.mtabs button){min-width:42px;min-height:42px}
+#pane .peek{padding:0;background:white;border:1px solid #dae5eb;border-radius:16px;overflow:clip}
+#pane .peek>summary,#pane .requirements summary,.met{display:flex;align-items:center;gap:10px;min-height:46px;cursor:pointer;list-style:none}
+#pane .peek>summary{padding:10px 13px;font-size:15px;min-height:56px}
+#pane .peek>summary::-webkit-details-marker,#pane .requirements summary::-webkit-details-marker{display:none}
+#pane .peek>summary:after,#pane .requirements summary:after{display:none}
+#pane .peek[open]>summary>svg:last-child,#pane .requirements details[open]>summary>svg:last-child{transform:rotate(90deg)}
+.peekPic,.jobPic,.pageStep{display:grid;place-items:center;width:36px;height:36px;flex:none;background:#eff5fb;border-radius:12px;color:#30567a}
+.peek[open]>summary{background:#f0f6fb}
+#pane .peekBody{display:grid;gap:10px;padding:13px;font-size:14px}
+.peekBody p{line-height:1.42;margin:0}
+.pager{display:flex;align-items:center;gap:18px;justify-content:center;color:#364f63;font-size:14px}
+.pageStep{width:46px;height:44px;background:white;border:1px solid #d9e3ec}
+.statTag{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}
+#pane .pick .statWord{display:none}
+#popup:not(.playing) #pane .pick .tags b:has(.statTag){padding:5px 7px}
+#popup .pick .statTag svg{width:16px;height:16px}
+#popup .tags:empty,#popup .pick small:empty{display:none}
+#popup .pick .fill{overflow-wrap:anywhere}
+#popup:not(.playing) .pick{padding:10px 12px;gap:10px;min-height:52px}
+#popup.venue .stack,.profileLinks,.kinGrid{display:grid;gap:9px}
+#popup.venue .group{gap:6px}
+#popup.venue .group h3{font-size:15px}
+#popup .kinGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kinGrid>:is(h3,.pick:first-child){grid-column:1/-1}
+#popup .kinGrid .pick:not(:first-child),.kinGrid .memorial{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-width:0;border-radius:17px;gap:6px;font-size:14px}
+.kinGrid .pick:not(:first-child)>svg:last-child{display:none}
+.kinGrid .pick:not(:first-child) .fill{width:100%}
+.kinGrid .meter{margin:5px 0 0}
+.personHero,.roleHero,.seasonNext{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:linear-gradient(120deg,#ffe4e6,#fff1e6)}
+#pane .personHero .meter{height:7px;margin:5px 0}
+#pane .profileLinks .pick{padding:8px 12px}
+#popup.profilePage .profileId{padding:12px}
+#popup .profileBox{gap:8px}
+#popup .originGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.originTile,.traitTile{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;min-height:84px;padding:7px 3px;border-radius:16px;font-size:14px;font-weight:900;color:#193550;background:#f0f5fa;border:2px solid transparent;line-height:1.16}
+.originTile svg{flex:none}
+.originTile[aria-pressed=true],.traitTile.chosen{border-color:#1661cd;background:#e7f3ff;color:#16499c;box-shadow:0 3px #c1ddff}
+.originStory{display:grid;gap:8px;padding:14px;background:linear-gradient(120deg,#dff6ef,#edf3ff);border-radius:16px;font-size:16px}
+.originStory p{margin:0;font-size:15px;line-height:1.4}
+#pane .originStory .tags b{background:#ffffffbf}
+.traitGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;grid-auto-rows:48px}
+.traitGrid .traitTile{grid-column:span 2;min-height:0;min-width:0;padding:3px;flex-direction:row;gap:5px}
+.traitGrid .traitTile:last-child:nth-child(odd){grid-column:2/span 2}
+@media(max-width:374px){
+ .traitGrid{grid-auto-rows:56px}
+ .traitGrid .traitTile{flex-direction:column;font-size:13px;gap:2px}
+}
+.traitNote,.spare,.shiftWarn{display:flex;align-items:center;gap:7px;padding:10px 12px;border-radius:12px;font-size:14px;font-weight:800;background:#e6f6f0;color:#135b53}
+.traitNote svg,.shiftWarn svg,.spare svg{flex:none}
+.seasonNext{background:linear-gradient(110deg,#fff0ce,#fbe3d1)}
+.roleHero{background:linear-gradient(110deg,#eee2ff,#e9f1ff);color:#4c2593}
+.seasonNext strong,.roleHero strong{display:block;font-size:22px;letter-spacing:-.5px}
+.metrics,.cashFlow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.metric{background:#fff;border-radius:14px;border:1px solid #dde5ec;padding:10px 12px;display:grid;gap:4px}
+.metric small{display:flex;align-items:center;gap:6px}
+.metric b{font-size:17px;letter-spacing:-.35px}
+.cashSummary{padding:15px 17px;border-radius:20px;background:linear-gradient(130deg,#124455,#0b6960);color:white;font-variant-numeric:tabular-nums}
+#pane .cashSummary small{color:#d4f3ef;font-size:13px}
+.cashSummary strong{font-size:29px;display:block;letter-spacing:-.6px}
+.cashSummary .between span{background:#fff;border-radius:9px;font-size:14px;padding:4px 7px}
+.cashFlow{margin-top:12px;border-top:1px solid #ffffff35;padding-top:10px}
+.cashFlow b{display:block;font-size:16px}
+.cashFlow>div+div{border-left:1px solid #ffffff40;padding-left:14px}
+.spare{color:#864111;background:#ffeed4}
+.shiftWarn{color:#9e2338;background:#ffe4e8}
+.turnKeys{position:sticky;bottom:0;padding:6px 0;background:#f4f7fa}
+.turnKeys .btn{padding:11px 5px;min-height:48px}
+#popup .requirements{border-radius:16px;overflow:clip;background:white;border:1px solid #e0e4ed}
+#popup .requirements>*,#popup .requirements summary{padding:0 12px;font-size:14px;font-weight:850}
+#popup .requirements>details{padding:0}
+.requirements>*+*{border-top:1px solid #e3e9ef}
+#popup .requirements summary>svg:first-child{color:#ac641b}
+.requirements p{margin:0 12px 10px 38px;font-size:14px;line-height:1.4}
+.met{color:#087360;cursor:default}
+#popup .vacancy{display:flex;align-items:center;gap:8px;padding:10px 12px}
+#popup .vacancy .jobPic{background:#f2edff;color:#652eb3}
+#popup .vacancy small{padding:0;background:transparent;font-size:13px;margin-top:2px}
+#popup .vacancy strong{margin:0;white-space:nowrap}
+#popup .vacancy.closedJob .jobPic{filter:grayscale(1)}
+#popup .gearFold .peekPic{width:54px;height:50px;background:none}
+#popup .peekPic .kitArt{width:54px;border-radius:11px}
+#popup .gearFold .gearShelf{margin:0}
+#popup .eventSheet .question p{line-height:1.45}
+#popup.eventSheet .pick>svg:first-child{display:none}
+#popup.eventSheet .pick{min-height:55px}
+@media(max-width:360px){
+ #popup .originGrid{gap:5px}
+ .originTile{font-size:13px;min-height:78px}
+ #popup .vacancy{padding:9px;gap:6px}
+ #popup .vacancy .jobPic{width:30px;height:34px}
+ .metric{padding:9px}.metric b,.cashFlow b{font-size:15px}
+ .cashSummary{padding:12px}.cashSummary strong{font-size:25px}
+ .traitTile{font-size:13px;padding:6px}
+ #popup .peekBody{padding:8px}
+}
+#popup .vacancy .fill small{display:block;line-height:1.25}
+#popup .vacancy .fill{min-width:0}
+#popup .listingHero{border-radius:18px;background:linear-gradient(135deg,#f0f4f8,#e6f1ef);display:flex;align-items:center;padding:12px;gap:14px}
+#popup .listingHero svg{width:36%;height:auto;border-radius:12px;flex:none}
+.listingHero b{display:block;font-size:clamp(17px,5vw,21px)}
+#popup .jobHero{padding:11px 13px;gap:9px}
+#popup .jobHero .mtabs button{min-height:38px}
+#popup .cafeTile{display:grid;gap:5px;padding:12px}
+#popup .cafeTile .between{width:100%}
+#popup .cafeTile .cafeGauges{width:100%}
+#popup .cafeTile .cafeGauges span{margin:3px 0 0}
+#popup .cafeTile .cafeGauges div{font-size:12px}
+#popup .cafeTile .between b{font-size:14px}
+#popup .stack .btn:disabled{opacity:.7}
+#popup .mtabs button,#popup .jobFilters button{min-height:40px}
+#popup .subTabs{flex-wrap:wrap}
+#popup:not(.playing) .stack .peekBody>.between b{text-align:right}
+#popup .subTabs button{padding-inline:4px}

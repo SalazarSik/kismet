@@ -1,0 +1,26 @@
+function launch(){
+const appMode=window.navigator.standalone||window.matchMedia('(display-mode: standalone)').matches
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1
+const secure=window.isSecureContext&&'serviceWorker' in navigator
+window.installHelp=ios&&!appMode
+init()
+if(secure){
+ let pill=document.createElement('div')
+ pill.setAttribute('role','status')
+ pill.style.cssText='position:fixed;z-index:9999;bottom:calc(8px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:8px 12px;background:#153752;color:white;font-size:13px;width:max-content;max-width:90%;border-radius:12px;text-align:center;pointer-events:none'
+ let mount=()=>{(pop.open?pop:document.body).appendChild(pill)}
+ function status(t){pill.textContent=t;mount()}
+ async function prepare(){
+ if(!navigator.serviceWorker.controller&&!document.body.classList.contains('lobby'))status('Çevrimdışı oyun hazırlanıyor…')
+ const reg=await navigator.serviceWorker.register('./sw.js')
+ await navigator.serviceWorker.ready
+ const page=await caches.match(new URL('./',location.href).href)
+ if(!page)throw Error()
+ if(!navigator.serviceWorker.controller)await new Promise(ok=>{navigator.serviceWorker.addEventListener('controllerchange',ok,{once:true});if(navigator.serviceWorker.controller)ok()})
+ if(!document.body.classList.contains('lobby')&&sessionStorage.getItem('ready')!=='1'){status('Çevrimdışı oyun hazır ✓');sessionStorage.setItem('ready','1')}
+ setTimeout(()=>pill.remove(),4300)
+ }
+ prepare().catch(()=>{status('Çevrimdışı kayıt tamamlanmadı. Bağlantı açıkken tekrar dene.');setTimeout(()=>pill.remove(),6500)})
+}
+}
+launch()

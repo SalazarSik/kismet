@@ -1,0 +1,12 @@
+.firmTop,.extrasBanner{border-radius:19px;background:radial-gradient(circle at 97% 0,#9c73fa55 0 28%,transparent 28.5%),linear-gradient(130deg,#251d4a,#5a39a7);padding:18px;color:white;font-weight:800}
+.firmTop small,.extrasBanner small{color:#eeebff;font-weight:750;display:block}
+.firmTop strong,.extrasBanner strong{display:block;font-size:24px;font-weight:1000;margin:5px 0}
+.firmTop .meter{background:#ffffff38;height:6px;margin:10px 0 4px}
+.extrasBanner{background:radial-gradient(circle at 90% 15%,#ffd09a50 0 9%,transparent 9.5%),linear-gradient(125deg,#122d51,#563474 64%,#a84452)}
+.samples51{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.samples51 .color51{display:block;width:100%;padding:9px;border-radius:14px;background:#f0f5fa;color:#132d46;font-weight:900}
+.swatch51{display:block;border-radius:10px;height:54px;margin-bottom:6px}
+html[data-palette]:not([data-palette="0"]) #popup .head,html[data-palette]:not([data-palette="0"]) body header,html[data-palette]:not([data-palette="0"]) body #nav{background:var(--tint51)}
+html[data-palette]:not([data-palette="0"]) #popup .head h2{color:var(--accent51)}
+html[data-palette]:not([data-palette="0"]) #popup .btn:not(.red):not(.light),html[data-palette]:not([data-palette="0"]) #nav .on{background:var(--accent51);color:white}
+html[data-palette]:not([data-palette="0"]) #popup .peekPic{background:var(--tint51);color:var(--accent51)}

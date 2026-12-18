@@ -1,0 +1,19 @@
+{
+  "name": "kismet",
+  "version": "6.0.0",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "setup": "npm --prefix work ci --no-audit --no-fund",
+    "dev": "node work/preview.cjs",
+    "build": "node work/source-kit.cjs build",
+    "pwa": "node work/source-kit.cjs pwa",
+    "test": "node work/source-kit.cjs check",
+    "qa:browsers": "node work/node_modules/playwright-core/cli.js install chromium webkit",
+    "qa:ui": "node work/source-kit.cjs ui",
+    "qa:balance": "node work/source-kit.cjs balance",
+    "qa:turns": "node work/source-kit.cjs turns",
+    "qa:gallery": "node work/v2/balance/next60/gallery60.cjs",
+    "source": "node work/source-kit.cjs archive"
+  }
+}

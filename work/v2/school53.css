@@ -1,0 +1,57 @@
+.grid56{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.token56{background:#f3f7ff;border:1px solid #cedcee;border-radius:15px;height:clamp(44px,7.5dvh,68px);display:grid;place-items:center;padding:0}
+.token56:disabled{color:#188260;background:#e4f6ed;border-color:transparent;opacity:.7}
+.token56:active{transform:scale(.94);background:#fff1c7}
+.target56{display:flex;align-items:center;gap:9px;padding:8px 14px;border-radius:14px;background:#ffedb5;font-weight:900}
+.target56 span{margin-left:auto}
+body dialog#popup.schoolSheet[open]{position:fixed;inset:0;display:block;width:100%;height:100vh;height:100dvh;max-height:none;max-width:none;margin:0;padding:0;border:0;border-radius:0;overflow:auto;overscroll-behavior:none;background:#d8f5fa;animation:none;transform:none}
+#popup.schoolSheet #pane>.head{display:none}
+#popup.schoolSheet #pane>.stack{display:flex;flex-direction:column;gap:0;min-height:100vh;min-height:100dvh;padding:0;margin:0;background:#90d9f1}
+.sky53{flex:1 0 auto;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 14px 0;background:linear-gradient(#8adaee,#e2f9ff 70%,#94d180 95%)}
+.sky53.s1{background:linear-gradient(#9dc6ff,#fff2cc 70%,#94d180 95%)}
+.sky53.s2{background:linear-gradient(#b5acff,#ffd1ba 70%,#94d180 95%)}
+.hud53,.meters53,.score53,.meters53 span,.answer53{display:flex;align-items:center;gap:8px}
+.hud53,.track52,.desk53>*{width:min(100%,530px);margin-inline:auto}
+.hud53 .fill{min-width:0}
+.hud53 strong,.hud53 span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#152e4c;font-weight:950;font-size:18px}
+.hud53 span{font-size:13px;font-weight:800}
+.hud53 button{background:#ffffffa1;border-radius:50%;height:42px;width:42px;flex:none;color:#1f3762}
+.sky53 .track52{padding:8px 0 0}
+.sky53 .track52>div{color:#34496c}
+.sky53 .track52 .now52{color:#064f44}
+.sky53 .track52 .meter{background:#ffffff8c}
+.art53{position:relative;flex:1 0 120px;margin:0 -14px;overflow:hidden}
+.view53{position:absolute;inset:0;width:100%;height:100%;display:block}
+.desk53{display:flex;flex-direction:column;gap:12px;background:white;box-shadow:0 -6px 0 #94d180,0 -22px #94d180;border-radius:24px 24px 0 0;padding:22px 18px calc(20px + env(safe-area-inset-bottom))}
+#popup.schoolSheet .desk53 h2{font-size:22px;line-height:1.25;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+#popup.schoolSheet .desk53 p{margin:0 auto;font-size:16px;font-weight:700;color:#334960}
+#popup.schoolSheet .desk53 .q53{font-size:19px}
+.dots53{color:#0a8175;font-size:20px;letter-spacing:4px}
+.answer53,.place53{background:#f5f8fc;border:1px solid #dbe5ef;color:#142d48;box-shadow:0 3px #dbe5ef;justify-content:space-between;text-align:left;font-weight:900;padding:14px 16px;border-radius:16px;font-size:17px;min-height:54px}
+.answer53:active,.place53:active{transform:translateY(2px);box-shadow:none}
+#popup .answer53:disabled{opacity:1}
+.answer53.yes53{color:#006952;background:#d1f7e7;border-color:#51ba96;box-shadow:none}
+.answer53.no53{color:#9e3549;background:#ffedf2;box-shadow:none}
+.places53{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.place53{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;min-height:92px;padding:6px 0;font-size:15px}
+.place53 small{font-size:12px;color:#98412f}
+.plesson,.pbook{background:#e3eeff}
+.pfood,.pbell{background:#fff3d3}
+.pyard{background:#ddf7e8}
+.pclub{background:#ede4ff}
+.place53:disabled{filter:grayscale(.75);opacity:.6}
+.meters53{justify-content:space-between;font-weight:900;font-size:16px}
+.score53{justify-content:center;font-size:24px;font-weight:950;border-radius:18px;padding:17px;background:#f0f6fa}
+#popup.schoolSheet .desk53 .btn{min-height:54px}
+@media(max-height:710px),(max-width:355px){
+ .desk53{gap:9px;padding:14px 12px calc(12px + env(safe-area-inset-bottom))}
+ .art53{flex-basis:85px}
+ .hud53{gap:5px}.hud53 strong{font-size:16px}.hud53 span{font-size:11px}
+ .place53{min-height:72px;font-size:14px}
+ .answer53,#popup.schoolSheet .desk53 .btn{min-height:46px;padding:10px 12px;font-size:15px}
+ #popup.schoolSheet .desk53 h2{font-size:19px}
+ .sky53{padding-top:calc(5px + env(safe-area-inset-top))}
+ .sky53 .track52{padding:3px 0}
+ .pad52 span{min-height:54px}
+}
+@media(min-width:750px){.art53{min-height:180px}.desk53{padding-bottom:calc(28px + env(safe-area-inset-bottom))}}

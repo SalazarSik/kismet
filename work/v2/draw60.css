@@ -1,0 +1,34 @@
+body #popup.drawSheet60{overflow:auto;background:radial-gradient(ellipse at 50% 30%,#1d7684,#0d3a53 68%,#0b2d47);color:#fff}
+body #popup.drawSheet60 .head{background:#082f46;border-color:#ffffff29;color:white}
+body #popup.drawSheet60 .head h2{color:white}
+body #popup.drawSheet60 #pane>.stack{background:transparent;max-width:440px;width:100%;margin:auto;gap:14px;padding:16px 16px max(22px,env(safe-area-inset-bottom))}
+.drawHead60,.step60,.tiers60,.owned60,.lotResult60,.mast60,.stub60,.serial60{display:flex;align-items:center;gap:9px}
+.drawHead60>strong{flex:1;color:#fff2d8}
+.drawSheet60 .infoDot{background:#fff2d8;color:#193951}
+.lot60{position:relative;isolation:isolate;overflow:hidden;border-radius:11px;width:100%;aspect-ratio:340/250;flex:none;color:#123d4d;container-type:inline-size;background:#fff3d3;mask:radial-gradient(circle at 0 51%,transparent 8px,#000 9px) left/51% 100% no-repeat,radial-gradient(circle at 100% 51%,transparent 8px,#000 9px) right/51% 100% no-repeat}
+.print60{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+.lot60:after{content:"";position:absolute;inset:5px;border:3px double #a96025a3;border-radius:7px;pointer-events:none}
+.mast60,.stub60,.serial60{justify-content:space-between;position:absolute;left:6%;width:88%;font-size:3.35cqw;font-weight:950;letter-spacing:1px}
+.mast60{top:4%}
+.mast60 b{font:italic 900 5.5cqw Georgia,serif;color:#ae332a}
+.stub60{top:51%;left:0;width:100%;padding:2% 6% 0;border-top:1.7px dashed #955c30;color:#923728}
+.grand60{position:absolute;top:15%;right:6%;display:flex;align-items:center;flex-direction:column;padding:2% 4% 2%;background:#b83a37;color:#fff9de;transform:rotate(-5deg);border:2px solid #ffdb84;box-shadow:0 2px #8b3116;border-radius:50%/25%}
+.lot60 .grand60 small{font-size:2.7cqw;color:#fff4cf;letter-spacing:1px;font-weight:900}
+.grand60 strong{color:#ffe092;font:900 7cqw Georgia,serif;line-height:1.05}
+#ticketNum60{position:absolute;left:0;right:0;top:62%;height:25%;display:flex;justify-content:center;gap:2.3%}
+#ticketNum60>*{display:grid;place-items:center;background:#fffdf2;width:17%;height:100%;border:1px solid #b97e4b9e;box-shadow:0 3px #cb935f;border-radius:8px;font:900 13cqw/1 Georgia,serif;color:#112f46;padding:0;min-height:0}
+#ticketNum60>button:active{transform:translateY(3px);box-shadow:none}
+.serial60{bottom:4%;font-size:2.65cqw;letter-spacing:.8px}
+.serial60 span{width:21%;height:3cqw;background:repeating-linear-gradient(90deg,#1b4351 0 1px,transparent 1px 3px,#1b4351 3px 5px,transparent 5px 6px,#1b4351 6px 7px,transparent 7px 9px)}
+.step60 button,.owned60{min-height:46px;min-width:56px;flex:1;border-radius:14px;background:#ffffff19;border:1px solid #fff4;color:white;font-weight:900;font-size:21px}
+.step60 button:nth-child(2){flex:2;font-size:16px}
+.owned60{justify-content:center;font-size:16px;color:#aff1d2}
+.tiers60{justify-content:space-evenly;gap:0;text-align:center;padding:4px 0}
+.tiers60>div{flex:1}
+.tiers60>div+div{border-left:1px solid #fff4}
+#popup.drawSheet60 .tiers60 small,.lotResult60 small{color:#c3e6e8;display:block;font-size:12px}
+.tiers60 b{color:#ffdf99;font-size:16px}
+.drawBuy60{width:100%;background:linear-gradient(#ffdf8e,#ffad55);color:#622f18;font-weight:950;font-size:17px;min-height:50px;border-radius:16px;box-shadow:0 3px #be6137}
+.lotResult60{background:#0d4c60;color:white;border-radius:14px;padding:10px}
+.lotResult60 strong{color:#ffd386}
+@media(max-height:650px){body #popup.drawSheet60 #pane>.stack{gap:8px;padding:9px 12px 15px}.drawHead60{height:35px}.lot60{max-width:51vh;align-self:center;margin:auto}.tiers60 b{font-size:14px}.tiers60 small{font-size:11px}}

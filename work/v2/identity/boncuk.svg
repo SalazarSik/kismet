@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs>
+ <radialGradient id="glass" cx=".32" cy=".19" r=".82"><stop stop-color="#6eeeea"/><stop offset=".26" stop-color="#239fff"/><stop offset=".63" stop-color="#1156d8"/><stop offset=".88" stop-color="#1339a5"/><stop offset="1" stop-color="#071965"/></radialGradient>
+ <linearGradient id="rim" x2=".35" y2="1"><stop stop-color="#fff8dd"/><stop offset=".42" stop-color="#62ecff"/><stop offset="1" stop-color="#2683fa"/></linearGradient>
+ <linearGradient id="gold" x1=".1" x2=".45" y2="1"><stop stop-color="#fffbe4"/><stop offset=".37" stop-color="#ffdf67"/><stop offset=".75" stop-color="#ffb027"/><stop offset="1" stop-color="#e66b14"/></linearGradient>
+ <linearGradient id="sea" x1="0" y1="0" x2=".25" y2="1"><stop stop-color="#168ede"/><stop offset=".6" stop-color="#13c3ec"/><stop offset="1" stop-color="#5af8ee"/></linearGradient>
+</defs>
+<path fill="url(#gold)" d="M37 192C-19 180 68 106 154 86C85 113 21 162 37 192Z"/>
+<circle cx="125" cy="129" r="91" fill="#051955"/>
+<circle cx="125" cy="125" r="89" fill="url(#glass)" stroke="url(#rim)" stroke-width="4"/>
+<circle cx="125" cy="124" r="66" fill="#072282"/>
+<circle cx="125" cy="122" r="63" fill="#fffbeb"/>
+<circle cx="125" cy="124" r="47" fill="url(#sea)"/>
+<circle cx="125" cy="123" r="29" fill="#061d52"/>
+<path fill="#fffbea" d="M118 100Q121 116 135 117Q121 120 118 133Q116 120 102 117Q116 115 118 100Z"/>
+<circle cx="135" cy="133" r="4.5" fill="#75e6ff"/>
+<path d="M56 99Q69 64 106 54" stroke="#ccffff" stroke-width="7" stroke-linecap="round" fill="none"/>
+<circle cx="121" cy="51" r="3.5" fill="#ccffff"/>
+<path d="M29 170C12 218 194 130 207 81L220 88C210 138 91 208 37 198Q8 193 29 170Z" fill="#081f66" opacity=".8"/>
+<path fill="url(#gold)" d="M50 145C-12 220 169 147 207 78L221 86C193 155 39 226 20 181Q15 167 50 145Z"/>
+<path d="M32 180C56 202 180 137 207 89C180 147 48 209 32 180" fill="#fff6ab"/>
+<path fill="url(#gold)" stroke="#fff3ad" stroke-width="3.5" stroke-linejoin="round" d="M208 32C212 58 216 65 240 70C215 74 212 83 208 108C203 82 198 75 175 70C199 65 203 58 208 32Z"/>
+<path fill="#fff9cb" d="M208 50L211 67L224 70L211 73L208 90L205 73L192 70L205 67Z"/>
+<path fill="#ffe878" d="M54 36Q56 51 69 52Q56 54 54 68Q52 54 39 52Q52 50 54 36M205 168Q207 181 220 183Q207 185 205 199Q203 185 190 183Q203 181 205 168"/>
+</svg>

@@ -1,0 +1,6 @@
+.cafeTile,.cafeStrip{display:grid;gap:7px;width:100%;padding:14px;border-radius:16px;text-align:left;background:white;color:#213a48;border:1px solid #d8e3ec;font-size:15px}.cafeStrip{background:#173a43;color:white;border:0;gap:3px}.cafeStrip strong{font-size:23px}.cafeStrip small{color:#d9ede8}.cafeGauges,.cafeSwitch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.cafeGauges div{font-size:11px;font-weight:800;color:#385363}.cafeGauges span,.cafeGauges em{display:block;background:#dfebee;height:6px;border-radius:8px;margin:5px 0}.cafeSwitch button{background:#e4ebef;color:#19364b;border-radius:10px;min-height:43px;padding:5px;font-weight:800;font-size:12px}.cafeSwitch .chosen{background:#106859;color:white;opacity:1}
+.chainCard{display:grid;gap:7px;border-radius:16px;background:#fff;padding:13px 14px;border:1px solid #d8e3ec;font-size:14px}
+.chainCard small{display:block;line-height:1.35}
+.chainCard summary{cursor:pointer;font-size:13px;padding:7px 0}
+.chainCard summary b{float:right}
+.chainCard details>small{margin:7px 0}

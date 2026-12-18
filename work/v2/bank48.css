@@ -1,0 +1,47 @@
+.bankLink,.bankCash,.cardUnavailable{display:flex;align-items:center;gap:10px}
+.bankLink,.bankCash{padding:12px 14px;border-radius:16px;background:#e1f6f2;color:#0a5556;font-weight:950;text-align:left}
+.bankLink small,.bankList small{display:block;font-size:13px;font-weight:750}
+.bankBadge{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;color:#fff;background:#09736a}
+.bankCash strong{margin-left:auto;font-size:19px}
+.bankTabs,.bankChoices{display:flex;gap:6px}
+.bankTabs{border-radius:15px;background:#eef3f8;padding:4px;gap:0}
+.bankTabs button,.bankChoices button{flex:1;min-width:0;border-radius:12px;min-height:44px;font-size:14px;font-weight:900;padding:4px 1px;color:#29475d;background:transparent}
+.bankChoices button{background:#edf4f8}
+.bankChoices button.payPart{flex-direction:column;gap:0;line-height:1.25;min-height:52px}
+.bankChoices strong{display:block;white-space:nowrap}
+.bankTabs button.selected,.bankChoices button.selected{background:#095e62;color:white;box-shadow:0 2px 4px #102d4420}
+.bankChoices button:disabled{opacity:.45}
+.bankPlastic{position:relative;isolation:isolate;overflow:hidden;border-radius:20px;padding:17px 18px;color:white;background:linear-gradient(120deg,#102744,#095058 70%,#087f76);box-shadow:0 5px 10px #081d3618}
+.bankPlastic:before,.bankPlastic:after{content:"";position:absolute;z-index:-1;right:-90px;top:-20px;width:240px;height:340px;transform:rotate(42deg);border-radius:48%;border:2px solid #68eed947;box-shadow:0 0 0 9px #68eed91a,0 0 0 18px #68eed91a,0 0 0 28px #68eed91a}
+.bankPlastic:after{right:-40px;top:-210px}
+.bankPlastic b{display:flex;align-items:center;font-size:18px;gap:6px}
+.bankPlastic .between{font-size:13px;font-weight:800}
+.bankPlastic small{display:block;margin-top:14px;color:#dbfffb}
+.bankPlastic strong{font-size:29px;font-weight:1000}
+.bankPlastic .meter{margin:8px 0;height:6px;background:#ffffff38}
+.bankChip{width:33px;height:24px;border-radius:6px;background:linear-gradient(90deg,transparent 28%,#a1753c 30%,transparent 32% 68%,#a1753c 70%,transparent 72%),linear-gradient(transparent 47%,#a1753c 50%,transparent 53%),linear-gradient(125deg,#f5b956,#fff0b7,#e9b759)}
+.bankList>div{border-bottom:1px solid #dae4eb;padding:10px 0;font-weight:900}
+.bankList small{color:#567082}
+.cardUnavailable{font-size:13px}
+@media(max-width:360px){.bankChoices button,.bankTabs button{font-size:12px}.bankPlastic{padding:13px}.bankPlastic .between{font-size:12px}}
+.tierName{margin-left:auto;margin-right:4px;font-weight:1000;font-size:14px;letter-spacing:.5px}
+.tier0{background:linear-gradient(120deg,#102744,#095058 70%,#087f76)}
+.tier1{background:linear-gradient(115deg,#233955,#566d84 70%,#344b65)}
+.tier2{background:linear-gradient(115deg,#51240d,#8a5007 72%,#703808)}
+.tier3{background:linear-gradient(115deg,#171f4e,#4b3883 65%,#175086)}
+.tier4{background:linear-gradient(115deg,#080f1c,#22232b 72%,#3b3132)}
+.bankPlastic:is(.tier1,.tier2,.tier3,.tier4):before,.bankPlastic:is(.tier1,.tier2,.tier3,.tier4):after{border-color:#ffffff35;box-shadow:0 0 0 8px #ffffff10,0 0 0 17px #ffffff10,0 0 0 27px #ffffff0d}
+.bankPlastic small{color:white}
+.bankPlastic.tier1 .meter div{--color:#e1eeff!important}
+.bankPlastic:is(.tier2,.tier4) .meter div{--color:#ffdb8a!important}
+.bankPlastic.tier3 .meter div{--color:#c8bbff!important}
+.tier4 .tierName{color:#ffdb8a}
+.tierRow{display:flex;align-items:center;gap:12px}
+.tierRow small,.tierMetric small{display:block;font-size:13px}
+.tierMetric small{text-align:right}
+.tierMetric .meter{margin:6px 0}
+.tierSwatch{width:42px;height:30px;border-radius:7px;display:grid;place-items:center;color:white}
+.tierLadder .peekBody{gap:14px}
+.bankChoices.loanGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.loanGrid .aboveLimit:not(.selected){color:#607086;background:#f4f5f7}
+.scoreLine .peekBody .meter{height:7px}

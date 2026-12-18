@@ -1,0 +1,35 @@
+.school52,.track52,.grades52,.schoolNote,.bellSeq,.shock52{display:flex;align-items:center;gap:10px}
+.school52{padding:14px;border-radius:19px;background:radial-gradient(circle at 87% -48%,#ffe69455 0 38%,transparent 39%),linear-gradient(122deg,#175467,#098778);color:white;font-weight:850}
+.school52.stage1{background:radial-gradient(circle at 87% -48%,#ffffff26 0 38%,transparent 39%),linear-gradient(115deg,#24336b,#306bc0)}
+.school52.stage2{background:radial-gradient(circle at 87% -48%,#ffc18749 0 38%,transparent 39%),linear-gradient(115deg,#3d205f,#923c79)}
+.school52 strong{display:block;font-size:19px;font-weight:1000;overflow-wrap:anywhere}
+.school52 small,.school52 span{color:white;font-size:13px}
+.school52 .fill{min-width:0}
+.pause52{background:#ffffff2a;color:#fff;border-radius:14px;width:44px;height:44px;flex-shrink:0}
+.track52>div{flex:1;text-align:center;font-size:13px;color:#60788a;font-weight:800}
+.track52 .meter{height:5px;margin:4px 0 6px}
+.track52 .now52{color:#096455}
+.schoolSheet .stack p{margin:0;line-height:1.42}
+.schoolSheet .pick{min-height:56px}
+.grades52{justify-content:space-between;gap:2px;background:#eef4fa;padding:12px;border-radius:14px}
+.grades52 span{display:flex;align-items:center;gap:4px;font-weight:900}
+.schoolNote{justify-content:center;gap:4px;font-size:12px}
+.graduation52{border-radius:15px;background:#fff5db;padding:12px}
+.graduation52 .tags{margin-top:8px}
+.bellPads,.schoolStart{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bellSeq span,.pad52 span{display:grid;place-items:center;border-radius:16px;min-height:52px;font-size:24px;font-weight:950;color:white;width:100%}
+.pad52{background:none;padding:0}
+.pad52 span{min-height:84px}
+.schoolStart button{min-height:50px;background:#eff3f8;border:2px solid transparent;padding:6px;border-radius:14px;color:#38516e;font-size:14px;font-weight:900}
+.schoolStart .sel{color:#066456;background:#ddf7ef;border-color:#07856d}
+.shock52{border-radius:14px;background:#fff1d7;color:#833704;font-weight:900;padding:10px 14px;font-size:14px}
+.shock52 small{display:block;color:#824619}
+.risk52{padding:12px;background:#e7f6f0;border-radius:14px}
+.risk52.low{background:#ffedef}
+.risk52 .meter{height:6px;margin:7px 0}
+body:has(.schoolSheet[open]){background:#164161}
+body:has(.schoolSheet[open])::before{position:fixed;background-size:cover;background-position:center 65%}
+dialog.schoolSheet::backdrop{background:linear-gradient(#10244a12,#10244a80);backdrop-filter:none;-webkit-backdrop-filter:none}
+.schoolSheet .tags{margin-bottom:5px}
+body:has(.schoolSheet[open])>header,body:has(.schoolSheet[open]) main,body:has(.schoolSheet[open]) nav{visibility:hidden}
+@media(max-width:360px){.school52{padding:10px;gap:6px}.school52 strong{font-size:16px}.schoolSheet .pick{padding:10px}}

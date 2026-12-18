@@ -1,0 +1,22 @@
+.bloodline59,#popup .pick:is(.heir59,.unlock59){
+ display:flex;align-items:center;gap:12px;padding:13px;border:0;border-radius:17px;overflow-wrap:anywhere;
+ background:radial-gradient(circle at 98% -50%,#fbcb8b44 0 29%,transparent 29.5%),linear-gradient(120deg,#172c63,#4a397d 65%,#633b75);
+ color:#fff
+}
+#popup :is(.heir59,.unlock59,.bloodline59) small{display:block;color:#ffe4a3;font-size:13px;line-height:1.4;margin-top:3px}
+#popup :is(.heir59,.unlock59)>svg:last-child{color:#ffd888}
+#popup .bloodline59 .portrait{border-radius:13px;background:#ffdd92}
+#popup .childless59{padding:12px 14px;border-radius:14px;background:#fff3d8;color:#683c08;line-height:1.35}
+#popup .childless59 small{display:block;color:#78532b;font-size:13px;margin-top:2px}
+#popup .family59 .peekPic{background:#293563}
+#popup .family59[open]>summary{background:#f2eeff}
+.lineage59>.row{border-bottom:1px solid #e3e7ee;padding:9px 0;overflow-wrap:anywhere}
+.lineage59>.row:last-child{border:0}
+.lineage59>.row>b{color:#61558a;border-radius:12px;text-align:center;background:#f2effd;min-width:32px;padding:7px}
+#popup.dynasty59 #pane>.stack{gap:12px;padding:16px;background:#f5f6fb}
+.dynasty59 .ledger59{display:grid;gap:7px;border-radius:16px;padding:14px;background:white;border:1px solid #e1e4ee;font-size:14px}
+.dynasty59 .ledger59>.between:last-child{color:#127468;border-top:1px solid #e1e4ee;font-size:16px;padding-top:9px;font-weight:900}
+.dynasty59 .nameBox input{margin-top:5px}
+#popup.dynasty59 .tags b{font-size:13px}
+#popup.dynasty59 :is(.prepare59,.accept59){background:#443679;color:#fff}
+@media(max-width:354px){#popup.dynasty59 #pane>.stack{gap:9px;padding:12px}.dynasty59 .ledger59{padding:11px}}

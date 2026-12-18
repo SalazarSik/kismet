@@ -1,0 +1,11 @@
+<div id="install" hidden><article>
+<img class="appLogo" src="./kismet-180.png" alt="">
+<h1>Kismet</h1>
+<ol>
+<li>Safari’de <strong>Paylaş</strong> <svg width="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M8 10H4v12h16V10h-4m-4 5V2M7 7l5-5 5 5"/></svg> simgesine dokun. Gerekirse önce <b>•••</b> menüsünü aç.</li>
+<li><strong>Ana Ekrana Ekle</strong>’yi seç. Görünmüyorsa işlem listesini aşağı kaydır.</li>
+<li><strong>Web Uygulaması Olarak Aç</strong> seçeneği varsa açık bırak. <strong>Ekle</strong>’ye dokun.</li>
+</ol>
+<p class="note" id="how">Oyuna ana ekrandaki nazar boncuğu simgesinden başla. Güncellemeler için oyundaki Ayarlar menüsünü aç.</p>
+<button class="btn light" id="try">Menüye dön</button>
+</article></div>

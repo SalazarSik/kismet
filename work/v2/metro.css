@@ -1,0 +1,44 @@
+.brief,.best,.mapCaption,.cardLink,.goQuote,.fareLine{display:flex;align-items:center;gap:10px}
+.brief{padding:14px;border:1px solid #e2e8ef;background:white;border-radius:16px;line-height:1.24}
+.brief>svg,.brief button{flex:none}.brief small{display:block;margin-top:5px;font-size:13px}
+.best{color:#915709;gap:5px;font-weight:950;font-variant-numeric:tabular-nums}
+.best svg{fill:#ffce55}
+.infoDot{display:grid;place-items:center;width:39px;height:39px;background:#e3f1fc;color:#135489;border-radius:50%;padding:0}
+dialog.tipBox[open]{position:fixed;inset:0;margin:auto;display:grid;gap:14px;padding:20px;border:none;border-radius:22px;width:min(92vw,420px);max-height:82dvh;background:white;color:#1d3850;font:inherit;overflow:auto;text-align:left}
+dialog.tipBox::backdrop{background:#0a18315c;backdrop-filter:blur(4px)}.tipBox p,.tipBox h3{margin:0}
+.stake,.passFace{background:linear-gradient(130deg,#18466a,#25204d);border-radius:18px;color:#fff;padding:18px;display:grid;gap:11px}
+.passFace{background:radial-gradient(ellipse at right bottom,#39bfc3 0 15%,transparent 15.4% 19%,#ffffff30 19.4% 29%,transparent 29.5%),linear-gradient(145deg,#164b7c,#0d8478);padding:22px}
+.stake small,.passFace small{color:#e5eef9}.passFace>span{font-size:18px;font-weight:950}.passFace strong,.stake>strong{font-size:30px;font-weight:950}.stake>strong{text-align:center}
+.stake input[type=range]{width:100%;height:42px;padding:0;margin:0;accent-color:#84e8d1;touch-action:none}
+.stake .row{gap:6px}.stake .btn.light{padding:12px 3px;color:#213253;background:#edf9ff;font-size:14px}
+#popup.market .mtabs{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1.2fr;gap:1px}
+#popup.market .mtabs button{font-size:clamp(10px,3.1vw,14px);letter-spacing:-.2px;padding:9px 1px;min-width:0}
+body dialog#popup.atlasSheet[open]{position:fixed;inset:0;margin:auto;width:min(100vw,640px);height:100dvh;max-height:none;border-radius:0;max-width:100%;padding:0;background:#fff;overflow:auto}
+.atlasSheet #pane{display:flex;flex-direction:column;height:100%;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.atlasSheet #pane>.stack{flex:1;min-height:0;display:flex;flex-direction:column;gap:0;padding:0}
+.atlasSheet #pane .head{flex:none;padding:8px 16px}
+.metroAtlas{isolation:isolate;position:relative;flex:1;min-height:400px;overflow:hidden;background:#81cfe5;container-type:inline-size}
+.metroAtlas>svg{width:100%;height:100%;position:absolute;inset:0}
+.metroAtlas button.stopPin,.metroAtlas button.stopPin:not(:disabled):is(:hover,:active){position:absolute;transform:translate(-50%,-50%);padding:8px 6px;border-radius:12px;border:1px solid #fff;display:flex;align-items:center;white-space:nowrap;background:#fffeff;color:#13324e;font-size:clamp(10px,3.05cqw,15px);gap:2px;line-height:1.2;letter-spacing:-.29px;font-weight:950;box-shadow:0 2px 0 #8f9eac55,0 4px 11px #22364f29}
+.metroAtlas button.stopPin.here{background:#0b5661;color:white;border-color:#195769}
+.metroAtlas button.stopPin.selected{color:white;background:#523a9c;outline:3px solid #fff}
+#quote{position:absolute;left:4%;right:4%;z-index:4;display:flex;align-items:center;background:#fff;border-radius:20px;box-shadow:0 7px 35px #14355850}
+#quote.south{bottom:4%}#quote.north{top:4%}
+#quote .plain{align-self:flex-start;padding:12px 10px}
+.goQuote{background:transparent;color:#14324a;text-align:left;flex:1;padding:14px 0 14px 14px;line-height:1.24;font-weight:850}
+.goQuote:disabled{opacity:1}.goQuote b{border-radius:13px;background:#0a7969;color:white;font-size:13px;padding:12px 10px;white-space:nowrap}
+.goQuote:disabled b{background:#943d46}.goQuote strong{font-size:16px}.goQuote small{display:block;margin:5px 0;font-size:12px}
+.fareLine{color:#b1264a;font-weight:900;font-size:14px;gap:4px}
+.mapCaption{justify-content:space-between;flex:none;padding:9px;background:#fff;gap:5px}
+.cardLink{background:#e6f3f5;color:#0f4c58;gap:4px;border-radius:16px;padding:12px 8px;font-size:clamp(11px,3.25vw,14px);font-weight:900}
+.journey{height:235px;overflow:hidden;background:linear-gradient(#a4d9f5,#fff0b9 70%,#4a7484 70%);border-radius:21px;position:relative;text-align:center;color:#154260;padding:25px 4px;font-size:19px}
+.journey.seaRoad{background:linear-gradient(#a4d9f5,#ffebb2 70%,#41a8cf 70%)}
+.journey .skyline{background:repeating-linear-gradient(90deg,#497a90 0 8%,#6394a3 8% 12%,#488597 12% 27%,#8ab3b9 27% 35%);height:75px;position:absolute;left:0;right:0;bottom:30%;clip-path:polygon(0 21%,12% 21%,12% 44%,26% 44%,26% 10%,28% 0,30% 10%,30% 39%,34% 39%,34% 13%,42% 13%,42% 50%,56% 50%,56% 20%,65% 20%,65% 60%,72% 60%,72% 37%,88% 37%,88% 17%,100% 17%,100% 100%,0 100%)}
+.journey svg{width:130px;position:absolute;left:50%;margin-left:-65px;bottom:15%;animation:ride 1.25s ease-in-out both}
+@keyframes ride{0%{left:-25%}38%{left:44%}65%{left:61%}100%{left:130%}}
+@media(prefers-reduced-motion:reduce){.journey svg{animation:none}}
+#popup.courtGame #court{display:block;flex:1;touch-action:none;min-height:0;height:0;width:100%;border-radius:18px}
+#courtHint{font-size:14px;text-align:center}
+@media(max-height:570px){.metroAtlas button.stopPin{padding:6px 4px}.atlasSheet #pane .head{padding:4px 12px}.mapCaption{padding:4px}}
+
+.metroAtlas button.stopPin.outsideType:not(.selected){opacity:.53}.testVersion{color:white;background:#16395888;padding:6px 10px;border-radius:16px}#wheel{transition-duration:2.1s}.atlasSheet .metroAtlas .stopPin svg{flex:none}.metroAtlas .stopPin[data-town="14"]{font-size:clamp(9.6px,2.8cqw,14px)} @media(max-width:375px){.metroAtlas button.stopPin{padding-inline:4px}.metroAtlas .stopPin svg{width:10px}}

@@ -1,0 +1,37 @@
+#popup:is(.kinSheet,.social60) #pane>.stack{background:#f4f7fa;gap:9px}
+#popup .kinGrid.relations60{gap:8px}
+#popup .relations60 h3{font-size:15px;margin:5px 2px 0}
+#popup .relations60 :is(.new60,.spark60,.couple60){grid-column:1/-1}
+#popup .relations60 :is(.spark60,.couple60){border-color:#f2d2dd;background:linear-gradient(115deg,#fff2f6,#ffe5ec)}
+#popup .relations60.kinGrid :is(.pick,.memorial){justify-content:flex-start;flex-direction:row;gap:9px;text-align:left;min-width:0;min-height:64px;padding:9px 11px}
+#popup .kinGrid.relations60 .pick .fill{min-width:0;font-size:15px;line-height:1.2}
+#popup .kinGrid.relations60 .pick .fill small{font-size:13px;margin-top:3px}
+#popup .relations60 .memorial{background:#e9edf3;color:#4c6176;overflow-wrap:anywhere}
+#popup .relations60 .memorial .portrait{filter:grayscale(1);opacity:.75}
+#popup .relations60 .memorial small{font-size:12px}
+#popup .relations60 .pick:not(.bond60)>svg:last-child{display:block}
+#popup .bondBadge60{display:inline-flex;align-items:center;justify-content:center;color:#a2264c;font-weight:900;background:#ffedf2;border-radius:11px;font-size:13px;gap:4px;padding:3px 7px;min-width:49px;flex-shrink:0}
+#popup .couple60 .bondBadge60{background:#fff}
+#popup .social60 .steps60,.steps60{display:flex;align-items:center;gap:5px;color:#785779;font-weight:800;width:100%;max-width:200px}
+.steps60>span{display:block;background:#e4e7ec;border-radius:6px;flex:1;height:6px}
+.steps60>.lit{background:#ed6488}
+#popup.social60 .personHero{padding:12px;gap:9px}
+#popup.social60 .personHero>.fill{min-width:0;line-height:1.35}
+#popup.social60 .personHero small{font-size:13px}
+#popup.social60 .personHero .bondBadge60{background:#fff;font-size:15px;padding:6px 9px}
+#popup.social60 .pick.date60{background:#fff7fa;border-color:#fad3e1}
+#popup.social60 .pick.confess60:not(.disabled){background:#faf3ff;border-color:#ecdefc}
+#popup.social60 .pick .bad{font-size:13px}
+#popup.social60 .pick .fill{font-size:15px}
+#popup.social60 .pick small{font-size:13px}
+#popup .done60{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:14px;background:#dbf3e9;color:#185d46;font-weight:900}
+#popup .done60 small{font-size:13px;color:inherit}
+#popup.social60 .split60{color:#a73351;background:none;font-size:14px;border:0}
+@media(max-width:359px){
+ #popup .kinGrid.relations60 :is(.pick,.memorial){gap:6px;padding:8px}
+ #popup .kinGrid.relations60 .pick .fill,#popup .kinGrid.relations60 .memorial{font-size:13px}
+ #popup .kinGrid.relations60 .bond60 .portrait{width:34px;height:34px}
+ #popup.social60 .personHero{gap:7px;padding:10px}
+ #popup.social60 .personHero .portrait{height:44px;width:44px}
+ #popup.social60 .personHero small{font-size:12px}
+}

@@ -1,0 +1,18 @@
+<link rel="manifest" href="./manifest.webmanifest?kismet=1">
+<link rel="apple-touch-icon" sizes="180x180" href="./kismet-180.png">
+<link rel="icon" sizes="192x192" href="./kismet-192.png" type="image/png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="referrer" content="no-referrer">
+<style>
+#install{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:auto;padding:24px;background:linear-gradient(#0a226470,#05163fbc),#1558bd}
+#install[hidden]{display:none}#install article{margin:auto;background:white;border-radius:28px;max-width:385px;padding:24px;box-shadow:0 20px 50px #0825344f}
+#install .appLogo{display:block;width:76px;border-radius:22%;margin:0 auto 12px}
+#install h1{font-size:26px;letter-spacing:-1px;text-align:center}
+#install ol{list-style:none;padding:0;margin:20px 0;counter-reset:step}
+#install li{position:relative;padding:4px 0 12px 42px;font-weight:650;line-height:1.44}
+#install li:before{content:counter(step);counter-increment:step;position:absolute;left:0;top:0;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#e2efff;color:#103f98;font-weight:900}
+#install li svg{display:inline-block;vertical-align:middle;color:#1572d6}
+#install .note{font-size:14px;color:#4c637a;line-height:1.48;background:#f2f6fa;border-radius:14px;padding:13px;margin-bottom:12px}
+#install button{width:100%}
+</style>

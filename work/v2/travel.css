@@ -1,0 +1,45 @@
+#scene{overflow:hidden}
+.districtArt{position:absolute;inset:-1.5%;background-size:300% 200%;background-repeat:no-repeat}
+body #map .marker.fog{opacity:.4;filter:grayscale(1) blur(.8px);pointer-events:none}
+#map .findTown{pointer-events:auto;position:absolute;top:44%;left:50%;transform:translateX(-50%);white-space:nowrap}
+body #map .marker{letter-spacing:-.3px}
+#nav .portrait{border-radius:50%;background:#ffd76f;box-shadow:0 0 0 1.5px #e5a040}
+.outside,.outside>span,.destination,.tripTabs,.leg,.rentJump{display:flex;align-items:center;gap:8px}
+.outside,.rentJump{justify-content:space-between;padding:11px 9px;border-radius:14px;background:#e8eef4;font-size:13px;font-weight:800;flex-wrap:wrap}
+.outside>span{opacity:.55;filter:grayscale(1);gap:5px}
+.outside button,.rentJump{color:#125ca6}
+.tripTabs{padding:4px;gap:4px;border-radius:14px;background:#e0e9f2}
+.tripTabs button{flex:1;padding:9px 2px;border-radius:11px;font-weight:850;font-size:14px;color:#4d6178}
+.tripTabs button.active{background:white;color:#0d635e;box-shadow:0 2px 6px #1d447021}
+.market .marketTools{flex-wrap:wrap}.market .marketTools .budgetOn{background:#126154;color:#fff}.market .tripTabs{background:#f6eac6}
+.market .tripTabs button.active{color:#764415}
+.destination{padding:9px;border-radius:18px;text-align:left;background:white;border:1px solid #dce6ee;gap:12px}
+.destination strong{font-weight:950;line-height:1.15}
+.destination small{display:block;font-size:13px;line-height:1.35;margin:5px 0}
+.destination b,.destination em{font-size:12px;color:#097361;font-style:normal}
+.destination em{color:#8156a8;font-weight:850}
+.citySheet .stack{gap:7px}.citySheet .destination{padding:10px 12px;border-radius:14px;gap:6px}.destination .fill{min-width:0}.destination .between{gap:6px;flex-wrap:wrap}.destination .between b{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.destination small{margin:4px 0 0}.destination.itinerary{border-left:4px solid #179478}.citySheet .destination>svg{flex:none}
+.routeNote,.velvet{background:#e2eff7;border-radius:16px;padding:15px;display:grid;gap:9px}
+.velvet{background:#252442;color:white}
+.velvet p,.velvet small{color:#efeaff}
+.leg{color:#677586;font-weight:700;font-size:14px}
+.leg.past{color:#107365}.leg.now{color:#1959b4;font-weight:950}
+.citySheet .atlas{min-height:480px}
+.citySheet .atlas .townPin{font-size:clamp(10px,2.75vw,13px);padding:7px 5px}
+.citySheet .atlas .town14{left:20%!important;top:21%!important}
+.citySheet .atlas .town17{left:81%!important}
+.citySheet .atlas .town13{left:81%!important;top:6%!important}
+.citySheet .atlas .town10{left:13%!important;top:45%!important}
+.citySheet .atlas .town11{left:13%!important;top:58%!important}
+.citySheet .atlas .town3{left:36%!important;top:55%!important}
+.citySheet .atlas .town2{left:45%!important;top:26%!important}
+.citySheet .atlas .town15{left:43%!important;top:35%!important}
+.citySheet .atlas .town4{left:78%!important}
+.citySheet .atlas .town1{left:47%!important}
+.eventSheet .question.incoming{background:linear-gradient(145deg,#dff5f0,#f2fcfb);border:1px solid #b3e2db}
+.incoming p{background:white;padding:13px;border-radius:4px 18px 18px 18px}
+@media(max-width:370px){body #map #labels .marker{font-size:11px;padding:5px}}
+@media(max-height:500px){body #map #labels .marker{font-size:12px;flex-direction:row;padding:4px;min-height:30px}#map #mapfoot{bottom:4px}#mapfoot button.location{padding:5px 10px}}
+
+.emptyProjects,.pitch{display:grid;gap:5px;border-radius:16px;background:#e5eff8;padding:13px 15px}.emptyProjects{text-align:center;justify-items:center;padding:24px 18px;gap:10px;color:#254563}.pitch b{font-size:13px;color:#096b59}.eventSheet:has(.pitch) .stack{gap:8px}.eventSheet:has(.pitch) .pick{padding:12px;min-height:50px}.eventSheet:has(.pitch) .question{padding:13px}.eventSheet:has(.pitch) .question p{font-size:15px;line-height:1.35;margin-bottom:0}
+@media(max-height:680px){.eventSheet:has(.pitch) #pane .stack{gap:6px;padding:9px 13px}.eventSheet:has(.pitch) .head{padding:8px 13px}.eventSheet:has(.pitch) .question,.eventSheet .pitch{padding:8px 10px}.eventSheet:has(.pitch) .question p{margin-top:5px;padding:7px 9px;font-size:14px;line-height:1.24}.eventSheet:has(.pitch) h3{font-size:15px;margin:0}.eventSheet:has(.pitch) .pick{min-height:43px;font-size:15px;padding:8px 10px}.eventSheet .pitch{gap:1px}.eventSheet .pitch b{font-size:12px}}
