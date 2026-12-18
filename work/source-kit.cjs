@@ -83,6 +83,8 @@ if (task === 'archive') {
     run(maps, 'places.cjs', standalone, '--shot')
     run(maps, 'tales.cjs', standalone)
     run(maps, 'menus66.cjs', standalone)
+    run(maps, 'identity68.cjs', standalone)
+    run(maps, 'spark68.cjs', standalone)
   }
   if (task === 'balance') {
     for (const mode of ['free','paid','fixed','noClaims','effort','neglect','rentRetry','cheat','deny','housing','roomIdle','travel','seek','plain']) run(endgame, 'run.cjs', mode)

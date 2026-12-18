@@ -31,13 +31,16 @@ function belongings(){
  const items=equipment.filter(([k])=>has(k))
  return '<div class="profileBox totalWorth"><small>Net varlık</small><strong>'+tl(netAssets())+'</strong></div>'+
  option('money','Cüzdan','',wallet)+cafeLink()+tradeLink()+
- (g.bg===3?shopShortcut():'') +option(propertyArt(g.house),houses[g.house]+' · '+town(g.residence),(g.house>=3?'Satış değeri '+tl(homeSale):isRent62()?'Depozito '+tl(deposit62()):''),()=>isRent62()?rentHub62():housing())+
- (v?option(vehicleArt(g.vehicle),v[0],'Satış değeri '+tl(carSale),()=>listing(g.vehicle)):option('car-front','Araç ilanları','',()=>market(0)))+
- fold('shopping-bag','Eşyalarım','',pair('Gar albümü',g.archive+' / 3')+(items.map(([k,t,d])=>pair(gearLabel(k,t),d)).join('')||'<small>Henüz ekipmanın yok.</small>')+marketLink())
+ (g.bg===3?shopShortcut():'')+
+ (g.house>=3?fold('home',houses[g.house]+' · '+town(g.residence),'Satış değeri '+tl(homeSale),
+   pair('Aylık gider',tl(housingFee(g.house,g.residence)))+pair('Mevsimlik mutluluk','+'+housingBoost(g.house))):
+  isRent62()?option('home','Kira sözleşmesi · '+town(g.residence),'Depozito '+tl(deposit62()),()=>rentHub62()):'')+
+ (v?option(vehicleArt(g.vehicle),v[0],'Satış değeri '+tl(carSale),()=>listing(g.vehicle)):'')+
+ (g.archive||items.length?fold('shopping-bag','Eşyalarım','',(g.archive?pair('Gar albümü',g.archive+' / 3'):'')+items.map(([k,t,d])=>pair(gearLabel(k,t),d)).join('')):'')
 }
 function character(page=0){
  const tabs=['Genel','Beceriler','Varlıklar']
- modal('Profil','<div class="profileId">'+avatar(g.appearance,age(),68)+'<div class="fill"><h2>'+esc(g.name)+'</h2><small>'+age()+' yaşında · '+originName54()+'</small><b>Seviye '+g.level+' · '+jobTitle()+'</b></div></div>'+
+ modal('Profil','<div class="profileId">'+profileGender68(page)+'<div class="fill"><h2>'+esc(g.name)+'</h2><small>'+age()+' yaşında · '+originName54()+'</small><b>Seviye '+g.level+' · '+jobTitle()+'</b></div></div>'+
  '<div class="subTabs">'+tabs.map((t,j)=>btn(t+(j===1&&g.points?noticeDot66('Dağıtılabilir beceri puanı'):''),()=>character(j),j===page?'active':'')).join('')+'</div>'+
  [aboutMe,skillPage,belongings][page](),null,'profilePage')
 }

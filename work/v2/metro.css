@@ -8,7 +8,7 @@ dialog.tipBox[open]{position:fixed;inset:0;margin:auto;display:grid;gap:14px;pad
 dialog.tipBox::backdrop{background:#0a18315c;backdrop-filter:blur(4px)}.tipBox p,.tipBox h3{margin:0}
 .stake,.passFace{background:linear-gradient(130deg,#18466a,#25204d);border-radius:18px;color:#fff;padding:18px;display:grid;gap:11px}
 .passFace{background:radial-gradient(ellipse at right bottom,#39bfc3 0 15%,transparent 15.4% 19%,#ffffff30 19.4% 29%,transparent 29.5%),linear-gradient(145deg,#164b7c,#0d8478);padding:22px}
-.stake small,.passFace small{color:#e5eef9}.passFace>span{font-size:18px;font-weight:950}.passFace strong,.stake>strong{font-size:30px;font-weight:950}.stake>strong{text-align:center}
+.stake small,.passFace small{color:#e5eef9}.passFace>span{display:flex;align-items:center;gap:7px;font-size:18px;font-weight:950}.passFace strong,.stake>strong{font-size:30px;font-weight:950}.stake>strong{text-align:center}
 .stake input[type=range]{width:100%;height:42px;padding:0;margin:0;accent-color:#84e8d1;touch-action:none}
 .stake .row{gap:6px}.stake .btn.light{padding:12px 3px;color:#213253;background:#edf9ff;font-size:14px}
 #popup.market .mtabs{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1.2fr;gap:1px}

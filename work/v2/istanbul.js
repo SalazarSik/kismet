@@ -51,7 +51,8 @@ function cityState(s,fresh=false){
  number('ethic',100,-100);number('heat');number('shadow',500);number('suspended',4);number('stall',6)
  number('pitch64',360);number('archive',3,0,s.flags.includes('album')?3:0);number('ticket',999,-1,-1);number('lottoTurn',360,-1,-1)
  if(!Array.isArray(s.matches))s.matches=[]
- s.matches=s.matches.filter(m=>m&&friendPool.includes(m.name)&&Number.isInteger(m.born)&&Math.abs(m.born)<=100&&Number.isInteger(m.area)&&city[m.area]&&m.face&&typeof m.face==='object').slice(0,12).map(m=>({...m,face:cleanLook({appearance:m.face,face:1})}))
+ if(s.spark68)s.spark68=sparkProfile68(s.spark68)
+ s.matches=s.matches.filter(m=>m&&(friendPool.includes(m.name)||isSparkName68(m.name))&&Number.isInteger(m.born)&&Math.abs(m.born)<=100&&Number.isInteger(m.area)&&city[m.area]&&m.face&&typeof m.face==='object').slice(0,12).map(m=>({...m,gender:cleanGender68(m.gender),face:cleanLook({appearance:m.face,face:1})}))
  if(s.candidate&&(!Number.isInteger(s.candidate.born)||18+Math.floor(s.turn/4)+s.candidate.born<18||Math.abs(s.candidate.born)>100))delete s.candidate
  s.rel=s.rel.slice(0,6+s.matches.length)
  while(s.rel.length<6+s.matches.length)s.rel.push(40)

@@ -28,7 +28,7 @@ npm test
 
 - `npm run dev` ile önizlemeyi başlat. Sayfayı yenilediğinde son kod derlenir. Önizleme sadece oyun sayfasını sunar.
 - `npm run build` tek dosyalık oyunu yeniden üretir. Kaynaklar `work/v2` altında. Derleme sırası `work/v2/build.cjs` içinde.
-- `npm run pwa` telefon için ana ekran uygulamasını `outputs/Kismet-6.7.0-PWA/` içine hazırlar. Sürümü kökteki `package.json` dosyasından alır.
+- `npm run pwa` telefon için ana ekran uygulamasını `outputs/Kismet-6.8.0-PWA/` içine hazırlar. Sürümü kökteki `package.json` dosyasından alır.
 - `npm test` ikisini de üretir, sürümü ve güncelleme dosyasının bütünlüğünü kontrol eder.
 - `npm run source` kaynak ZIP dosyasını yeniler ve içerdiği dosyaları doğrular. Yalnızca bu komut Python 3.9 veya üstünü gerektirir.
 
@@ -62,7 +62,7 @@ Semtlerdeki ek duraklar için `tales65.js`, ana etkinlikler için `borough65.js`
 
 `work/v2/neighborhood64.js` içindeki her ek durak yalnızca kendi semtinde açılır. Yeni bir durak eklerken aynı kimliği `pins64.js` içinde ilgili semte yerleştir. Konum, kırpılmamış görselde işaret ucunun soldan ve üstten yüzde uzaklığıdır. Üst kenardaki yapılar için üçüncü değer olarak `'below'` kullanılabilir. Keşif damgasını semtin ana etkinliği verir.
 
-Güncelleme ve kayıt aktarımı testi için `PWA_59` ile `PWA_60` ortam değişkenlerini açılmış 5.9 ve 6.0 paket klasörlerine ayarla. `npm test` sonrasında `node work/iphone/qa-release-path.cjs outputs/Kismet-6.7.0-PWA` ile testi başlat. Eski PWA paketleri depoda tutulmaz.
+Güncelleme ve kayıt aktarımı testi için `PWA_59` ile `PWA_60` ortam değişkenlerini açılmış 5.9 ve 6.0 paket klasörlerine ayarla. `npm test` sonrasında `node work/iphone/qa-release-path.cjs outputs/Kismet-6.8.0-PWA` ile testi başlat. Eski PWA paketleri depoda tutulmaz.
 
 ## Başka bir cihazda geliştir
 

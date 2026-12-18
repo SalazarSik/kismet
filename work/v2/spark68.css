@@ -1,0 +1,207 @@
+/* Kıvılcım fills the viewport. Only the editor and the list of matches scroll. */
+body dialog#popup.sparkApp68[open]{
+ --berry:#ae2752;--jam:#e74469;--plum:#302641;--rim:#edced6;
+ position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;
+ border:none;border-radius:0;margin:0;padding:0;box-shadow:none;overflow:hidden;
+ color:var(--plum);background:linear-gradient(170deg,#fff9ee 0%,#fff3ef 46%,#ffe1e7 100%);animation:none
+}
+#popup.sparkApp68 #pane{
+ display:flex;flex-direction:column;max-width:510px;height:100%;margin:auto;
+ padding:env(safe-area-inset-top,0px) max(14px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))
+}
+#popup.sparkApp68 #pane .head{
+ flex:none;position:static;border:none;background:none;padding:clamp(6px,1.4dvh,15px) 0;gap:6px;min-height:0
+}
+#popup.sparkApp68 .head .plain,#popup.sparkApp68 #title .infoDot{
+ padding:0;border:1px solid #efd9df;background:#fffdf9;box-shadow:0 2px 0 #ecd3d5;
+ border-radius:50%;color:var(--plum);width:42px;height:42px
+}
+#popup.sparkApp68 #title{
+ display:flex;align-items:center;justify-content:center;gap:6px;color:var(--plum);font-size:25px;letter-spacing:-1px
+}
+#popup.sparkApp68 #title .infoDot{border:none;background:transparent;color:var(--berry);box-shadow:none;margin:0 -12px 0 -7px}
+#popup.sparkApp68 #pane>.stack{
+ display:flex;flex:1;min-height:0;gap:clamp(9px,1.9dvh,20px);padding:0;background:transparent
+}
+.sparkTabs68,.sparkActions68{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:2px;flex:none
+}
+.sparkTabs68{
+ background:#fffdfd;border:1px solid #f0d4db;box-shadow:0 4px 15px #8c204517;border-radius:23px;padding:5px
+}
+.sparkTabs68 button{
+ flex-direction:column;border-radius:17px;gap:3px;font-size:13px;line-height:1.1;min-height:55px;color:#645975
+}
+.sparkTabs68 .portrait{border-radius:50%}
+.sparkTabs68 button[aria-pressed=true]{color:#96214a;background:#ffe0e7}
+.sparkTabs68 button>svg{width:24px;height:24px}
+.sparkActions68 button{
+ --action:#fff;--shade:#d9d2e5;--accent:#564965;
+ flex-direction:column;font-size:14px;line-height:1.25;gap:9px;color:var(--accent);min-width:0
+}
+.sparkActions68 .act68-super{--action:#e1f5ff;--shade:#90c6e4;--accent:#175c9e}
+.sparkActions68 .act68-like{--action:#ffe7ec;--shade:#ef9fac;--accent:#a32651}
+.sparkActions68 button>span{
+ display:grid;place-items:center;position:relative;background:var(--action);border-radius:50%;
+ width:clamp(54px,8.3dvh,78px);aspect-ratio:1;border:2px solid var(--plum);
+ box-shadow:0 4px 0 var(--shade),0 5px 0 var(--plum),0 7px 12px #8e476019
+}
+.sparkActions68 button b{
+ position:absolute;top:-4px;right:-5px;background:var(--accent);color:white;min-width:26px;height:26px;
+ font-size:15px;line-height:22px;border:2px solid #fff;border-radius:15px
+}
+.sparkActions68 button:active:not(:disabled)>span{transform:translateY(3px);box-shadow:0 1px 0 var(--plum)}
+.sparkActions68 button:disabled{filter:saturate(.4);opacity:.7}
+.deck68,.sparkEmpty68,.match68{flex:1;min-height:0;position:relative}
+.sparkCard68{
+ display:flex;flex-direction:column;height:100%;background:white;overflow:hidden;border-radius:28px;
+ position:relative;border:2.5px solid var(--plum);box-shadow:0 4px 0 var(--plum),0 10px 20px #ab365c16;
+ touch-action:none;isolation:isolate;transform-origin:50% 85%
+}
+.sky68{display:flex;align-items:end;justify-content:center;flex:1;min-height:0;position:relative;overflow:hidden;border-bottom:2px solid var(--plum)}
+.sky68-0{background:linear-gradient(#87daee,#fee7b3 90%);--water68:#65bbda}
+.sky68-1{background:linear-gradient(#b2a7ef,#ffb4bc 65%,#ffebc0);--water68:#93bced}
+.sky68-2{background:linear-gradient(#ffa893,#ffeabc 86%);--water68:#7eced8}
+.sky68 .sun68{position:absolute;top:8%;right:8%;width:18%;aspect-ratio:1;background:#fff39b;border-radius:50%;box-shadow:0 0 0 9px #ffffed3d,0 0 0 20px #ffffed29}
+.sky68 .air68,.sky68 .shore68{position:absolute;left:0;width:100%;height:auto}
+.sky68 .air68{top:0}
+.sky68 .shore68{bottom:-1px}
+#popup .sky68 .portrait{
+ position:relative;width:98%;height:98%;border-radius:0;background:none;max-height:none;max-width:none;
+ filter:drop-shadow(1px 5px 0 #47335c25)
+}
+.place68{
+ display:flex;align-items:center;gap:4px;padding:6px 11px;position:absolute;bottom:12px;left:12px;font-size:14px;font-weight:950;
+ background:#fffdf4;color:var(--plum);border:1.8px solid var(--plum);border-radius:20px;box-shadow:0 2px 0 #302641
+}
+.place68 svg{color:var(--jam);stroke-width:3}
+.bio68{display:grid;gap:9px;padding:clamp(12px,2.2dvh,22px) 18px}
+.name68{display:flex;align-items:center;gap:10px}
+.self68 .name68 h2{overflow-wrap:anywhere}
+.self68 .bio68 p{overflow-wrap:anywhere}
+.self68 .hobbies68{gap:4px;flex-wrap:wrap}
+.self68 .hobbies68 span{padding-inline:6px}
+.self68 .hobbies68:empty,.self68 .bio68 p:empty{display:none}
+#popup .bio68 h2,#popup .sparkPerson68 h2{font-size:clamp(23px,6.7vw,30px);letter-spacing:-1px;line-height:1.1}
+.name68 small{color:#7d657a;font-size:14px;font-weight:800}
+#popup .bio68 p{font-size:16px;color:#54485e;line-height:1.32;min-height:2.64em}
+.hobbies68{display:flex;gap:7px}
+.hobbies68 span{
+ display:inline-flex;align-items:center;gap:5px;background:#fff0df;border-radius:16px;padding:6px 10px;
+ font-weight:900;font-size:13px;color:#7c432d
+}
+.hobbies68 span:nth-child(even){background:#eeeaff;color:#5f4097}
+.hobbies68 span.twin68{background:#d5f7ed;color:#166446}
+.swipe68{display:none;position:absolute;top:9%;padding:11px;background:white;border:3px solid var(--plum);border-radius:24px;box-shadow:0 4px 0 var(--plum)}
+[data-swipe=skip] .swipeSkip68{display:block;right:7%;transform:rotate(14deg)}
+[data-swipe=like] .swipeLike68{display:block;left:7%;transform:rotate(-14deg)}
+[data-swipe=super] .swipeSuper68{display:block;align-self:center;top:25%}
+#matchMsg:not(:empty){
+ position:absolute;top:13px;left:50%;transform:translateX(-50%);padding:8px 14px;background:var(--plum);
+ border-radius:25px;color:white;font-size:14px;white-space:nowrap;pointer-events:none
+}
+.sparkEmpty68,.match68{
+ display:flex;height:100%;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:13px;
+ background:linear-gradient(145deg,#fff,#ffedf2);border:2px solid var(--rim);border-radius:26px
+}
+.sparkGo68{
+ min-height:48px;background:var(--berry);box-shadow:0 3px 0 #741a42;border-radius:17px;color:white;
+ font-size:16px;padding:8px 24px;flex:none;min-width:55%
+}
+.match68{background:radial-gradient(ellipse at 50% 42%,#fff9e8,#ffd3dd);gap:8px}
+.pair68{display:flex;align-items:center;justify-content:center;position:relative}
+#popup .pair68 .portrait{width:min(32vw,17dvh,150px);height:auto;border:3px solid var(--plum);border-radius:50%;background:#ffcc89;transform:rotate(-8deg)}
+#popup .pair68 .portrait:nth-child(2){transform:rotate(8deg);background:#b6e9ff;margin-left:-10px}
+.pair68 svg:last-child{position:absolute}
+#popup .match68 h2{font-size:clamp(28px,5dvh,48px);font-weight:1000;color:var(--berry);letter-spacing:-1.5px}
+.again68{min-height:44px;color:var(--berry)}
+@media(prefers-reduced-motion:no-preference){
+ .pair68 svg:last-child{animation:beat68 .43s ease-out 2}
+ .sparkCard68{animation:deal68 .2s ease-out}
+}
+@keyframes beat68{50%{transform:scale(1.29) rotate(12deg)}}
+@keyframes deal68{from{opacity:.6;translate:0 5px}}
+
+.sparkScroll68{
+ flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;
+ display:flex;flex-direction:column;gap:9px;padding:1px 2px 5px
+}
+.sparkScroll68>*{flex:none}
+.sparkRow68,.sparkPerson68{
+ display:flex;align-items:center;gap:10px;text-align:left;overflow-wrap:anywhere;background:#fff;
+ border:1px solid var(--rim);border-radius:20px;padding:10px 12px
+}
+.sparkPerson68{background:linear-gradient(130deg,#ffe3c6,#ffc4cc);padding:15px}
+.sparkPerson68 .portrait{border-radius:50%;background:#fff9df;border:2px solid var(--plum)}
+#popup .sparkPerson68 h2{font-size:21px}
+.sparkPerson68 small{margin-top:3px;color:#675261}
+#popup .edit68 h3,.edit68 label{font-size:16px;font-weight:1000;display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+#popup .edit68 textarea{
+ resize:none;border:1px solid var(--rim);background:white;font:inherit;font-size:16px;min-height:74px;
+ line-height:1.35;padding:10px 12px;user-select:text;-webkit-user-select:text;touch-action:auto
+}
+.interestGrid68,.pref68{display:grid;gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pref68{grid-template-columns:repeat(4,minmax(0,1fr))}
+.interestGrid68 button,.pref68 button{
+ font-size:14px;padding:4px 0;min-height:44px;border-radius:14px;border:1px solid var(--rim);background:white;gap:5px
+}
+.edit68 button[aria-pressed=true]{border:2px solid var(--jam);color:#96214a;background:#ffdee7}
+.sparkScroll68 button:disabled{opacity:.58}
+@media(max-height:720px),(max-width:355px){
+ #popup.sparkApp68 #pane{padding-inline:max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right))}
+ #popup.sparkApp68 #pane .head{padding:5px 0}
+ #popup.sparkApp68 #pane>.stack{gap:10px}
+ .sparkTabs68{padding:4px}
+ .sparkTabs68 button{min-height:45px;font-size:12px;gap:1px}
+ .sparkActions68 button{font-size:13px;gap:7px}
+ .sparkActions68 button>span{width:52px}
+ .sparkActions68 button>span svg{width:29px;height:29px}
+ .sparkActions68 button b{font-size:14px;min-width:23px;height:23px;line-height:19px}
+ #popup .bio68 p{font-size:14px;line-height:1.22;min-height:2.44em}
+ .bio68{gap:5px;padding:10px 13px}
+ .hobbies68 span{padding:4px 8px;font-size:12px}
+ .place68{padding:5px 9px;left:9px;bottom:9px;font-size:13px}
+ .sparkScroll68{gap:6px}
+ .sparkPerson68{padding:8px}
+ .sparkPerson68 .portrait{width:48px;height:48px}
+ #popup .sparkPerson68 h2{font-size:18px}
+ .interestGrid68 button,.pref68 button{font-size:13px;gap:3px;min-height:40px}
+ .match68{gap:5px}
+}
+@media(max-height:610px) and (orientation:portrait){
+ #popup .edit68{gap:5px}
+ #popup .edit68 h3,#popup .edit68 label{margin:0;font-size:14px}
+ #popup .edit68 textarea{min-height:0;height:54px;padding:5px 10px}
+ .edit68 .sparkPerson68{padding:6px 10px}
+ .edit68 .sparkPerson68 .portrait{width:41px;height:41px}
+ .edit68 .sparkPerson68 h2{font-size:16px}
+ .edit68 .sparkPerson68 small{margin:0;font-size:12px}
+ .edit68 .interestGrid68,.edit68 .pref68{gap:4px}
+}
+@media(max-height:510px){
+ body dialog#popup.sparkApp68[open]{overflow-y:auto}
+ #popup.sparkApp68 #pane{min-height:510px}
+}
+@media(orientation:landscape) and (max-height:550px) and (min-width:570px){
+ body dialog#popup.sparkApp68[open]{overflow:hidden}
+ #popup.sparkApp68 #pane{min-height:0;max-width:850px}
+ #popup.sparkApp68 #pane>.stack{display:grid;grid-template-columns:minmax(0,1fr) 125px;grid-template-rows:minmax(0,1fr) auto;gap:10px}
+ .sparkTabs68{grid-column:1/-1}
+ .sparkTabs68 button{min-height:32px;flex-direction:row;gap:6px}
+ .sparkActions68{grid-template-columns:1fr;gap:3px}
+ .sparkActions68 button{flex-flow:row;justify-content:flex-start;gap:9px;font-size:12px}
+ .sparkActions68 button>span{width:40px;flex:none}
+ .sparkActions68 button>span svg{width:21px;height:21px}
+ .sparkActions68 button b{font-size:12px;min-width:18px;height:18px;line-height:14px}
+ .sparkCard68{display:grid;grid-template-columns:45% 1fr}
+ .sky68{border:none;border-right:2px solid var(--plum)}
+ .bio68{align-content:center;padding:7px}
+ .sparkGo68.save68,.sparkGo68.editSelf68{align-self:center;padding-inline:10px}
+ .self68 .name68{flex-wrap:wrap;gap:4px}
+ #popup .self68 .bio68 h2{font-size:18px}
+ .sparkScroll68:not(.edit68),.sparkEmpty68{grid-column:1/-1}
+ .match68{display:grid;grid-template-columns:40% 1fr;align-content:center;gap:3px;padding:10px}
+ .match68 .pair68{grid-row:1/5}
+ .match68 .sparkGo68,.match68 .again68{min-height:33px;padding:4px}
+ .match68 p{font-size:13px}
+}

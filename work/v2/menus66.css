@@ -35,3 +35,43 @@
  #popup.profilePage #pane .personal66>.pick{font-size:13px;padding-inline:8px}
  #popup.profilePage #pane .personal66>.pick>svg:first-child{width:23px}
 }
+
+/* Links and disclosures share the same leading column. Keep portraits and product art out of it. */
+#popup:not(.playing) #pane{
+ --menu-icon:24px;--menu-tile:34px;--menu-fill:#eff5fb
+}
+html[data-palette]:not([data-palette="0"]) #popup:not(.playing) #pane{--menu-fill:var(--tint51)}
+#popup:not(.playing) #pane :is(.stack,.personal66,.peekBody)>.pick:has(>svg[width="29"]:first-child),
+#popup:not(.playing) #pane .peek:not(.gearFold)>summary{
+ min-height:52px;align-items:center;gap:10px;padding:8px 12px;font-size:var(--menu-size,15px)
+}
+#popup:not(.playing) #pane :is(.stack,.personal66,.peekBody)>.pick>svg[width="29"]:first-child,
+#popup:not(.playing) #pane .peek:not(.gearFold)>summary>.peekPic:has(>svg),
+#popup.walletSheet #pane .bankBadge{
+ flex:none;width:var(--menu-tile);height:var(--menu-tile);max-width:none;border-radius:11px
+}
+#popup:not(.playing) #pane :is(.stack,.personal66,.peekBody)>.pick>svg[width="29"]:first-child{background:var(--menu-fill)}
+#popup:not(.playing) #pane :is(.stack,.personal66,.peekBody)>.pick>svg[width="29"]:first-child,
+#popup:not(.playing) #pane .peek:not(.gearFold)>summary>.peekPic>svg,
+#popup.walletSheet #pane .bankBadge>svg{
+ width:var(--menu-tile);height:var(--menu-tile);padding:calc((var(--menu-tile) - var(--menu-icon))/2)
+}
+#popup.walletSheet #pane .bankLink{min-height:52px;padding:9px 13px;font-size:15px}
+#popup.walletSheet .bankLink>svg:last-child{width:18px;height:18px}
+#popup.profilePage #pane .personal66:has(>:nth-child(2)){--menu-size:clamp(12px,3.5vw,15px)}
+
+/* Keep the same symbol slot when switching between the pass and the active filter. */
+.atlasSheet .tools62>button{
+ min-height:42px;gap:clamp(3px,1vw,5px);padding:5px clamp(5px,1.8vw,10px);
+ font-size:clamp(11px,3.15vw,14px);white-space:nowrap
+}
+.atlasSheet .tools62 .filter62 .caticon{display:inline-grid;width:18px;height:18px;border-radius:6px}
+.atlasSheet .tools62>button>svg:first-child,.atlasSheet .tools62 .caticon>svg,
+.atlasSheet .mapCaption>.cardLink>svg,#choose62 .caticon>svg,#filterBar .caticon>svg{
+ display:block;width:18px;height:18px
+}
+#filterBar .caticon,#choose62 .caticon{width:25px;height:25px}
+@media(max-height:735px){
+ body #map #filterBar{padding-block:1px 2px}
+ #filterBar .caticon{width:22px;height:22px}
+}

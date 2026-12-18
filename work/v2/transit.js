@@ -22,8 +22,8 @@ function transit(d,ferry=false){
 function fareTo(d){const t=transit(d);return g.here===d?[0,0]:[t.en,t.bill]}
 function passCenter(back=cityMap){
  const price=g.study?90:180,avoided=commuting(g.job,g.residence)*3,lock=covered(g.job)?(once('pass')?'Bu mevsimde abonmanın aktif.':'Ücretsiz geçiş hakkın var.'):need(0,price*3)
- modal('İstanKart','<div class="passFace"><span>İstanKart</span><strong>'+passName()+'</strong><small>'+esc(g.name)+' · '+(covered(g.job)?'Ücretsiz geçiş':g.study?'%50 indirim':'Tam ücret')+'</small></div>'+
- passBenefits63()+fold('calendar-days','Kart hakları','',pair('Standart','Tam ücret')+pair('Öğrenci','%50 indirim')+pair('Kurum','İşveren öder')+pair('65 yaş ve üzeri','Ücretsiz')+(tierPerk()?pair('İskele '+currentCard().name,'%'+tierPerk()*10+' ek indirim'):'')+
+ modal('İstanKart','<div class="passFace"><span>'+i('istanKart67',30)+'İstanKart</span><strong>'+passName()+'</strong><small>'+esc(g.name)+' · '+(covered(g.job)?'Ücretsiz geçiş':g.study?'%50 indirim':'Tam ücret')+'</small></div>'+
+ passBenefits63()+fold('istanKart67','Kart hakları','',pair('Standart','Tam ücret')+pair('Öğrenci','%50 indirim')+pair('Kurum','İşveren öder')+pair('65 yaş ve üzeri','Ücretsiz')+(tierPerk()?pair('İskele '+currentCard().name,'%'+tierPerk()*10+' ek indirim'):'')+
  '<small>Bakiye yetmezse işe ve sağlık 74 veya altındayken parka birer bilet avansı alabilirsin. Mevsim sonunda ödersin.</small>')+
  option('calendar-days','Mevsimlik abonman',once('pass')?'Aktif · Mevsim sonuna kadar':tl(price*3)+' tek ödeme · 3 ay',()=>detail('Abonman',pair('Peşin ödeme','−'+tl(price*3))+pair('Geçerlilik',date()+' · 1 tur')+(avoided?pair('İşe gidiş · 3 ay',tl(avoided))+pair('Abonmanla fark',tl(avoided-price*3)):'')+'<p>Mevsim sonuna kadar sınırsız biniş. Otomatik yenilenmez.</p>',lock,()=>{
  if(covered(g.job)||need(0,price*3))return

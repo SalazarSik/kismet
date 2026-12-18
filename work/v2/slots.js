@@ -52,7 +52,7 @@ function showHome(){
  '<div class="landing'+(s?' continuing':'')+'">'+again+
  (count<slotIds.length?btn(i('plus',24)+'Yeni hayat',()=>newIn(),'sail newLife'+(s?' frosted':'')):'')+
  btn(i('book-open',22)+'Kayıtlarım',slotList,'sail frosted library')+
- '<div class="menuFoot">'+btn(i('upload',17)+'Kayıt yükle',transfer,'bare')+(version?btn(i('refresh-cw',15)+'Güncellemeler',updateCenter,'bare version'):'<small class="testVersion">v6.7.0 · Yerel</small>')+'</div>'+
+ '<div class="menuFoot">'+btn(i('upload',17)+'Kayıt yükle',transfer,'bare')+(version?btn(i('refresh-cw',15)+'Güncellemeler',updateCenter,'bare version'):'<small class="testVersion">v6.8.0 · Yerel</small>')+'</div>'+
  '<div id="menuUpdate"></div></div>'
  if(version)showUpdateLink()
 }

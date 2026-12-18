@@ -1,0 +1,110 @@
+// Offline UI checks with synthetic saves. The game never touches a real phone or save slot.
+'use strict'
+const path=require('node:path'),assert=require('node:assert/strict')
+const {webkit,chromium}=require('playwright-core')
+const launch=require('../next60/browser.cjs')
+const url=require('node:url').pathToFileURL(path.resolve(process.argv[2]||path.join(__dirname,'Kismet.html'))).href
+async function check(browser,width,height){
+ const page=await browser.newPage({offline:true,isMobile:true,hasTouch:true,viewport:{width,height},reducedMotion:'reduce'})
+ const errors=[]
+ page.on('pageerror',err=>errors.push(err.message))
+ page.setDefaultTimeout(6500)
+ const tap=s=>page.locator(s).first().tap()
+ const ev=(f,a)=>page.evaluate(f,a)
+ const shot=async name=>{if(process.argv.includes('--shot'))await page.screenshot({path:path.join(__dirname,'spark68-'+width+'-'+name+'.png'),animations:'disabled'})}
+ const rights=()=>ev(()=>[sparkLeft68('like'),sparkLeft68('super')])
+ async function fits(name){
+  await shot(name)
+  const dims=await ev(()=>[pop.clientWidth-innerWidth,pop.clientHeight-innerHeight,pop.scrollWidth-pop.clientWidth,pop.scrollHeight-pop.clientHeight,
+   ...[...pop.querySelectorAll('.sparkActions68 button, .sparkTabs68 button, .sparkGo68')].map(el=>{
+    const r=el.getBoundingClientRect()
+    return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))?0:1
+   })])
+  assert.ok(dims.every(d=>d===0),name+' '+width+': '+dims)
+ }
+ async function swipe(dx,dy){
+  const box=await page.locator('#dateCard').boundingBox()
+  const x=box.x+box.width/2,y=box.y+box.height/2
+  await page.mouse.move(x,y);await page.mouse.down()
+  await page.mouse.move(x+dx,y+dy,{steps:4});await page.mouse.up()
+ }
+ try{
+  await page.goto(url);await tap('.newLife');await tap('.a18')
+  await tap('[data-gender68="woman"]');await shot('start')
+  for(let j=0;j<5;j++)await page.locator('.creator .btn').last().tap()
+  await ev(()=>{g.event=null;closePage();commit();character(2)})
+  const assets=()=>page.locator('#pane>.stack').innerText()
+  assert.doesNotMatch(await assets(),/Araç ilanları|Sarı Site|Aile evi|Gar albümü|Eşyalarım/)
+  await shot('assets')
+  await ev(()=>{g.vehicle=0;g.house=3;g.items.push('bed');character(2)})
+  const listing=await ev(()=>motors[0][0])
+  assert.ok((await assets()).includes(listing))
+  assert.match(await assets(),/Çatı katı/)
+  assert.match(await assets(),/Eşyalarım/)
+  await ev(()=>{g.vehicle=-1;g.house=0;g.items.pop();character(2)})
+  assert.ok(!(await assets()).includes(listing))
+  await ev(()=>wallet());await shot('wallet')
+  assert.equal(await ev(()=>[...pop.querySelectorAll('button.pick')].find(b=>b.querySelector('.fill')?.textContent.trim()==='İstanKart')?.firstElementChild?.innerHTML===new DOMParser().parseFromString(i('istanKart67',29),'text/html').body.firstElementChild.innerHTML),true)
+  await ev(()=>character());await shot('profile')
+  await ev(()=>{people();Math.random=()=>.137})
+  await tap('.spark60');await fits('browse')
+  assert.deepEqual(await rights(),[3,1])
+  const original=await ev(()=>g.candidate.name)
+  await swipe(-104,2)
+  assert.notEqual(await ev(()=>g.candidate.name),original)
+  assert.deepEqual(await rights(),[3,1])
+  await tap('.tab68-2');await fits('editor')
+  await page.locator('#about68').fill('Kahve & kitap <b>mola</b>')
+  for(const k of [1,4,6])await tap('[data-interest68="'+k+'"]')
+  assert.equal(await page.locator('[data-interest68]:disabled').count(),6)
+  await tap('[data-want68=man]');await shot('preferences')
+  await tap('.save68');await fits('self')
+  assert.equal(await page.locator('.bio68 p').textContent(),'Kahve & kitap <b>mola</b>')
+  assert.equal(await page.locator('.bio68 p b').count(),0)
+  await tap('.tab68-0')
+  const person=await ev(()=>g.candidate)
+  assert.equal(person.gender,'man')
+  assert.equal(await ev(()=>sparkOdds68(g.candidate,true)>sparkOdds68(g.candidate,false)),true)
+  await page.reload();await tap('.resume');await ev(()=>{Math.random=()=>.05;people()});await tap('.spark60')
+  assert.deepEqual(await ev(()=>g.candidate),person)
+  await tap('.tab68-2');await tap('.editSelf68')
+  assert.equal(await page.locator('#about68').inputValue(),'Kahve & kitap <b>mola</b>')
+  await tap('.tab68-0')
+  await swipe(0,-110);await fits('match')
+  assert.deepEqual(await rights(),[3,0])
+  assert.deepEqual(await ev(()=>g.matches[0]),person)
+  await tap('.again68')
+  assert.equal(await page.locator('.act68-super').isDisabled(),true)
+  const next=await ev(()=>g.candidate.name)
+  await swipe(0,-100);assert.equal(await ev(()=>g.candidate.name),next)
+  await tap('.tab68-1');await fits('people')
+  await tap('.sparkRow68')
+  assert.ok((await page.locator('#pane').innerText()).includes(person.name))
+  await ev(()=>{Math.random=()=>.999;dating()})
+  await swipe(108,6)
+  assert.deepEqual(await rights(),[2,0])
+  await tap('.act68-like');await tap('.act68-like')
+  assert.deepEqual(await rights(),[0,0])
+  await fits('spent')
+  assert.equal(await page.locator('#dateCard').count(),0)
+  await page.reload();await tap('.resume')
+  assert.deepEqual(await rights(),[0,0])
+  assert.deepEqual(await ev(()=>g.spark68),{bio:'Kahve & kitap <b>mola</b>',tags:[1,4,6],want:'man'})
+  await ev(()=>{g.event=null;advance();g.event=null;commit();dating()})
+  assert.deepEqual(await rights(),[3,1])
+  assert.equal(await ev(()=>g.candidate.gender),'man')
+  assert.equal(await ev(()=>g.matches[0].name),person.name)
+  assert.equal(await ev(()=>sparkPool68.every(p=>isSparkName68(p.name))&&friendPool.every(isSparkName68)),true)
+  await ev(()=>{g.matches=Array(12).fill(g.matches[0]);g.rel=Array(18).fill(50);syncCircle();dating()})
+  assert.equal(await page.locator('#dateCard').count(),0)
+  await tap('.tab68-1');assert.equal(await page.locator('.sparkRow68').count(),12)
+  assert.deepEqual(errors,[])
+  console.log(browser.browserType().name(),width,height,'OK')
+ }finally{await page.close()}
+}
+;(async()=>{
+ for(const [engine,w,h] of [[webkit,390,844],[webkit,320,568],[chromium,430,932],[chromium,740,360]]){
+  const browser=await engine.launch(launch(engine))
+  try{await check(browser,w,h)}finally{await browser.close()}
+ }
+})().catch(err=>{console.error(err);process.exitCode=1})

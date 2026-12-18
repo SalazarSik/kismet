@@ -23,32 +23,6 @@ function proposal(j,en){
   result(yes?'Evet!':'Biraz daha zaman',names[j]+(yes?' elini tuttu. “Yarın sabah ilk işimiz bu olsun.” Nikâhın ardından iki şahidinizle birlikte vapura bindiniz. '+spouseStatus():' · “'+(strain?'Biraz duralım. Önce konuşmamız gerek.':'Yanında mutluyum ama henüz hazır değilim.')+'”'),{energy:-en,mood:yes?24:-9,['rel'+j]:yes?10:-6})
  },'Teklif et'),lock,'inspect')
 }
-function dating(){
- const count=()=> g.used.filter(t=>t==='dateCard').length
- if(count()>=5||g.matches.length>=12)return modal('Kıvılcım','<p>'+(g.matches.length>=12?'12 eşleşmeye ulaştın.':'Bu mevsimin profilleri bitti. Yeni mevsimde tekrar uğra.')+'</p>'+btn('Eşleşmelerim',people))
- const bios=['Sokak kedilerine apartmandaki komşuların adını veriyorum.','Kayıp plakların peşinde bir pazar gezisine var mısın?','Son vapura yetişmek benim tek sporum.','İlk buluşmada bana en kötü şakanı anlat.','Yürüyüşün sonunda çay varsa her yere gelirim.','Dünyanın en iyi tostunu henüz bulamadım.']
- if(!g.candidate||!friendPool.includes(g.candidate.name)||!Number.isInteger(g.candidate.area)||!city[g.candidate.area]||!Number.isInteger(g.candidate.born)||!g.candidate.face||!bios[g.candidate.bio]||!Number.isInteger(g.candidate.bio)){
- g.candidate={name:pick(friendPool.filter(n=>!names.includes(n)&&!once('seen:'+n)&&n!==g.name.split(' ')[0])),area:Math.floor(Math.random()*city.length),born:Math.max(18-age(),pick([-3,-1,0,1,2,4])),face:randomPortrait(),bio:Math.floor(Math.random()*bios.length)}
- save()
- }
- const m=g.candidate
- m.face=cleanLook({appearance:m.face,face:0})
- function choose(like){
- if(!g.candidate)return
- used('dateCard');used('seen:'+m.name);delete g.candidate
- if(like&&Math.random()<.48+skillVal(0)*.03+(m.area===g.here?.12:0)){
-  g.matches.push(m);g.rel.push(g.strong===0?48:43);log('Kıvılcım’da '+m.name+' ile eşleştin.');commit()
-  return modal('Karşılıklı beğeni','<div class="dateCard">'+avatar(m.face,age()+m.born,135)+'<h2>'+m.name+'</h2>“Buralarda iyi bir kahveci biliyor musun?”</div>'+btn('Tanış',()=>meet(names.length-1))+btn('Keşfetmeye devam et',dating,'btn light'))
- }
- save();dating();if(like&&$('matchMsg')) $('matchMsg').textContent='Karşılıklı beğeni olmadı.'
- }
- modal('Kıvılcım','<div id="matchMsg">Keşfet · '+(count()+1)+' / 5</div><div class="dateCard" id="dateCard">'+avatar(m.face,age()+m.born,167)+'<h2>'+m.name+', '+(age()+m.born)+'</h2><b>'+town(m.area)+'</b><p>'+bios[m.bio]+'</p></div><div class="row">'+btn(i('x')+' Geç',()=>choose(false),'btn light fill')+btn(i('heart')+' Beğen',()=>choose(true),'btn rosy fill')+'</div>'+infoButton('Kıvılcım','<p>Sol geçer, sağ beğenir. Aynı semt ve iletişim becerin eşleşme şansını artırır. 3 ayrı mevsimde buluş. 65 yakınlıkta hislerini açıklayabilirsin.</p>'),people)
- const el=$('dateCard');let x=null
- el.onpointerdown=e=>{x=e.clientX;el.setPointerCapture(e.pointerId)}
- el.onpointermove=e=>{if(x!=null)el.style.transform='translateX('+(e.clientX-x)/2+'px) rotate('+(e.clientX-x)/18+'deg)'}
- el.onpointerup=e=>{if(x!=null&&Math.abs(e.clientX-x)>65)choose(e.clientX>x);el.style.transform='';x=null}
- el.onpointercancel=()=>{x=null;el.style.transform=''}
-}
 function moralBar(){
  return pair('Vicdan',g.ethic>15?'İyiliksever':g.ethic< -15?'Acımasız':'Tarafsız')+'<div class="axis"><b style="left:'+(g.ethic+100)/2+'%"></b></div>'+pair('Kötü', 'İyi')+pair('Şüphe',g.heat+' / 100')+bar(g.heat,'#cc5565')
 }

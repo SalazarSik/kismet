@@ -29,7 +29,7 @@ function rememberChild59(){
  g.adoption59={turn:g.child,name:heirName59(),parent}
 }
 function parentName59(name){
- return friendPool.includes(name)||['Ece','Mert','Ada'].includes(name)?name:'Ebeveynin'
+ return typeof name==='string'&&(friendPool.includes(name)||isSparkName68(name)||['Ece','Mert','Ada'].includes(name))?name:'Ebeveynin'
 }
 function parentLabel59(j){
  const previous=g.ancestors59?.at?.(-1)
@@ -42,7 +42,7 @@ function heirDetails59(){
  const sale=houseSale(g.house)+(vehicle()?vehicleSale(vehicle()[2]):0)+cafeValue()+firmSale()
  const debt=debtTotal()+(g.busDue||0)
  const seed=heirSeed59(g),talent=g.abilities.indexOf(Math.max(...g.abilities))
- return {name:name.slice(0,24).trim(),appearance:cleanLook({appearance:g.circle.faces[4],face:4}),
+ return {name:name.slice(0,24).trim(),gender:'',appearance:cleanLook({appearance:g.circle.faces[4],face:4}),
   turn,offset59,years:18+Math.floor(turn/4),minor:turns<72,childAge:Math.floor(turns/4),
   talent,strong:Math.floor(seed/7)%strong.length,weak:Math.floor(seed/41)%weak.length,
   sale,debt,legacy:Math.max(0,g.money+sale-debt)}
@@ -99,7 +99,7 @@ function prepareHeir59(h=heirDetails59()){
    btn('Yeni nesle geç',()=>inherit59(parent,slot,h),'btn accept59')+btn('Vazgeç',ending,'btn light'),back,'dynasty59')
  }
  modal('Hanedan · '+(family59().length+2)+'. nesil',heirBanner59(h,true)+
-  '<label class="nameBox">Ad ve soyad<input id="heirName59" autocomplete="off" maxlength="24" value="'+esc(h.name)+'"></label>'+
+  '<label class="nameBox">Ad ve soyad<input id="heirName59" autocomplete="off" maxlength="24" value="'+esc(h.name)+'"></label>'+genderPicker68(h)+
   '<div class="tags"><b>'+strong[h.strong][0]+'</b><b class="bad">'+weak[h.weak][0]+'</b><b>+2 '+skills[h.talent]+'</b></div>'+
   legacySummary59(h)+btn('Devam et'+i('arrow-right',18),next,'btn prepare59'),ending,'dynasty59')
  const preview=pop.querySelector('.bloodline59 .fill b')
@@ -118,8 +118,8 @@ function heirLife59(h){
   parent59={name:parentName59(parent.name),gap:years-h.years}
   if(years<85)circle.father=h.years+85-years
  }
- const ancestor={name:g.name,age:age(),year:calendarYear59(),legacy:h.legacy,appearance:circle.faces[0],job:jobTitle()}
- const s={...newState(),name:h.name,face:4,appearance:h.appearance,bg:0,strong:h.strong,weak:h.weak,goal:0,abilities,
+ const ancestor={name:g.name,gender:cleanGender68(g.gender),age:age(),year:calendarYear59(),legacy:h.legacy,appearance:circle.faces[0],job:jobTitle()}
+ const s={...newState(),name:h.name,gender:cleanGender68(h.gender),face:4,appearance:h.appearance,bg:0,strong:h.strong,weak:h.weak,goal:0,abilities,
   turn:h.turn,offset59:h.offset59,home59:g.residence,residence:g.residence,here:g.residence,parent59,ancestors59:[...family59(),ancestor],
   ap:3,energy:85,heart:90,mood:76,skill:35,money:h.legacy,circle,vehicle:-1,purchased:0,
   rel:[0,65,30,0,0,circle.father?72:0],partner:-1,married:false,child:-1,house:0,study:0,degree:false,

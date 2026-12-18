@@ -80,7 +80,7 @@ function cityMap(){
   const cue=icon?i(icon,12):lead?catIcon(lead.cat,13):''
   return btn(cue+town(d),()=>selectTown(d),'stopPin'+muted+(d===g.here?' here':''),false,town(d)).replace('<button ','<button style="left:'+x+'%;top:'+y+'%" data-town="'+d+'" ')
  }).join('')
- const bar=btn(i('search',17)+'Etkinlik bul',finder62,'find62')+passportButton63()+(mapFilter?btn(catIcon(mapFilter,15)+categories[mapFilter][1]+i('x',14),()=>{filterBy('');cityMap()},'filter62'):btn(i('calendar-days',16)+' İstanKart',()=>passCenter(),'cardLink',false,'İstanKart · '+passName()))
+ const bar=btn(i('search',17)+'Etkinlik bul',finder62,'find62')+passportButton63()+(mapFilter?btn(catIcon(mapFilter,15)+categories[mapFilter][1]+i('x',14),()=>{filterBy('');cityMap()},'filter62'):btn(i('istanKart67',18)+' İstanKart',()=>passCenter(),'cardLink',false,'İstanKart · '+passName()))
  const aid=g.here!==8&&transit(8).fareKey==='parkFare62'
  const caption=btn(i('home',16)+town(g.residence),()=>selectTown(g.residence),'cardLink',false,'Eve dön')+(g.job>=0?btn(i('work',15)+town(routesByJob[g.job]),()=>selectTown(routesByJob[g.job]),'cardLink',false,'İş yerim'):'')+(aid?btn(i('heart',15)+'Park · Avans',()=>selectTown(8),'cardLink'):btn(i('school',15)+'Kampüs',()=>selectTown(4),'cardLink'))
  modal('İstanbul','<div class="tools62">'+bar+'</div><div class="metroAtlas">'+atlasArt()+pins+'<div id="quote"></div></div><div class="mapCaption">'+caption+'</div>',null,'atlasSheet')

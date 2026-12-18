@@ -14,7 +14,7 @@ function bondProfile61(j){
  let h=2166136261
  for(const ch of key)h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0
  // Kıvılcım bios and first-date preferences should agree.
- const type=m?([5,3,2,0,2,0][m.bio]??h%6):h%6
+ const type=m?([5,3,2,0,2,0][m.bio%6]??h%6):h%6
  const [label,dates,quote,likes,sensitive]=temperaments61[type]
  const fit=clamp(32+((h>>>6)%42)+(likes.includes(g.strong)?17:0)-(g.weak===sensitive&&!g.flags.includes('overcome')?10:0)+(m?5:0))
  return {type,label,dates,quote,fit,jealousy:(h>>>20)%3,priority:(h>>>12)%3}

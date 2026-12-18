@@ -21,10 +21,11 @@ const jobs=[
 ['Park görevlisi|Rota rehberi|Kıdemli rehber|Park sorumlusu',25800,3,2,0,1,0,3,0,'','Yağmur sonrası patikaları kontrol ettin.']
 ].map(([titles,salary,s,min,knowledge,level,work,game,score,req,story],id)=>({titles:titles.split('|'),pay:[salary,...[[27,35,49],[28,34,41],[39,58,89],[49,76,115],[46,60,78],[26,35,54],[30,50,82],[32,46,66],[34,42,65],[30,35,44],[36,54,88],[45,66,93],[39,45,56],[41,52,80],[39,56,79],[26,43,74],[27,44,70],[37,56,86],[34,37,40],[28,33,39]][id].map(n=>n*1000)],s,min,knowledge,level,work,game,score,req,story}))
 const tariffs=[6900,9200,17300,4100,7200,13600]
-const newState=()=>({stampsStudy:0,tenure:0,miss:0,practiced:0,stamps:0,loyal:0,history:[],union:0,track:-1,seen:[],project:0,reserve:0})
+const newState=()=>({gender:'',stampsStudy:0,tenure:0,miss:0,practiced:0,stamps:0,loyal:0,history:[],union:0,track:-1,seen:[],project:0,reserve:0})
 function upgrade(s){
 let obj=Object.assign(newState(),s);obj.stampsStudy=Number.isInteger(s.stampsStudy)?clamp(s.stampsStudy,8):Math.floor(s.study/4)*2
 obj.appearance=cleanLook(s)
+obj.gender=cleanGender68(s.gender)
 obj.records=games.map((_,j)=>clamp(s.records[j]||0,100))
 for(let key of ['tenure','miss','practiced','stamps','loyal','union','project','reserve','track'])if(!Number.isSafeInteger(obj[key]))obj[key]=newState()[key]
 if(!jobs[obj.track])obj.track=-1

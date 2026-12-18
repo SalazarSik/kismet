@@ -39,7 +39,7 @@ function childSetup54(){
  modal('','<div class="between"><h2 id="title">6 yaş</h2>'+iconBtn('x','Vazgeç',backFromWizard,'plain')+'</div>'+
  '<div class="row">'+btn(avatar(d.appearance,6,74),()=>portraitEditor54(d,6,childSetup54),'photo54',false,'Görünüşünü değiştir')+
  '<label class="nameBox fill">Adın ve soyadın<input autocomplete="off" maxlength="24" id="name" value="'+esc(d.name)+'" placeholder="İsim gir"></label></div>'+
- '<h3>Çocukluğun</h3><div class="originGrid">'+origins54.map(([label],j)=>btn(i(bg[j].icon,26)+'<span>'+label+'</span><small>'+town(hometownByStory[j])+'</small>',()=>{
+ genderPicker68(d,true)+'<h3>Çocukluğun</h3><div class="originGrid">'+origins54.map(([label],j)=>btn(i(bg[j].icon,26)+'<span>'+label+'</span><small>'+town(hometownByStory[j])+'</small>',()=>{
  const scroll=pop.scrollTop;d.bg=j;childSetup54();pop.scrollTop=scroll
  },'originTile home54'+(d.bg===j?' selected54':''))).join('')+'</div><div class="row">'+
  iconBtn('arrow-left','Başlangıç yaşı',startAge54)+btn('Okula başla'+i('arrow-right',18),()=>{

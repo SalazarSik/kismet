@@ -1,0 +1,22 @@
+.genderPicker68{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.genderPicker68 [data-gender68="woman"]{--wash:#ffeaf1;--pressed:#ffdae8;--tone:#a42e60}
+.genderPicker68 [data-gender68="man"]{--wash:#e6f3ff;--pressed:#cce8ff;--tone:#2260a8}
+.genderPicker68 [data-gender68="other"]{--wash:#f1eaff;--pressed:#e5dbff;--tone:#6843a4}
+#popup .genderPicker68 button{position:relative;display:flex;align-items:center;justify-content:center;gap:5px;min-height:45px;padding:4px 1px;border:2px solid transparent;border-radius:14px;background:var(--wash);color:var(--tone);font-size:15px;font-weight:900}
+#popup .genderPicker68 [aria-pressed="true"]{background:var(--pressed);border-color:var(--tone)}
+.genderPicker68 span{display:none;position:absolute;right:-3px;top:-4px;border-radius:50%;width:16px;height:16px;background:var(--tone);color:white}
+.genderPicker68 [aria-pressed="true"] span{display:grid;place-items:center}
+#popup .profileGender68{display:grid;justify-items:center;gap:4px;border-radius:15px;background:none;padding:0}
+.profileGender68 span{display:flex;align-items:center;gap:4px;padding:2px 6px;border-radius:10px;background:#ffffffbd;color:#264767;font-size:12px;font-weight:900}
+@media(max-width:360px){#popup .genderPicker68 button{gap:3px;font-size:14px}}
+/* Keep the name and selector above the sticky footer on short phones. */
+@media(max-height:825px),(display-mode:standalone) and (max-height:920px){
+ .creator .stack:has(>#look+.nameBox){display:grid;grid-template-columns:clamp(78px,15dvh,120px) minmax(0,1fr);gap:clamp(4px,calc(2dvh - 7px),8px) 9px}
+ .creator .stack:has(>#look+.nameBox)>:not(.nameBox),.creator #look:has(+.nameBox)>:not(.preview){grid-column:1/-1}
+ .creator #look:has(+.nameBox){display:contents}
+ .creator #look:has(+.nameBox) .preview{grid-area:4/1;aspect-ratio:1}
+ .creator #look:has(+.nameBox) .preview>.portrait{height:100%}
+ .creator #look:has(+.nameBox) .shuffle{font-size:0;gap:0;right:2px;bottom:2px}
+ .creator #look+.nameBox{grid-area:4/2;align-self:center;min-width:0}
+ .creator #look+.nameBox+.genderPicker68{grid-row:5}
+}
