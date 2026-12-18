@@ -21,7 +21,7 @@ function scoreBand(){
 }
 function creditLine(){
  const [label]=scoreBand()
- return fold('star','Kredi notu · '+g.creditScore+'/100',label+(g.creditNote?' · '+esc(g.creditNote):''),bar(g.creditScore,g.creditScore<50?'#bd3c53':'#08857b')+
+ return fold('star','Kredi notu · '+g.creditScore+'/100','', '<b>'+label+'</b>'+(g.creditNote?'<small>'+esc(g.creditNote)+'</small>':'')+bar(g.creditScore,g.creditScore<50?'#bd3c53':'#08857b')+
  pair('Düzenli ödeme','+2')+pair('Borç kapatma','+4')+pair('Yetersiz bakiye','−10')+pair('Yapılandırma','−15')+
  '<small>Borçsuz ve artıda +1 / mevsim · En fazla 60. Not, limit ve faizi etkiler.</small>','scoreLine')
 }
@@ -58,12 +58,12 @@ function memberInvites(){
  ]
  const list=events.slice(0,g.cardTier-2).map(([id,title,text,...opts])=>{
   const key='invite50'+id
-  if(flag(key))return pair(title,'Katıldın')
-  return option('star',title,'Davetli · 8 enerji',()=>modal(title,'<p>'+text+'</p>'+opts.map(([choice,msg,bonus])=>option('sparkles',choice,'',()=>{
+  if(flag(key))return ''
+  return option('star',title,spend(8),()=>modal(title,'<p>'+text+'</p>'+opts.map(([choice,msg,bonus])=>option('sparkles',choice,'',()=>{
    if(flag(key)||need(8))return
    mark(key);result(title,msg,{...bonus,energy:-8},12,0,()=>bank(),'Bankaya dön')
   },need(8))).join(''),()=>bank()),need(8))
  }).join('')
- return fold('sparkles','Kart ayrıcalıkları','%'+tierPerk()+' iade · %'+tierPerk()*10+' ulaşım indirimi',
- '<div class="between">İade ve indirimler'+infoButton('Kart avantajları','<p>Sarı Site ve günlük harcamalar iadeye dahil.</p><p>Mutfak, bakım ve iş giderleri mevsim sonunda hesaplanır. Kahve, sağlık ve gece eğlencesinde iade anlıktır. Yol indirimi otomatiktir.</p>')+'</div>'+list,'perkList')
+ return fold('sparkles','Kart ayrıcalıkları'+(list?noticeDot66('Yeni davet'):''),'',
+ '<div class="between"><b>%'+tierPerk()+' iade · %'+tierPerk()*10+' ulaşım indirimi</b>'+infoButton('Kart avantajları','<p>Sarı Site ve günlük harcamalar iadeye dahil.</p><p>Mutfak, bakım ve iş giderleri mevsim sonunda hesaplanır. Kahve, sağlık ve gece eğlencesinde iade anlıktır. Yol indirimi otomatiktir.</p>')+'</div>'+list,'perkList')
 }

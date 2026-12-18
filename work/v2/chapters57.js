@@ -117,11 +117,11 @@ function chapterPanel57(){
   const due=start+(a.mid==null?4:8)
   const title=done?'✓ '+d[0]:d[0]
   const desc=done?d[8+a.end][0]:wait?(age()>=due?'Haber bekleniyor':due+' yaşında devam edecek'):ready?'Bu mevsim tamam':d[2]
-  return fold(d[1],title,(done?'':a.n+'/4 · ')+desc,done?'<p>'+d[8+a.end][1]+'</p>':bar(25*a.n,'#0d8079')+(wait||ready?'':option(d[1],d[3],'−12 enerji · +1 adım',()=>detail(d[3],pair('Hedef',d[0])+spend(12),need(12),()=>{
+  return fold(d[1],title,'',done?'<b>'+desc+'</b><p>'+d[8+a.end][1]+'</p>':pair(desc,a.n+' / 4')+bar(25*a.n,'#0d8079')+(wait||ready?'':option(d[1],d[3],'−12 enerji · +1 adım',()=>detail(d[3],pair('Hedef',d[0])+spend(12),need(12),()=>{
    if(record57(j)!==a||chapterMet57(a)||need(12)||a.n>=(a.mid==null?2:4))return
    used('chapter57:'+a.id)
    result(d[0],['Ders için yeni bir örnek hazırladın.','Sokağın seslerini arşive ekledin.','Yeni bir tarif buldun.','Bir eşyayı daha kurtardın.','Rotaya bir durak ekledin.','Bir zarf daha kapattın.'][a.id]+' · '+(a.n+1)+'/4',{energy:-12,mood:2},8,0,()=>character(0),'Profile dön')
   },'Başla'),need(12),'inspect')),'chapter57')
  }).join('')
- return rows?'<h3>Hayat hedeflerin</h3>'+rows:''
+ return rows?fold('star','Hayat hedeflerin','',rows):''
 }

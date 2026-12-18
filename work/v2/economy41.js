@@ -19,7 +19,7 @@ function settleLoans(plan,notes){
  closeStartup52(plan,notes)
  scoreStatement(plan,notes)
  closeCafeBooks(notes)
- if(g.busDue)notes.push('İş yolculuğu için '+tl(g.busDue)+' kesildi.')
+ if(g.busDue)notes.push('Bilet avansı için '+tl(g.busDue)+' kesildi.')
  if(plan.payment)notes.push('Borç ödemesi '+tl(plan.payment)+'.')
  settleCard(plan.card,notes)
  if(plan.payment)bankMove('Borç ödemesi',-plan.payment)
@@ -29,16 +29,20 @@ function settleLoans(plan,notes){
  g.busDue=g.earned=0
 }
 function rollover(notes){
+ if(isRent62())rentQuarter62(notes)
  if(g.money>=-90000)return
  const first=!g.arrears
- if(g.house===1||g.house===2){g.house=0;g.residence=localId();notes.push('Kiradan çıkıp aile evine döndün.')}
+ if(isRent62()){delete g.lease62;g.house=0;g.residence=localId();notes.push('Kira borcu yüzünden aile evine döndün.')}
  // Preserve the entire liability. Outstanding principal stays visible even when cash recovers.
  g.arrears+=-g.money-12000;g.money=-12000
  if(first){g.mood=clamp(g.mood-8);notes.push('Borçlarını yapılandırdın. Artan bütçenin %40’ı geri ödemeye ayrılacak.')}
  notes.push('Faizsiz ödeme planında '+tl(g.arrears)+' borç kaldı.')
 }
-function debtLine(){
- return (g.cardDebt?pair('Kart borcu',tl(g.cardDebt)):'')+(g.arrears?pair('Yapılandırılmış borç',tl(g.arrears)):'')+(g.term?pair('Kalan taksitler',g.term*3+' × '+tl(g.installment)):'')+(g.busDue?pair('Bilet avansı',tl(g.busDue)):'')+(g.married?'<small>'+spouseStatus()+(g.thriftUntil>g.turn?' · Tasarruf '+(g.thriftUntil-g.turn)+' mevsim':'')+'</small>':'')+(hasCafes()?pair('Şubeler · net',tl(shopShare())+' / ay'):'')+(flag('annuity')?pair('60 yaşından itibaren','2.500 ₺ / ay'):'')
+function spouseCosts66(){
+ return g.married?'<small>'+spouseStatus()+(g.thriftUntil>g.turn?' · Tasarruf '+(g.thriftUntil-g.turn)+' mevsim':'')+'</small>':''
+}
+function debtLine(includeSpouse=true){
+ return (g.cardDebt?pair('Kart borcu',tl(g.cardDebt)):'')+(g.arrears?pair('Yapılandırılmış borç',tl(g.arrears)):'')+(g.term?pair('Kalan taksitler',g.term*3+' × '+tl(g.installment)):'')+(g.busDue?pair('Bilet avansı',tl(g.busDue)):'')+(includeSpouse?spouseCosts66():'')+(hasCafes()?pair('Şubeler · net',tl(shopShare())+' / ay'):'')+(flag('annuity')?pair('60 yaşından itibaren','2.500 ₺ / ay'):'')
 }
 function repaymentTools(){
  const pay=Math.min(g.money,g.arrears)
@@ -46,7 +50,7 @@ function repaymentTools(){
  (g.term&&g.money>=g.term*3*g.installment?option('work','Taksitleri kapat',tl(3*g.term*g.installment),()=>detail('Taksitleri kapat',pair('Ödeme',tl(3*g.term*g.installment)),'',()=>{const sum=3*g.term*g.installment;used('bankClosed');bankMove('Kredi kapama',-sum);g.term=g.installment=0;g.cashLoan=false;result('Ödeme tamam','Kalan taksitleri kapattın.',{money:-sum},0,0)},'Öde')):'')
 }
 function financeTools(){
- return debtLine()+familyLink()+cafeLink()+tradeLink()+repaymentTools()+
+ return debtLine(false)+rentLink62()+familyLink()+cafeLink()+tradeLink()+repaymentTools()+
  (g.vehicle>=0?option('work','Aracını sat',tl(vehicleSale(motors[g.vehicle][2])),()=>listing(g.vehicle)):'')+
  (g.house>=3?option('home','Evi sat ve aile evine dön',tl(houseSale(g.house)),()=>{modal('Ev satışı',propertyCard(0,localId()),wallet)}):'')
 }
@@ -70,9 +74,9 @@ function budget(){
   Object.entries(p.items).filter(([,v])=>v).map(([k,v])=>row(k,-v)).join('')+row('Fark',p.earned-p.base)+'</div>'+
   (entries.length?'<h3>Tur sonunda bir kez</h3>'+entries.map(([k,v])=>pair(k,tl(-v))).join(''):'')+
   pair('Bu tur',tl(p.cash))+'<small>Çekiliş ve borç yapılandırması hariç.</small>'
- return (g.firm||hasCafes()?bulletin52():'')+(g.firm&&p.firm.remaining<=0?'<div class="shock52">İlerlersen işletmen iflas edecek.</div>':'')+(g.job>=0&&!once('shift')?'<div class="shiftWarn">'+i('triangle-alert',18)+'Vardiya eksik. Bu mevsim maaş alamazsın.</div>':'')+
+ return (g.firm||hasCafes()?bulletin52():'')+(g.firm&&p.firm.remaining<=0?'<div class="shock52">İlerlersen işletmen iflas edecek.</div>':'')+(g.job>=0&&!once('shift')?'<div class="shiftWarn">'+i('triangle-alert',18)+'Vardiya eksik. Maaş alamazsın.</div>':'')+
  '<div class="cashSummary"><div class="between"><small>Tur sonu · 3 ay</small><span>'+signed(p.cash,tl(Math.abs(p.cash)))+'</span></div><strong>'+tl(end)+'</strong><small>Şu an '+tl(g.money)+'</small><div class="cashFlow"><div><small>Gelir</small><b>'+tl(p.earned*3)+'</b></div><div><small>Gider</small><b>'+tl(p.out)+'</b></div></div></div>'+
- fold('journal','Hesap dökümü','1 ay ve 1 tur',breakdown)
+ rentRisk62(end)+fold('journal','Hesap dökümü','',breakdown+spouseCosts66())
 }
 const xpNeed=()=>100+Math.min(200,Math.max(0,g.level-9)*10)
 function requiredQuarters(j,r){

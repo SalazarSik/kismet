@@ -16,7 +16,7 @@ function seasonOptions(e){
 function seasonStatus(){
  const lines=g.seasonNotes
  if(!Array.isArray(lines)||!lines.length)return ''
- return (g.reopen52===g.turn+4?'<div class="shock52">İşletmen iflas etti. Yeni bir girişim için bir yıl beklemen gerekiyor.</div>':'')+'<details class="seasonNotes"><summary>'+i('calendar-days',17)+'Mevsim özeti · '+esc(lines[lines.length-1])+'</summary><p>'+lines.slice(0,-1).map(esc).join(' ')+'</p></details>'
+ return (g.reopen52===g.turn+4?'<div class="shock52">İşletmen iflas etti. Yeni bir girişim için bir yıl beklemen gerekiyor.</div>':'')+'<details class="seasonNotes"><summary>'+i('calendar-days',17)+'Mevsim özeti</summary><p>'+lines.filter(Boolean).map(esc).join(' ')+'</p></details>'
 }
 function reply(){
  if(g?.school52)return schoolPage()
@@ -30,11 +30,12 @@ function reply(){
     if(g.event!==id||g.turn!==turn||choiceLock(c))return
     const chosen=c
     const finishChoice=(won,c=chosen)=>{
-     if(id==='household')c=familyAnswer(chosen)
+     if(id==='household')c=familyAnswer65(chosen)
      const before=[...g.abilities],perf=g.perf
      const actual={}
      g.event=null;delete g.drawResult;delete g.draw60
-     delete g.seasonNotes
+     delete g.seasonNotes;delete g.follow65
+     if(e.tale65)rememberTale65(e.tale65)
      resultNotice=''
      if(won)c.f?.()
      adjust(won?c.e||{}:{...c.le,mood:fail()},actual)
@@ -44,7 +45,7 @@ function reply(){
      g.abilities.forEach((v,j)=>{if(v!==before[j])effects.push([skills[j],v-before[j]])})
      if(g.perf!==perf)effects.push(['Performans',g.perf-perf])
      if(xp)effects.push(['DP',xp])
-     const ethical=choiceEthics(id,c.label);if(ethical){const was=g.ethic;conscience(ethical);effects.push(['Vicdan',g.ethic-was])}
+     const ethical=choiceEthics(id,c.ethicLabel65||c.label);if(ethical){const was=g.ethic;conscience(ethical);effects.push(['Vicdan',g.ethic-was])}
      g.log.unshift([date(),age(),won?c.msg:c.loss,{title:e.title,choice:c.label,effects}])
      // Scripted moments keep their slot. If a pitch is due, persist it before displaying the first result.
      if(e.pitch==null&&g.turn>0)g.event=nextPitch()

@@ -1,4 +1,5 @@
 function choiceEthics(id,label){
+ if(id==='sponsor'&&label==='Arkadaşlarınla çekime devam et')return 10
  if(id==='camera')return label==='Makineyi sat'?-18:label==='Sahibini ara'?12:0
  if(['Komşulara dağıt','Toprak taşı','Okulu ara','Biletleri okula bırak','Eski borçları sil','Fotoğrafları aileye götür','Projeyi mahalleye bırak'].includes(label))return 10
  if(label==='Aileden habersiz sat')return -12
@@ -16,7 +17,7 @@ function moreStories(a,evt){
 }
 function talentAlternative(a){
  const [label,msg,e]=[
- ['Seslerden bilmece yap','Dalgalarla çay kaşığını karıştırdın. Dinleyicilerden biri vapurun adını bile bildi.',{skill:6,mood:7}],
+ ['“İki yakayı bir araya getiririm.”','“Köprü var zaten,” dedi muhabir. “Ben maaştan bahsediyorum.” Kameraman gülünce görüntü kaldırıma döndü.',{skill:6,mood:7}],
  ['Haritayı ışığa tut','Filigranda bir kitapçı mührü belirdi. Dükkân hâlâ açıkmış, baskıyı vitrini için satın aldı.',{money:2700}],
  ['Ters yönde bir tur öner','Sonuncunun önden gittiği parkurda kimse hızını dert etmedi. İlk kez bütün grup birlikte bitirdi.',{heart:9,mood:6}],
  ['Gölge tiyatrosu kur','Duvara boya sürmeden bir kent kurdun. Son vapur düdük çalınca gölgeler de selam verdi.',{skill:7,mood:6}],

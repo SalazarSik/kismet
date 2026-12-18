@@ -23,7 +23,7 @@ function kitArt(id,n){
 }
 function gearShelf(id){
  const {title,about,models}=kit[id],owned=gearRank(id)
- return fold(kitArt(id,owned||1),title,owned?models[owned-1][0]:'','<section class="gearShelf">'+models.map(([model,price,service],j)=>{
+ return fold(kitArt(id,owned||1),title,'','<section class="gearShelf">'+models.map(([model,price,service],j)=>{
   const n=j+1,label=model+' · '+title,bonus=gearBonus(id,n)
   const gate=owned>=n?(owned===n?'Sende var':'Daha iyi bir modelin var'):id==='pc'&&g.level<3?'Seviye 3 gerekli.':''
   const lock=gate||(need(0,price)?'Nakit yetersiz.':''),cardLock=gate||cardBlock(price)
@@ -47,7 +47,7 @@ function deliveryPanel(k,price,just=false){
  const summary='<div class="bagBox"><small>Şubeden sana kalan · bu ay</small><strong>'+tl(p.net)+'</strong>'+pair('Ciro',tl(p.sales))+(live?pair('Platform kesintisi · %4,5',tl(Math.round(p.sales*.045))):'')+pair('Ortak payı',tl(p.share))+'</div>'
  if(live)return banner+(just?'<b>Sözleşme başladı · −'+tl(price)+' · −6 enerji</b>':'')+
  '<div class="bagBox">'+pair('Sipariş talebi',deliveryLabels[b.orders])+pair('Normal aya göre ciro kaybı','%'+deliveryLoss(k,b))+'</div>'+summary+'<small>Talep sabit. Cadde açıldığında sözleşme biter.</small>'
- if(!b.slump)return banner+summary+'<div class="bagBox"><b>Geçici paket servisi</b><p>Metro inşaatı caddeni kapattığında burada bir teklif bulacaksın. O zamana kadar müşteri bağlılığını ve ekip moralini yüksek tutmak yoğun talep şansını artırır.</p>'+pair('Kurulum',tl(price))+pair('Komisyon','%4,5')+'</div>'
+ if(!b.slump)return banner+summary+'<div class="bagBox"><div class="between"><b>Geçici paket servisi</b>'+infoButton('Paket servisi','<p>Metro inşaatı caddeyi kapatınca teklif gelir. Müşteri bağlılığı ve ekip morali yüksekse yoğun talep şansı artar.</p>')+'</div>'+pair('Kurulum',tl(price))+pair('Komisyon','%4,5')+'</div>'
  const rows=[1,2,3].map(level=>{
   const net=cafePlan(k,{...b,delivery:1,orders:level}).net
   return '<div class="between"><span>'+deliveryLabels[level]+'</span><b class="'+(net<0?'bad':'good')+'">'+tl(net)+'</b></div>'

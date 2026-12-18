@@ -80,7 +80,7 @@ function collegePanel55(){
 }
 function registration55(){
  if(g.degree)return '<div class="panel">Diploman hazır.</div>'
- if(g.expired55)return collegePanel55()+act('school','Telafi dersi','Dışarıdan +1 kredi',24,6500,g.stampsStudy===7?'Diplomanı aldın. +20 bilgi · +70 DP':'Bir krediyi tamamladın.',{},()=>{
+ if(g.expired55)return collegePanel55()+mapAct62('school','Telafi dersi','Dışarıdan +1 kredi',24,6500,g.stampsStudy===7?'Diplomanı aldın. +20 bilgi · +70 DP':'Bir krediyi tamamladın.',{},()=>{
    if(++g.stampsStudy>=8)graduate55()
  })
  if(studentRecord55())return collegePanel55()

@@ -14,7 +14,9 @@ const catalogue58={
 const shopKey58=baseKey+'.store58'
 let bag58={owned:[],off:[],boost:0,time:0},shopRaw58=null,tab58=0,deal58=0,scroll58=0
 const price58=n=>(n/100).toFixed(2).replace('.',',')+' ₺'
-const sprite58=(n,cls='')=>'<span aria-hidden="true" class="sprite58 '+(n===9?'crown59 ':'')+cls+'" style="--px:'+n%3*50+'%;--py:'+Math.floor(n/3)*50+'%"></span>'
+const productArt67=['chest67','adFree67','hourglass67','invest67','boost67','coach67','pen67','gift67','cinema60','crown67']
+const sprite58=(n,cls='')=>'<span aria-hidden="true" class="sprite58 '+cls+'">'+i(productArt67[n],32)+'</span>'
+const shopIcon67=(size=32)=>i('store67',size)
 const owned58=k=>bag58.owned.includes(k)
 const enabled58=k=>owned58(k)&&!bag58.off.includes(k)
 const launchPrice58=j=>Math.round(firmPrice(j)*(enabled58('invest')?.6:1))
@@ -38,7 +40,7 @@ function updateBag58(fn){
   const value=JSON.stringify(fresh)
   localStorage.setItem(shopKey58,value);shopRaw58=value;bag58=fresh
   return true
- }catch{sheet58(7,'Kayıt yapılamadı','Cihazda yer açıp tekrar dene.','',btn('Tamam',backShop58,'gold58'));return false}
+ }catch{sheet58(null,'Kayıt yapılamadı','Cihazda yer açıp tekrar dene.','',btn('Tamam',backShop58,'gold58'));return false}
 }
 function quote58(k){
  const p=catalogue58[k]
@@ -58,6 +60,7 @@ function buy58(k,shown){
   if(k==='boost'||k==='start')b.boost+=3
   if(!['time','boost'].includes(k))b.owned.push(...q.parts)
  }))return
+ if(tab58===0&&quote58('plus').owned!==owned58('start'))deal58=Number(quote58('plus').owned)
  const p=catalogue58[k]
  tone(880,.13)
  if(k==='dynasty')return sheet58(9,'Hanedan açıldı','Tüm hayatlarında geçerli · Ödeme alınmadı','',btn('Hanedanı aç',dynastyInfo59,'gold58')+btn('Mağazaya dön',backShop58,'ghost58'))
@@ -112,7 +115,7 @@ function useSheet58(k){
  const block=!adult58()&&!anytime?'Yetişkin bir karakterle oyuna devam et.':!canSave?'Önce kayıt sorununu gider.':k==='time'&&!loadSeason58()?'Önce bir mevsim ilerle.':k==='boost'&&g.energy===100?'Enerjin zaten dolu.':k==='pen'&&flag('ink59')?'Bu hayatta kalemini kullandın.':''
  if(block)return sheet58(p.art,p.title,block,'',btn('Tamam',backShop58,'gold58'))
  if(k==='pen'){
-  return sheet58(6,'Güçlü yönünü seç','1 / 2 · Mevcut yönünü koruyabilirsin.',strong.map(([name],n)=>btn(name+(n===g.strong?' ✓':''),()=>chooseInk59(n),'trait58')).join(''),'')
+  return sheet58(6,'Güçlü yönünü seç','',strong.map(([name],n)=>btn(name+(n===g.strong?' ✓':''),()=>chooseInk59(n),'trait58')).join(''),'')
  }
  if(k==='time')return rewindList59()
  sheet58(4,g.energy+' → 100 enerji','Sonraki '+(powerLeft59()+3)+' mevsim boyunca +25 enerji yenile.','',btn('1 hak kullan',()=>use58(k),'gold58')+btn('Vazgeç',backShop58,'ghost58'))
@@ -128,11 +131,11 @@ function reward58(){
  if(enabled58('clean'))return claim58('reward')
  sheet58(8,'Örnek reklam','Son Sefer · Bir kutu film, dört farklı son.','<div class="sample58">KISMET • REKLAM DEMOSU</div>',btn('Ödülü al',()=>claim58('reward'),'gold58')+btn('Atla',backShop58,'ghost58'))
 }
-function storeLink58(){return option(sprite58(0,'mini58'),'Mağaza',bag58.boost+bag58.time?'Çantam · '+(bag58.boost+bag58.time)+' kullanım':'Özel teklifler',()=>demoShelf())}
+function storeLink58(){return option(shopIcon67(29),'Mağaza','',()=>demoShelf(),'',(bag58.gift||0)<today58()?'notice66':'')}
 function lowEnergy58(){
  if(g.energy>=30||!adult58())return ''
- if(bag58.boost)return option(sprite58(4,'mini58'),'Enerjini doldur',bag58.boost+' kullanım',()=>openStore58(2,'boost'))
- if((bag58.gift||0)<today58())return option(sprite58(7,'mini58'),'Günlük hediyen hazır','+1 enerji dolumu',()=>demoShelf())
+ if(bag58.boost)return option(sprite58(4,'mini58'),'Enerjini doldur','',()=>openStore58(2,'boost'))
+ if((bag58.gift||0)<today58())return option(sprite58(7,'mini58'),'Günlük hediye','',()=>demoShelf(),'','notice66')
  return ''
 }
 function openStore58(tab,k){
@@ -141,7 +144,7 @@ function openStore58(tab,k){
 }
 function sheet58(art,title,desc,body,actions){
  if(pop.classList.contains('bazaar58'))scroll58=pop.scrollTop
- modal('Mağaza','<section class="card58"><div class="pedestal58">'+sprite58(art)+'</div><h2>'+title+'</h2><p>'+desc+'</p>'+body+actions+iconBtn('x','Mağazaya dön',backShop58,'exit58')+'</section>',null,'purchase58')
+ modal('Mağaza','<section class="card58"><div class="pedestal58">'+(art==null?shopIcon67(82):sprite58(art))+'</div><h2>'+title+'</h2>'+(desc?'<p>'+desc+'</p>':'')+body+actions+iconBtn('x','Mağazaya dön',backShop58,'exit58')+'</section>',null,'purchase58')
 }
 function backShop58(){demoShelf(tab58,true)}
 function showItem58(k){
@@ -164,7 +167,7 @@ function showItem58(k){
 function offer58(k){
  const p=catalogue58[k],q=quote58(k),plus=k==='plus'
  const copy=plus?(q.parts.length===3?'Reklamsız oyun, Kader Kalemi ve Kariyer Koçu':'Eksik '+q.parts.length+' avantajı tamamla'):'3 enerji dolumu ve 2 Kum Saati'
- const sale=q.owned?'ÇANTANDA':(plus?'ÖZEL TEKLİF':'ÖZEL PAKET')+'  •  %'+Math.round(100*(1-q.price/q.was))
+ const sale=q.owned?'ÇANTANDA':'%'+Math.round(100*(1-q.price/q.was))+' İNDİRİM'
  return btn('<span class="flare58"></span>'+sprite58(p.art,'main58')+'<span class="pitch58"><span class="ribbon58">'+sale+'</span><strong>'+(plus?'Kısmet <em>Plus</em>':'İlk Adım')+'</strong><span class="copy58">'+copy+'</span><span class="cost58">'+(q.owned?'İncele':price58(q.price))+'</span>'+(!q.owned?'<s>'+price58(q.was)+'</s>':'')+'</span>',()=>showItem58(k),'hero58 '+(plus?'violet58':'sun58'))
 }
 function tile58(k,use=false){
@@ -176,33 +179,33 @@ function grid58(arr,use=false){return '<div class="products58">'+arr.map(k=>tile
 function wide58(k){
  const ad=k==='clean',gift=k==='gift',claimed=!ad&&(bag58[k]||0)>=today58(),skip=enabled58('clean')
  const title=ad?'Reklamsız oyna':gift?'Günlük hediye':skip?'Reklamsız ödül':'Ödüllü reklam'
- const note=ad?'Reklamsız · 2 kat ödül':claimed?'Yarın tekrar gel':gift?'+1 tam enerji dolumu':skip?'+2 dolum · Doğrudan al':'+1 dolum · Reklam demosu'
+ const note=ad?'2 kat ödül':claimed?'Yarın yenilenir':gift?'+1 enerji dolumu':skip?'+2 dolum':'+1 dolum · Demo'
  const label=ad?(owned58('clean')?'Etkin ✓':price58(catalogue58.clean.price)):claimed?'Alındı ✓':gift?'Ücretsiz':skip?'Al':'İzle'
  return btn(sprite58(ad?1:gift?7:4)+'<span class="info58"><strong>'+title+'</strong><span>'+note+'</span></span><span class="cost58">'+label+'</span>',()=>ad?showItem58('clean'):gift?claim58(k):reward58(),'wide58 '+k+'58',claimed)
 }
 function reset58(){
- sheet58(0,'Denemeyi sıfırla','Mağaza hakları ve kullanılmamış dolumlar silinir. Kayıtların ve uygulanmış seçimlerin korunur.','',btn('Sıfırla',()=>{if(updateBag58(b=>Object.assign(b,{owned:[],off:[],time:0,boost:0,gift:0,reward:0})))demoShelf()},'gold58')+btn('Vazgeç',backShop58,'ghost58'))
+ sheet58(null,'Denemeyi sıfırla','Mağaza hakları ve kullanılmamış dolumlar silinir. Kayıtların ve uygulanmış seçimlerin korunur.','',btn('Sıfırla',()=>{if(updateBag58(b=>Object.assign(b,{owned:[],off:[],time:0,boost:0,gift:0,reward:0})))demoShelf()},'gold58')+btn('Vazgeç',backShop58,'ghost58'))
 }
 function shopHelp58(){
- sheet58(0,'Mağaza demosu','Fiyatlar örnek. Ödeme, abonelik veya gerçek reklam yok.','<p>Hakların bu cihazda, aynı tarayıcıdaki tüm hayatlarında geçerli. Oyun kaydıyla aktarılmaz. Tarayıcı verilerini silersen kaybolur.</p>',btn('Anladım',backShop58,'gold58')+btn('Denemeyi sıfırla',reset58,'ghost58'))
+ sheet58(null,'Mağaza demosu','Fiyatlar örnek. Ödeme, abonelik veya gerçek reklam yok.','<p>Hakların bu cihazda, aynı tarayıcıdaki tüm hayatlarında geçerli. Oyun kaydıyla aktarılmaz. Tarayıcı verilerini silersen kaybolur.</p>',btn('Anladım',backShop58,'gold58')+btn('Denemeyi sıfırla',reset58,'ghost58'))
 }
 function demoShelf(tab=0,keep=false){
  if(!keep){scroll58=0;deal58=Number(quote58('plus').owned&&!owned58('start'))}
  tab58=tab
- const head='<div class="bar58"><img alt="" src="'+beadUrl+'"><h2>Mağaza</h2>'+btn('DEMO '+i('info',15),shopHelp58,'badge58')+iconBtn('x','Kapat',closePage,'exit58')+'</div>'
- const tabs='<div class="tabs58">'+['Fırsatlar','Avantajlar','Çantam'].map((s,j)=>btn(s+(j===2&&bag58.time+bag58.boost?'<b>'+(bag58.time+bag58.boost)+'</b>':''),()=>demoShelf(j),tab===j?'active':'')).join('')+'</div>'
+ const head='<div class="bar58">'+shopIcon67(34)+'<h2>Mağaza</h2>'+btn('DEMO '+i('info',15),shopHelp58,'badge58')+iconBtn('x','Kapat',closePage,'exit58')+'</div>'
+ const tabs='<div class="tabs58">'+['Fırsatlar','Avantajlar','Çantam'].map((s,j)=>btn(s,()=>demoShelf(j),tab===j?'active':'')).join('')+'</div>'
  const owned=['dynasty','coach','invest','pen','clean'].filter(owned58)
  const stock=['boost','time'].filter(k=>bag58[k])
  const switcher=n=>{deal58=n;demoShelf(0,true)}
  let body=''
  if(!tab){
   body='<div class="offers58">'+offer58(['plus','start'][deal58])+'<div class="dots58">'+[0,1].map(n=>btn('<span></span>',()=>switcher(n),deal58===n?'on':'',false,n?'İlk Adım':'Kısmet Plus')).join('')+'</div></div>'+
-  crownOffer59()+wide58('clean')+wide58('gift')+'<h3>Hızlı destek</h3>'+grid58(['boost','time'])+wide58('reward')+'<h3>Diğer teklif</h3>'+offer58(['start','plus'][deal58])
+  wide58('gift')+crownOffer59()+wide58('clean')+grid58(['boost','time'])+wide58('reward')
  }else if(tab===1){
-  body=wide58('clean')+'<h3>Kalıcı avantajlar</h3>'+grid58(['coach','pen','invest','dynasty'])+'<h3>Tek kullanımlık haklar</h3>'+grid58(['boost','time'])
+  body=wide58('clean')+'<h3>Kalıcı</h3>'+grid58(['coach','pen','invest','dynasty'])+'<h3>Tüketilebilir</h3>'+grid58(['boost','time'])
  }else{
-  body=(stock.length?'<h3>Kullanıma hazır</h3>'+grid58(stock,true):'')+(owned.length?'<h3>Koleksiyonum</h3>'+grid58(owned,true):'')+
-   (!stock.length&&!owned.length?'<div class="empty58">'+sprite58(0)+'<h3>Çantan boş</h3>'+btn('Fırsatlara göz at',()=>demoShelf(0),'gold58')+'</div>':'')+wide58('gift')+wide58('reward')+freeStory59()+btn('Denemeyi sıfırla',reset58,'ghost58')
+  body=(stock.length?grid58(stock,true):'')+(owned.length?grid58(owned,true):'')+
+   (!stock.length&&!owned.length?'<div class="empty58">'+shopIcon67(84)+'<h3>Çantan boş</h3>'+btn('Fırsatlara göz at',()=>demoShelf(0),'gold58')+'</div>':'')+wide58('gift')+wide58('reward')+freeStory59()
  }
  modal('Mağaza','<div class="top58">'+head+tabs+'</div><div class="shelf58">'+body+btn('Örnek fiyatlar · Ödeme alınmaz '+i('info',16),shopHelp58,'footer58')+'</div>',null,'bazaar58')
  pop.scrollTop=scroll58

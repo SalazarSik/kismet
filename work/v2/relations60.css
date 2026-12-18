@@ -10,6 +10,7 @@
 #popup .relations60 .memorial .portrait{filter:grayscale(1);opacity:.75}
 #popup .relations60 .memorial small{font-size:12px}
 #popup .relations60 .pick:not(.bond60)>svg:last-child{display:block}
+#popup .kinGrid.relations60 .pick:is(.spark60,.new60){min-height:49px;padding-block:7px}
 #popup .bondBadge60{display:inline-flex;align-items:center;justify-content:center;color:#a2264c;font-weight:900;background:#ffedf2;border-radius:11px;font-size:13px;gap:4px;padding:3px 7px;min-width:49px;flex-shrink:0}
 #popup .couple60 .bondBadge60{background:#fff}
 #popup .social60 .steps60,.steps60{display:flex;align-items:center;gap:5px;color:#785779;font-weight:800;width:100%;max-width:200px}
@@ -35,3 +36,14 @@
  #popup.social60 .personHero .portrait{height:44px;width:44px}
  #popup.social60 .personHero small{font-size:12px}
 }
+#popup .vibe61{display:flex;align-items:center;margin-top:4px}
+#popup .vibe61 b,.pick61{font-size:13px;display:inline-flex;align-items:center;gap:5px;background:#ffe6ef;color:#a32855;border-radius:10px;padding:5px 9px}
+#popup .vibe61 b{padding:3px 6px;font-size:12px;background:#fff9}
+#popup .vibe61 b.warn61{color:#905318;background:#fff0d6}
+#popup.social60 .pick.repair61{border-color:#ffc99e;background:#fff7ea}
+#popup .pick61{margin:0 5px 3px 0;padding:3px 7px}
+#popup .trust62{display:flex;align-items:center;gap:10px;padding:1px 4px;font-weight:800;font-size:14px}
+#popup .trust62 .meter{flex:1;height:8px}
+#popup .trust62 .infoDot{margin:0;flex-shrink:0}
+#popup.social60 .pick.secret62{background:#fff6fa;border-color:#f3c9da}
+#popup.social60 .pick.pact62{background:#eff9f9;border-color:#c7e4e1}

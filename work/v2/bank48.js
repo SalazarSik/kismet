@@ -31,7 +31,7 @@ function cardLadder(){
  const next=cardLevels[g.cardTier+1],income=cardIncome(),wealth=netAssets()
  const progress=(title,v,target)=>'<div class="tierMetric"><div class="between">'+title+'<b>'+tl(v)+'</b></div>'+bar(100*v/target,'#08857b')+'<small>'+(v>=target?'Tamamlandı':tl(target-v)+' kaldı')+'</small></div>'
  const list=cardLevels.map((t,j)=>'<div class="tierRow"><span class="tierSwatch tier'+j+'">'+(j<=g.cardTier?i('check',17):i('lock-keyhole',15))+'</span><div class="fill"><b>'+t.name+'</b><small>'+tl(t.limit)+' · '+cardRate(t)+' faiz</small></div></div>').join('')
- return fold('trophy',next?next.name+' kart hedefi':'En üst seviyedesin',next?tl(next.limit)+' limit · '+cardRate(next)+' faiz':'Siyah kart', (next?progress('Aylık gelir',income,next.income)+progress('Net varlık',wealth,next.wealth)+'<small>Terfi için iki hedefi tamamla ve yapılandırmayı kapat. Gelir son 4 mevsimin ortalaması.</small>':'')+list,'tierLadder')
+ return fold('trophy','Kart seviyeleri','', (next?'<b>Sonraki kart · '+next.name+'</b>'+progress('Aylık gelir',income,next.income)+progress('Net varlık',wealth,next.wealth)+'<small>İki hedefi tamamla ve yapılandırmayı kapat. Gelir son 4 mevsimin ortalaması.</small>':'')+list,'tierLadder')
 }
 function cardRoomLeft(){return Math.max(0,cardLimit()-g.cardDebt)}
 function cardBlock(price){
@@ -84,7 +84,7 @@ function cardPayment(amount){
   },'Öde · '+tl(amount),()=>bank())
 }
 function bankLink(){
- return btn('<span class="bankBadge">'+i('landmark',24)+'</span><span class="fill">İskele Bank<small>'+(g.cardDebt?'Kart borcu · '+tl(g.cardDebt):currentCard().name+' kart · '+tl(cardLimit()))+'</small></span>'+i('chevron-right',19),()=>bank(),'bankLink')
+ return btn('<span class="bankBadge">'+i('landmark',24)+'</span><span class="fill">İskele Bank'+(g.cardDebt?'<small>Kart borcu · '+tl(g.cardDebt)+'</small>':'')+'</span>'+i('chevron-right',19),()=>bank(),'bankLink')
 }
 function bankCard(){
  const p=cardPlan(),debt=g.cardDebt,limit=cardLimit(),room=cardRoomLeft()
@@ -93,11 +93,11 @@ function bankCard(){
  return '<div class="bankPlastic tier'+g.cardTier+'"><div class="between"><b>'+i('landmark',20)+' İskele</b><span class="tierName">'+currentCard().name+'</span><span class="bankChip"></span></div>'+
   '<small>Kullanılabilir limit</small><strong>'+tl(room)+'</strong>'+bar(100*room/limit,'#52f1c9')+
   '<div class="between"><span>Borç '+tl(debt)+'</span><span>Limit '+tl(limit)+'</span></div></div>'+
-  '<div class="between"><h3>Kredi kartı</h3>'+infoButton('Kart nasıl çalışır?', '<p>Gelirin ve net varlığın arttıkça kartın yükselir. Kazandığın seviyeyi korursun.</p><p>Her mevsim borcun %25’i otomatik ödenir. Önceden yaptığın ödemeler bu tutardan düşer. Kalan borca '+cardRate()+' faiz uygulanır ve nakitten kesilir. Nakit yetmezse bakiyen eksiye düşer.</p>')+'</div>'+
+  '<div class="between"><h3>'+(debt?'Ekstre':'Faiz · '+cardRate())+'</h3>'+infoButton('Kredi kartı', '<p>Sarı Site’de ekipman alırken kartını kullanabilirsin. Gelirin ve net varlığın arttıkça kartın yükselir.</p><p>Her mevsim borcun %25’i otomatik ödenir. Önceden yaptığın ödemeler bu tutardan düşer. Kalan borca '+cardRate()+' faiz uygulanır ve nakitten kesilir. Nakit yetmezse bakiyen eksiye düşer.</p>')+'</div>'+
   (debt?cardBill(p)+'<div class="bankChoices">'+pay.map(([n,t])=>btn(t+'<strong>'+tl(n)+'</strong>',()=>cardPayment(n),'payPart',n>g.money)).join('')+'</div>'+
    (g.money<1?'<small>Ödeme için nakdin yok.</small>':''):
-   '<small>Kart borcun yok. Sarı Site’de ekipman alırken kartını kullanabilirsin.</small>')+
-  memberInvites()+cardLadder()+(g.arrears?'<small class="bad">Kartın yapılandırma bitene kadar alışverişe kapalı.</small>':option('shopping-bag','Sarı Site','Ekipman',()=>market(4)))
+   '')+
+  memberInvites()+cardLadder()+(g.arrears?'<small class="bad">Yapılandırma bitene kadar kartın kapalı.</small>':option('shopping-bag','Sarı Site','',()=>market(4)))
 }
 function loanDesk(sum,months){
  if(g.term||g.arrears)return '<h3>Geri ödeme planın</h3>'+
@@ -121,7 +121,7 @@ function loanDesk(sum,months){
   },'Krediyi onayla',()=>bank(1,sum,months)),'btn wide',!!block)
 }
 function bank(tab=0,sum=10000,months=12){
- const moves=()=>g.bankMoves.length?'<div class="bankList">' + '<small>Son 20 işlem · Kartla alımlar limitten düşer.</small>'+g.bankMoves.map(([when,title,value])=>'<div class="between"><div>'+esc(title)+'<small>'+esc(when)+'</small></div>'+signed(value,tl(Math.abs(value)))+'</div>').join('')+'</div>':'<small>Henüz kart veya kredi işlemin yok.</small>'
+ const moves=()=>g.bankMoves.length?'<div class="bankList">'+g.bankMoves.map(([when,title,value])=>'<div class="between"><div>'+esc(title)+'<small>'+esc(when)+'</small></div>'+signed(value,tl(Math.abs(value)))+'</div>').join('')+'</div>':'<small>Henüz işlem yok.</small>'
  modal('İskele Bank','<div class="bankCash">'+i('banknote',21)+' Nakit <strong>'+tl(g.money)+'</strong></div>'+
  '<div class="bankTabs">'+['Kartım','Kredi','Hareketler'].map((t,j)=>btn(t,()=>bank(j),tab===j?'selected':'')).join('')+'</div>'+
  (tab===0?bankCard():tab===1?creditLine()+loanDesk(sum,months):moves()),wallet,'bankSheet')

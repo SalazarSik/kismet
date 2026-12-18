@@ -21,7 +21,7 @@ function gamePage(n,lock){
  (n===5?'<small>Tam isabet +'+tl(plateTip*payFactor(n))+' bahşiş.</small>':'')+
  (maxPay(n)&&payFactor(n)>1?'<small>Gelire bonuslar dahil.</small>':'')+
  (links?'<h3>İş başvurusu için rekor</h3>'+links:'')+
- '<small>Hedefi '+target(n)+' puanla tuttur. 2, 5 ve 10 başarıda ustalığın artar. İki kötü turdan sonra oyun kolaylaşır, bonusun kalır.</small><small>Mevsimde bir deneme. Erken çıkarsan enerji iade edilmez.</small>'
+ masteryGuide61(n)+'<small>Mevsimde bir deneme. Erken çıkarsan enerji iade edilmez.</small>'
  const record='<span class="best" aria-label="En iyi skor '+g.records[n]+'">'+i('trophy',18)+g.records[n]+'</span>'
  const body='<div class="brief">'+i(gameIcons[n],30)+'<div class="fill"><strong>'+games[n]+'</strong><small>'+payoff(n)+'</small></div>'+record+infoButton('Nasıl oynanır?',help)+'</div>'+practicePanel60(n)+gameTags(n)+riskHint(-playCost(n))+
  (duty?'<b class="good">Vardiya hedefi · '+target(n)+' puan</b>':'')+(learn?'<b>İlk doğru dizi · +1 kredi</b>':'')

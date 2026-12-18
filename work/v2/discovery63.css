@@ -1,0 +1,46 @@
+.tools62 .passport63,.stampResult63,.seal63,.stampPin63,.passHeader63 .between span,.goal63 b,.line63,.mapStamp63 span{display:flex;align-items:center;gap:5px}
+.tools62 .passport63{justify-content:center;font-size:13px;font-weight:950;color:#744214;background:#fff0c9;min-height:42px;padding:7px 10px;border-radius:14px;white-space:nowrap}
+.tools62 .passport63 svg,.stampTag63 svg{color:#b35b18}
+.tools62 .cardLink{min-height:42px}
+.stampPin63{position:absolute;right:-9px;top:-9px;background:#ffd87c;color:#663d16;border:2px solid white;box-shadow:0 2px 5px #24101033;width:24px;height:24px;justify-content:center;border-radius:50%}
+.tags .stampTag63{display:inline-flex;align-items:center;gap:4px;color:#734315;background:#fff0c9}
+.stampResult63{width:100%;text-align:left;border-radius:17px;background:#144464;color:#fff;padding:12px;gap:10px;font-weight:900}
+.stampResult63 small{color:#d8ecf7;display:block;font-size:13px;font-weight:750}
+.stampResult63.earned63{background:#11594e}
+.stampResult63.earned63 small{color:#ffe297}
+.seal63{flex:none;justify-content:center;border:2px dashed #e39a37;background:#ffedbe;color:#834c18;border-radius:50%;width:45px;height:45px;transform:rotate(-10deg)}
+.line63{gap:9px;font-size:14px}.line63 b{min-width:18px}.line63 span{flex:1}
+.book63 #pane>.stack{min-height:0;gap:10px;padding:0 13px 8px;background:#f7f8f5;overflow:auto}
+.passHeader63{position:relative;overflow:hidden;isolation:isolate;flex:none;display:grid;gap:9px;padding:11px 15px 14px;border-radius:18px;background:linear-gradient(116deg,#0d3753,#00685e);color:white;font-weight:950;font-size:18px}
+.passHeader63:after{content:"34";position:absolute;z-index:-1;right:5%;top:-35px;border:10px double #ffffff13;border-radius:50%;color:#ffffff12;width:154px;height:154px;display:grid;place-items:center;font-size:80px;transform:rotate(-14deg)}
+.passHeader63 b{font-size:14px;color:#ffdc86}
+.passHeader63 .between span+span{font-size:13px;color:#ffe1a0}
+.passHeader63 .infoDot{background:#ffffff22;color:#fff;width:36px;height:36px}
+.goals63,.stampList63{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;flex:none}
+.goal63{color:#536678;text-align:center;border-radius:13px;padding:7px 0;background:#e9eff2;border:1px solid transparent}
+.goal63 b{justify-content:center;font-weight:950;font-size:15px}
+.goal63 small{display:block;color:inherit;font-size:clamp(10px,2.85vw,13px);font-weight:850}
+.goal63.near63{background:#fff1cc;border-color:#f4ca76;color:#74410e}
+.goal63.earned63{background:#d5f2e6;color:#105d51}
+.stampList63{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding-bottom:8px}
+.mapStamp63{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:clamp(67px,9.3dvh,86px);padding:6px 2px;border:1.4px dashed #b1bec8;border-radius:13px;background:white;font-size:clamp(11px,3.1vw,15px);font-weight:900;color:#243d56;overflow-wrap:anywhere}
+.mapStamp63 span{justify-content:center;line-height:1.06;letter-spacing:-.3px;gap:3px}
+.mapStamp63 span svg{color:#b46517;flex:none}
+.mapStamp63 small{font-size:clamp(11px,2.9vw,14px);font-weight:720;color:#526579;line-height:1.18}
+.mapStamp63.nearby63{border:2px solid #297698;background:#eef8ff}
+.mapStamp63.earned63{background:#def5e9;border:1px solid #94ccb8;color:#11584b;opacity:1}
+.mapStamp63.earned63 small,.mapStamp63.earned63 span svg{color:#176857}
+@media(max-width:385px){
+ .atlasSheet .tools62{padding:6px;gap:3px}
+ .tools62 .find62,.tools62 .passport63,.tools62 .filter62,.tools62 .cardLink{font-size:11px;padding:7px 6px;gap:3px}
+ .tools62 .filter62 .caticon{display:none}
+ .book63 #pane>.stack{padding:0 8px 6px;gap:7px}.stampList63{gap:5px}
+ .mapStamp63 span{letter-spacing:-.5px;font-size:11px}.mapStamp63 span svg{width:12px}
+ .passHeader63{padding:7px 12px 10px;gap:6px}
+}
+@media(max-width:340px){.tools62 .cardLink svg{display:none}.mapStamp63 span{flex-direction:column}.mapStamp63{min-height:80px}}
+@media(min-height:810px){.book63 #pane>.stack{display:grid;grid-template-rows:auto auto minmax(0,1fr)}.stampList63{grid-template-rows:repeat(6,minmax(0,1fr))}.mapStamp63{min-height:0}}
+
+.localCost63{margin-top:6px}
+.localCost63>span{color:#546878;align-self:center;font-size:12px;font-weight:850}
+@media(max-width:365px){.passHeader63 b{font-size:12px}.localCost63>span{font-size:11px}}

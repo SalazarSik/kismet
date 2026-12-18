@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kısmet · 6.2 denge testi</title>
+<style>
+*{box-sizing:border-box}body{background:#eff4f7;color:#152f46;margin:0;font:15px/1.5 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}main,header>div,nav{max-width:1050px;margin:auto;padding:18px}header{background:linear-gradient(122deg,#0b223f,#183d61 70%,#125966);color:white}header>div{display:flex;align-items:center;gap:16px}header svg{width:74px;height:74px;flex:none}header b{font-size:13px;letter-spacing:2px;color:#ffdb85}h1,h2,h3,p{margin:0}h1{font-size:clamp(22px,4vw,34px);letter-spacing:-1px}h2{font-size:20px;letter-spacing:-.5px}header p{color:#c4dce9;font-size:14px}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:0}button,input,select{font:inherit;border:1px solid #dce5eb;border-radius:13px;background:#fff;color:inherit;padding:10px 14px;min-height:44px;max-width:100%;font-size:14px;font-weight:650}button{cursor:pointer}button[aria-pressed=true]{color:white;background:#116559;border-color:#116559}
+main{display:grid;gap:15px;grid-template-columns:minmax(0,1fr)}section,.cards>div{padding:19px;border-radius:19px;box-shadow:0 3px 12px #15427608;border:1px solid #dfe8ee;background:white;min-width:0}.cards,.grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.cards strong{display:block;font-size:clamp(18px,3vw,27px);color:#07695f;line-height:1.7}.cards b{font-size:13px}small,section p,summary{color:#486479;font-size:13px}section p{margin-top:9px}table{border-collapse:collapse;width:100%;font-size:14px;text-align:right}th{color:#536c80;font-size:12px}th,td{padding:9px 6px;border-bottom:1px solid #e8eef2}td:first-child,th:first-child{text-align:left;padding-left:0}td:last-child{font-weight:700;color:#00695c}tr:last-child td{border:none}td:not(:first-child){white-space:nowrap}tr:hover{background:#eff9f8}.scroll{overflow:auto;max-height:64vh;margin-top:9px}thead{position:sticky;top:0;background:white}.note{background:#fff5dd;border-color:#efdfb5}.note p{color:#65480a}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.bar{display:grid;grid-template-columns:minmax(96px,1fr) 2fr 45px;gap:11px;align-items:center;margin-top:10px;font-size:14px}.bar i{border-radius:5px;height:9px;background:#e3edef}.bar em{display:block;height:100%;border-radius:5px;background:#21817c}.bar b{text-align:right}summary{cursor:pointer}details[open] summary{margin-bottom:9px}.compare small{margin-right:8px;color:#647789;font-size:12px}
+@media(max-width:740px){main,header>div,nav{padding:12px}nav{padding-bottom:0}button{padding:8px 11px;font-size:13px}section,.cards>div{padding:14px}.cards,.grid{gap:8px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:minmax(0,1fr)}td,th{padding:8px 3px;font-size:12px}header svg{width:49px;height:49px}h2{font-size:18px}h1{line-height:1.2;margin:4px 0}header p{font-size:12px}}
+</style><header><div>__MARK__<div><b>KISMET · 6.1 → 6.2</b><h1>İstanbul’da bir ömür</h1><p>333 karakter · 37 oyun planı · 9 köken · 6 yaştan ömür sonuna</p></div></div></header>
+<nav></nav><main></main>
+<script>
+const data=__DATA__
+const {sets:S,family:F,people:P,travel:T,explore:E,risk:R,couple:C,housing:H}=data
+const $=q=>document.querySelector(q)
+const n=(x,d=2)=>x==null?'—':typeof x==='number'?x.toLocaleString('tr-TR',{maximumFractionDigits:d}):x
+const mil=x=>n(x/1e6)+' mn ₺'
+const time=x=>Math.floor(Math.round(x)/60)+' sa '+Math.round(x)%60+' dk'
+const panel=(title,body,desc='',c='')=>'<section class="'+c+'"><h2>'+title+'</h2>'+body+(desc?'<p>'+desc+'</p>':'')+'</section>'
+const grid=(...items)=>'<div class="grid">'+items.join('')+'</div>'
+const table=(heads,lines)=>'<div class="scroll"><table><thead><tr>'+heads.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+lines.map(line=>'<tr>'+line.map(v=>'<td>'+n(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+const cmp=(a,b,fields,heads=['6.1','6.2'])=>table(['Gösterge',...heads],Object.entries(fields).map(([k,t])=>[t,a[k],b[k]]))
+const card=(label,v,old)=>'<div><b>'+label+'</b><strong>'+v+'</strong><small>6.1 · '+old+'</small></div>'
+const cards=(...list)=>'<div class="cards">'+list.join('')+'</div>'
+const mean=(a,f)=>a.reduce((t,r)=>t+f(r),0)/a.length
+function overview(){
+ const a=S.free61,b=S.free62
+ return cards(card('Ortalama ömür',n(b.meanLife)+' yaş',n(a.meanLife)),card('Oynama tahmini',time(b.minutes),time(a.minutes)),card('Ort. net varlık',mil(b.meanWealth),mil(a.meanWealth)),card('Yolculuk / ömür',n(b.meanTrips),n(a.meanTrips)))+
+ grid(panel('Yaşam ve ekonomi',cmp(a,b,{dead:'Tamamlanan yaşam',healthDeath:'Sağlık kaybıyla ölüm',degree:'Üniversite mezunu',top:'Son kariyer kademesi',villa:'Villa alan',resets:'Borç yapılandıran',failed:'İflas yaşayan',goals:'Hayaline ulaşan',medianWealth:'Medyan varlık · ₺'})),
+ panel('Zaman ve oyunlar',cmp(a,b,{minutes:'Toplam · dk',schoolMinutes:'Okul · dk',gamesMinutes:'Mini oyunlar · dk',meanTravel:'Yolculuk · dk',rounds:'Toplam tur',players:'Oynayan kişi',successPct:'Başarılı tur · %'})+table(['Rütbe','6.1','6.2'],['mastery','legend'].map((k,i)=>[i?'Efsane':'Usta',a[k].n+' · '+a[k].medianAge+' yaş',b[k].n+' · '+b[k].medianAge+' yaş'])),'Rütbede kişi sayısı ve ilk erişimin ortanca yaşı. Efsane aynı oyunda 75 başarıyla açılır.'))+
+ panel('Karşılaştırma grupları',table(['Koşum','Kişi','Süre · dk','Net varlık','Villa','Efsane'],['free','paid','fixed','noClaims'].flatMap((key,j)=>[61,62].map(ver=>{
+ const v=S[key+ver];return [['Standart','Koç ve Yatırımcı','Sabit beceri modeli','Ödüller alınmadı'][j]+' · 6.'+(ver-60),v.n,v.minutes,mil(v.meanWealth),v.villa,v.legend.n]}))),
+ 'Dört ana koşum ve sekiz ek deney toplam '+n(data.count)+' yaşam. Her grupta aynı başlangıçlar tekrar kullanıldı. Referans tabloları ücretsiz oyunu gösterir.')+
+ panel('Ölçüm yöntemi','<details><summary>Simülasyon ve süre varsayımları</summary>6.1 ile aynı okul seçimleri, sınav cevapları, karakterler ve başlangıç tohumları kullanıldı. Farklı kararlardan sonra rastgele olayların sırası değişebilir. Sağlık kontrolü gerektiğinde Levent’e, yürüyüş için Sultangazi’ye gidildi. Mini oyunlar önceki çalışmadaki beceri modeliyle otomatik oynandı. Oyun süresi bir tahmindir. Mevsim geçişi 5 sn, olay 14 sn, işlem 7 sn, yol 5 sn. Okul ve mini oyunlarda soru, dokunma ve oyun süreleri ayrıca sayıldı. Ekranda düşünme ve bekleme süresi kişiye göre değişir.</details>')
+}
+function mapPage(){
+ const a=E.reference,b=E.travel
+ return panel('Kalan enerjiyle İstanbul’u gezmek',cmp(a,b,{n:'Karakter',unique:'Denediği ücretsiz semt etkinliği',meanTrips:'Ömür boyu yolculuk',meanEnergy:'Mevsim sonu enerji',meanTripsMonthly:'Bilet / ay · ₺',meanOutMonthly:'Ortalama aylık gider · ₺',meanExploreBonusMonthly:'Semt etkinliği geliri / ay · ₺',shifts:'Ortalama vardiya',fired:'İş kaybı',topRank:'Son kademeye ulaşan',meanMinutes:'Toplam oyun · dk',wealth:'Net varlık · ₺'},['Olağan','Gezgin']),
+ 'Aynı 36 aile yaşamı. Gezginler iş, bakım ve ilişkilerden sonra enerji yeterse mevsimde bir ücretsiz semt etkinliği denedi. Ulaşım ücretli. Aylık giderde mevsim hesabı ve biletler var. Mağaza ve etkinlik alışverişleri hariç.')+
+ panel('Bilet için bakiye yetmeyince',cmp(S.free61,S.free62,{meanTrips:'Ömürde ortalama yolculuk',blocked:'Toplam reddedilen yolculuk'}),
+ 'Standart oyunda '+P.filter(r=>r.b.denied>0).length+' kişi bilet alamadı. Kampüs için '+T.free62.deniedPurpose.campus+', proje için '+T.free62.deniedPurpose.project+' yolculuk ertelendi. İşe giderken bilet engeli yaşanmadı. Seyahat kayıtlarında kişi başına ortalama '+n(T.free62.meanAreas)+' farklı semt var. Standart planlar boş zamanda gezmeyi hedeflemiyor.')+
+ panel('Sağlığa erişim',table(['Grup','6.1','Avans öncesi','6.2'],['skip','care','atRisk'].flatMap((k,j)=>['cashBlocked','healthDeaths','age'].map((field,i)=>[['Seyrek vardiya','Sadece bakım','İkisi birlikte'][j]+' · '+['bilet reddi','sağlık ölümü','ortalama yaş'][i],...['free61','pilot62','free62'].map(v=>R[v][k][field])]))),
+ '9 seyrek vardiya ve 9 gelirsiz bakım yaşamı. Sağlık 74 veya altındaysa yürüyüş için mevsimde bir park bileti avansı var. Ücret mevsim sonunda kesiliyor. İş bileti ayrı tutuluyor.','note')+
+ panel('Semtler',table(['Semt','Standart · ziyaretçi','Gezgin · etkinlik'],data.areas.map((name,i)=>[name,T.free62.visitors[i]||0,b.destinations[i]||0])),'İlk sütunda 333 kişi içinde başlangıç veya seyahatle bu semtte bulunanlar, ikincide 36 gezginin tamamladığı yerel etkinlik sayısı var. Bebek ve Bakırköy ücretli olduğu için gezgin rotasına alınmadı.')
+}
+function family(){
+ const h=C.cheat62.cheat,d=C.deny62.cheat
+ const line=x=>[x.exposed,x.reactions.split||0,x.reactions.distance||0,x.reactions.repair||0,x.stillTogether]
+ return grid(panel('Aile kuranlar',cmp(F.free61,F.free62,{n:'Başlangıç',partners:'İlişki',married:'Evlilik',children:'Çocuklu',terminations:'Ayrılık',quarterCentury:'25 yıl evli kalan'}),'Dört aile planı, her birinde aynı dokuz köken.'),
+ panel('İlişkiye ayrılan zaman',cmp(F.free62,F.neglect62,{married:'Evlenen',stillMarried:'Sonunda evli',divorces:'Boşanma',children:'Çocuklu'},['Olağan','İhmal']),'İhmal deneyinde evlenince isteğe bağlı iletişim kesildi. Olağan grupta '+C.free62.promises+' sözün '+C.free62.kept+' tanesi tutuldu.'))+
+ panel('Gizli buluşma duyulursa',table(['Yanıt','Yüzleşme','Ayrılık','Mesafe','Onarım','Birlikte kaldı'],[['Gerçeği anlat',...line(h)],['İnkâr et',...line(d)]]),
+ h.attempted+' evli karakter teklif etti. '+h.successful+' kişi en az bir kez buluştu. '+h.exposed+' kişi yüzleşti. Kabulden sonra fırsat buldukça tekrar denediler. Sayılar tek buluşmanın yakalanma ihtimalini göstermez. İki grupta da yüzleşmeye kadar aynı adımlar izlendi. Sonrasında ilişkiyi kurtarmayı denediler.','note')+
+ panel('Ev arkadaşı ve bütçe',cmp(H.housing62,H.roomIdle62,{sharedLife:'Paylaşımlı eve çıkan',roommateActions:'Ev arkadaşıyla ilgili işlem',experiencedVacancy:'Ev arkadaşı ayrılan kişi',vacancies:'Ayrılma sayısı',helped:'Ailesinden yardım alan',negotiated:'Taşınmayı konuşan',declined:'Ret sayısı',newApartment:'Daireye geçen',depositDrawn:'Depozitosu borca sayılan',evicted:'Evi kaybeden'},['İlgilendi','İlgilenmedi']),
+ 'İki grupta da 36 karakter var. İlkinde ev işleri paylaşıldı ve boşalan odaya yeni biri arandı. Diğerinde bu adımlar atlandı.')+
+ panel('Kira ve depozito',table(['Standart aile grubu','Kişi'],[['Kiraya çıkan',H.free62.initialTenants],['Depozitoyla o mevsim evini koruyan',H.free62.savedByDeposit],['Sonradan evi kaybeden',H.free62.evicted]]),'Depozito bir defa borca sayılıyor. Bakiyeyi toparlayamayan kiracı daha sonra evini kaybedebilir.')+
+ panel('Ev kaybından sonra',cmp(F.free62,F.rentRetry62,{married:'Evlenen',children:'Çocuklu',stillMarried:'Sonunda evli'},['İlk kira','Tekrar denedi']),'Evi kaybeden '+F.rentRetry62.rentRetry.leasedAgain+' kişi yeniden kiraladı. Ortanca bekleme süresi '+n(F.rentRetry62.rentRetry.medianWait)+' mevsim.')
+}
+function traits(){
+ const bars=(labels,k)=>labels.map((label,i)=>'<div class="bar"><span>'+label+'</span><i><em style="width:'+S.free62[k][i]+'%"></em></i><b>'+S.free62[k][i]+'</b></div>').join('')
+ return panel('Okul ve karakter',cmp(S.free61,S.free62,{schoolMinutes:'Okul süresi · dk',degree:'Üniversite mezunu'}),'Aynı 333 çocukta güçlü yönü değişen '+data.paired.free62.strongChanges+', zayıf yönü değişen '+data.paired.free62.weakChanges+' kişi. Çubuklardaki sayılar 6.2’deki kişi sayısını gösterir.')+
+ grid(panel('Güçlü yön',bars(data.positive,'strong')),panel('Zorlandığı yön',bars(data.negative,'weak')))+
+ panel('Alan seçimi',table(['Alan','Kişi','Ort. okul · dk','Ort. son yaş'],['Fen','Sosyal','Meslek'].map(k=>{const rows=P.filter(r=>r.common[4]===k);return [k,rows.length,mean(rows,r=>r.b.school),mean(rows,r=>r.b.life)]})))
+}
+function profiles(){
+ return panel('333 karakteri karşılaştır','<div class="chips"><select aria-label="Plan" id="plan"><option value="">Tüm planlar</option>'+Object.entries(data.names).map(([key,v])=>'<option value="'+key+'">'+v+'</option>').join('')+'</select><select aria-label="Gösterge" id="field">'+Object.entries({minutes:'Oyun süresi · dk',life:'Son yaş',wealth:'Net varlık · ₺',rides:'Yolculuk',games:'Mini oyun turu',legend:'Efsane yaşı',married:'Evlilik yaşı',child:'Çocuk yaşı'}).map(([key,v])=>'<option value="'+key+'">'+v+'</option>').join('')+'</select></div><div id="pairs"></div>','Satırlar iki sürümdeki aynı karakteri gösterir. Çizgi, o hedefe ulaşılamadığı anlamına gelir.')
+}
+function draw(){
+ const k=$('#field').value,plan=$('#plan').value
+ const rows=P.filter(r=>!plan||r.tag===plan)
+ $('#pairs').innerHTML=table(['Plan · Köken','6.1','6.2','Fark'],rows.map(r=>[r.common[1]+' · '+r.common[2],r.a[k],r.b[k],r.b[k]==null||r.a[k]==null?null:r.b[k]-r.a[k]]))
+}
+const views={'Özet':overview,'İstanbul':mapPage,'İlişki ve kira':family,'Kişilik':traits,'Karakterler':profiles}
+for(const [name,view] of Object.entries(views)){
+ const btn=document.createElement('button')
+ btn.textContent=name
+ btn.onclick=()=>{for(const el of document.querySelectorAll('button'))el.setAttribute('aria-pressed',el===btn);$('main').innerHTML=view();if(view===profiles){draw();$('#field').onchange=$('#plan').onchange=draw}}
+ $('nav').append(btn)
+}
+$('button').click()
+</script></html>

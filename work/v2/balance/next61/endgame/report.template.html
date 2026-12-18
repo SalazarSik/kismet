@@ -1,0 +1,117 @@
+<!doctype html><html lang="tr"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kısmet · 6.1 denge raporu</title>
+<style>__CSS__
+.plist summary strong{margin-left:6px}.pill{display:inline-block;border-radius:8px;background:#eaf0ff;color:#194892;padding:5px 8px;margin-top:9px;font-size:13px;font-weight:600}
+header{padding:23px 0}header .switch{margin-top:6px}.track{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#pages{flex-wrap:wrap}#pages button{flex:1 0 auto}
+#profiles{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+#profiles .person:first-of-type{margin-top:9px}#profiles p{color:var(--sub)}
+.tabnote{color:var(--sub);font-size:13px}td:first-child{overflow-wrap:anywhere}
+@media(max-width:550px){#pages{display:grid;grid-template-columns:repeat(3,1fr);width:100%}.track{display:block}#pages button{padding:7px 4px}.details td{font-size:12px}}
+</style>
+<header><div class="wrap"><div><div class="eyebrow">__LOGO__ KISMET &nbsp; / &nbsp; 6.0 → 6.1</div>
+<h1>333 hayat, iki sürüm</h1><p>6 yaşından ömür sonuna · 37 oyun planı × 9 köken</p></div>
+<div id="who" class="switch" role="group" aria-label="Avantajlar"><button>Ücretsiz</button><button>Koç + Yatırımcı</button></div></div></header>
+<div class="wrap">
+<nav class="controls"><div id="pages" class="switch" role="group" aria-label="İncele"><button>Özet</button><button>Mini oyunlar</button><button>Okul</button><button>İlişkiler</button><button>Karakterler</button><button>Ek testler</button></div><small id="scope"></small></nav>
+<main id="main"></main>
+<details><summary>Yöntem ve sınırlar</summary>
+<p>6.0’daki 333 kaydın kökeni, rastgele sayı tohumu, 6–18 yaş seçimleri, sınav cevapları ve yetişkinlik stratejisi kullanıldı. Her karakterin hayatı 6.1’de yeniden oynatıldı. Farklı kararlar sonraki rastgele olayların sırasını etkileyebilir. Dokuz başlangıç tohumu tekrar kullanılıyor. Sonuçlar gerçek oyunculara ait istatistikler olarak yorumlanmamalı.</p>
+<p>6.1’de dört tam grup ve üç ek aile deneyi toplam 1.440 hayattan oluşuyor. Normal gruplarda başarım ödülleri alınıyor. Ücretli grupta sadece Kariyer Koçu ve Melek Yatırımcı açık. Otomatik oyuncular beş mesleği hedefliyor ve dört mini oyun oynuyor. Aile planları aynı okul arkadaşına yöneliyor.</p>
+<p>Oyun kodu kazançları, puanları ve sonuçları hesapladı. Ekran başındaki süreler tahmini. Normal tempoda soru başına 8, olay başına 14, eylem başına 7 saniye ve karakter yaratmak için 2 dakika eklendi. Mini oyunlarda sayaçlar, animasyonlar ve tuşlama süresi hesaba katıldı. Yetişkin turları 18 yaşında sıfırdan başlıyor, bir tur bir mevsim.</p>
+<p>Net varlık nakit ve satış değerlerinden borçların çıkarılmasıyla hesaplanıyor. 30 yaş verisi o yaşa ulaşanlara, ortanca başarı yaşları ilgili aşamaya ulaşanlara ait. Karakterlerde çizgi o aşamaya ulaşılmadığını gösteriyor.</p>
+</details><footer id="digest"></footer></div>
+<script>
+'use strict'
+const D=__DATA__,S=D.school,F=D.family,M=D.sets
+const $=k=>document.getElementById(k),fmt=(x,d=0)=>x==null?'—':x.toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d})
+const f=x=>fmt(x,1),money=x=>x==null?'—':fmt(x/1e6,2)+' Mn',min=x=>f(x)+' dk',pct=x=>'%'+fmt(x,1),signed=x=>(x>0?'+':'')+f(x)
+const card=(name,v,n)=>'<div class="box"><div class="mini">'+name+'</div><b>'+v+'</b><span>'+n+'</span></div>'
+const sec=(title,content,wide='')=>'<section class="'+wide+'"><h2>'+title+'</h2>'+content+'</section>'
+const note=s=>'<p class="note">'+s+'</p>',call=s=>'<div class="callout">'+s+'</div>'
+const table=(a,h=['Ölçüt','6.0','6.1'])=>'<table><thead><tr>'+h.map(t=>'<th scope="col">'+t+'</th>').join('')+'</tr></thead><tbody>'+a.map(r=>'<tr>'+r.map(t=>'<td>'+(t??'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+const row=(name,x,y,fn=fmt)=>[name,fn(x),fn(y)]
+const bar=(name,label,ratio,green=false)=>'<div class="flex split"><b>'+name+'</b><small>'+label+'</small></div><div class="bar"><i '+(green?'data-g':'')+' style="width:'+Math.max(0,Math.min(100,100*ratio))+'%"></i></div>'
+let tab=0,paid=0,track='',plan='',origin='',sort='gain'
+const select=(id,name,options,value)=>'<select id="'+id+'" aria-label="'+name+'">'+options.map(([k,v])=>'<option value="'+k+'" '+(k===value?'selected':'')+'>'+v+'</option>').join('')+'</select>'
+const group=()=>paid?'paid':'free'
+const base=()=>M[group()+'60'],now=()=>M[group()+'61']
+function overview(a,b){
+ const n=paid*2
+ const plus=D.people.filter(p=>p.runs[n+1].w>p.runs[n].w).length
+ const less=D.people.filter(p=>p.runs[n+1].w<p.runs[n].w).length
+ return '<div class="kpis">'+card('Ortalama ömür',f(b.meanLife)+' yaş','6.0 · '+f(a.meanLife)+' yaş')+card('Normal tempo',min(b.minutes),signed(b.minutes-a.minutes)+' dk')+card('Son net varlık',money(b.meanWealth)+' ₺','6.0 · '+money(a.meanWealth)+' ₺')+card('İlk Usta yaşı',fmt(b.mastery.medianAge),'Ortanca · 6.0’da '+a.mastery.medianAge)+'</div><div class="grid">'+
+ sec('Bir hayat kaç dakika?',table([row('Hızlı',a.paces[0],b.paces[0],min),row('Normal',a.minutes,b.minutes,min),row('Yavaş',a.paces[2],b.paces[2],min),row('Okul',a.schoolMinutes,b.schoolMinutes,min),row('Yetişkinlik',a.adultMinutes,b.adultMinutes,min),row('Mini oyunlar¹',a.gamesMinutes,b.gamesMinutes,min),row('Ortanca toplam',a.medianMinutes,b.medianMinutes,min)])+note('¹ Yetişkinliğe dahil. Toplam süreye karakter yaratma ve kapanış da dahil.')+call('Önceki sürüme göre normal tempoda '+fmt(Math.abs(b.minutes-a.minutes)*60)+' saniye '+(b.minutes>=a.minutes?'daha uzun.':'daha kısa.')))+
+ sec('Para ve konut',table([row('30 yaş net ₺',a.at30,b.at30,money),row('Son net ₺',a.meanWealth,b.meanWealth,money),row('Ortanca net ₺',a.medianWealth,b.medianWealth,money),row('Borç yapılandıran',a.resets,b.resets),row('İflas yaşayan',a.failed,b.failed),row('Villa sahibi',a.villa,b.villa),row('Villa yaşı · ortanca',a.villaAge,b.villaAge)])+note('Mn = milyon. 30 yaşta '+a.n30+' ve '+b.n30+' hayat.')+call(plus+' karakter daha varlıklı, '+less+' karakter daha az varlıklı. '+(333-less-plus)+' karakterin net varlığı aynı kaldı.'))+
+ sec('Kariyer ve eğitim',table([row('Burs kazanan',S.old.academic.any,S.fresh.academic.any),row('Üniversite mezunu',a.degree,b.degree),row('Son kademeye çıkan',a.top,b.top),row('Son kademe yaşı · ortanca',a.topAge,b.topAge),row('Şirket kuran',a.founders,b.founders),row('Hayaline ulaşan',a.goals,b.goals)]))+
+ sec('İlişkiler · 36 aile planı',familyTable(F[group()+'60'],F[group()+'61']))+'</div>'
+}
+function games(a,b){
+ return '<div class="grid">'+sec('Ustalığa giden yol',table([['Çırak',2,3],['Kalfa',5,12],['Usta',10,30],['Efsane','—',75]],['Başarılı tur','6.0','6.1'])+
+ note('Her mini oyun ayrı gelişiyor. Kazanılmış rütbeler korunuyor. Efsane, Usta hızında %45 ek kazanç ve +16 DP veriyor.')+
+ bar('Usta',b.mastery.n+' / '+b.players,b.mastery.n/b.players)+bar('Efsane',b.legend.n+' / '+b.players,b.legend.n/b.players,true)+call('İlk Usta yaşı '+a.mastery.medianAge+' → '+b.mastery.medianAge+'. İlk Efsane yaşı '+b.legend.medianAge+'. Bunlar rütbeye ulaşanların ortanca yaşları.'))+
+ sec('Kaç kişi ne zaman ulaştı?',table(b.unlocked.map(([age,u,e],i)=>[age+' yaşa dek',a.unlocked[i][1],u,e]),['Yaş','6.0 Usta','6.1 Usta','Efsane'])+
+ note('Her karakter için ilk rütbe sayıldı. Aynı mini oyuna düzenli dönenler çoğunlukta.')+
+ '<h3>İlk rütbe yaşı · ortanca</h3>'+table(b.profiles.map(([t,u,e],i)=>[t,a.profiles[i][1],u,e]),['Plan','6.0 Usta','6.1 Usta','Efsane'])+note('Her satırda 9 karakter var.'))+
+ sec('Oynanan turlar',table([row('Oyuncu',a.players,b.players),row('Toplam tur',a.rounds,b.rounds),row('Kazanılan tur',a.wins,b.wins),row('Başarı',a.successPct,b.successPct,pct),row('Zorluk hafifletme',a.relief,b.relief),row('Kişi başına ek kazanç ₺',a.meanPlayerBonus,b.meanPlayerBonus),row('Kişi başına ek DP',a.meanPlayerXP,b.meanPlayerXP)])+
+ note('Kahve, hafıza, park koşusu ve kasa oynandı. Toplam on mini oyunun eşik ve ödülleri ayrıca tarayıcıda sınandı.'),'wide')+'</div>'
+}
+function school(){
+ const a=S.old.academic,b=S.fresh.academic,all=S.byTrack.concat(S.byClub)
+ const t=all.find(z=>z.label===track)||S.fresh
+ const chart=(key,title)=>'<div><h3>'+title+'</h3>'+t[key].map(o=>bar(o.name,o.n+' · '+pct(o.n*100/t.n),o.n/t.n,key==='flaws')).join('')+'</div>'
+ return '<div class="grid">'+sec('Giriş sınavı',table([['Tam hazırlık',15,18],row('Not ortalaması',a.grade,b.grade,f),row('Hazırlık / 80',a.preparation,b.preparation,f),row('Tam hazırlığa ulaşan',a.prep80,b.prep80),row('Giriş puanı / 500',a.entrance,b.entrance,f)])+
+ note('Kitapçı +2, ders +1 çalışma. Önceki kayıtlarda birikmiş hazırlık puanı korunuyor.'))+
+ sec('Burslar',table([row('Yarım burs',a.half,b.half),row('Tam burs',a.full,b.full),row('Toplam',a.any,b.any),row('Burssuz',a.none,b.none)])+
+ call('18 öğrenci yarım bursunu kaybetti. 7 öğrenci tam burstan yarım bursa geçti. Sınav cevapları ve not ortalamaları aynı.'))+
+ sec('Kişilik dağılımı','<div class="flex"><p>333 karakterin güçlü ve zayıf yönleri iki sürümde de aynı.</p>'+select('track','Okul grubu',[['','Tüm öğrenciler'],...all.map(v=>[v.label,v.label])],track)+'</div><div class="grid">'+chart('gifts','Güçlü yönler')+chart('flaws','Zayıf yönler')+'</div>','wide')+'</div>'
+}
+function familyTable(a,b){
+ return table([row('3. mevsimde sevgili',a.partners,b.firstChance),row('İlişkiye başlayan',a.partners,b.partners),row('Evlenen',a.married,b.married),row('Evliliğe kadar geçen mevsim¹',a.medianMarriageTurn,b.medianMarriageTurn),row('Çocuklu aile',a.children,b.children),row('Dört hayali tamamlayan',a.jointComplete,b.jointComplete),row('Ayrılık',a.terminations,b.terminations)])+note('¹ Evlenenler için ortanca süre. Önceki sürümde çiftlerin hepsi üçüncü mevsimde sevgili oldu.')
+}
+function love(){
+ const a=F[group()+'60'],b=F[group()+'61']
+ return '<div class="grid">'+sec('36 aile planı',familyTable(a,b))+
+ sec('İlk adımlar',bar('Buluşma kabulü',b.dates+' / '+b.attempts,b.dates/b.attempts)+bar('Duygular karşılıklı',b.partners+' / '+b.confessions,b.partners/b.confessions,true)+bar('Teklife evet',b.married+' / '+b.proposals,b.married/b.proposals)+note('Oranlar teklif başına. Bir karakter zaman geçtikten sonra yeniden deneyebilir.')+
+ call(b.peopleDateRejection+' kişinin en az bir daveti reddedildi. '+b.blockedBeforePartner+' kişi arkadaş kaldı. '+b.everTense+' çiftte gerginlik yaşandı.'))+
+ sec('İlgi ve uyum',note('Yeni mizaçlar buluşma tercihlerini belirliyor. Ortak ilgi, uyum ve yakınlık çekimi etkiliyor. Gerginlik biriktiğinde ortak planlar ve evlilik teklifi bekliyor. “Arayı düzelt” ile konuşmak mümkün.')+note('Bu senaryolar tek bir okul arkadaşına yöneliyor. Eş değiştirme, başka biriyle tanışma veya reddedildikten sonra yeni ilişki arama modellenmedi. Farklı davranışları “Ek testler” bölümünde karşılaştırabilirsin.'),'wide')+'</div>'
+}
+
+function tests(){
+ const a=F.free61,e=F.effort61,n=F.neglect61,r=F.rentRetry61
+ return '<div class="grid">'+sec('Aile · aynı 36 başlangıç',table([['Önceki düzen',a],['İlgi ve onarım',e],['İhmal',n],['Yeniden kira',r]].map(([t,f])=>[t,f.married,f.terminations,f.children]),['6.1 ücretsiz','Evlilik','Ayrılık','Çocuklu'])+
+ note('İlgi senaryosu, uygun olduğunda sevilen yere davet ediyor ve gerginlikte konuşuyor. Davet reddi '+a.dateRejects+'/'+a.attempts+' → '+e.dateRejects+'/'+e.attempts+', evlilik için ortanca bekleme '+a.medianMarriageTurn+' → '+e.medianMarriageTurn+' mevsim. Daha hızlı yakınlaşma her zaman evlilikle sonuçlanmadı.')+
+ note('İhmal senaryosu evlendikten sonra gönüllü iletişimi kesiyor. '+n.married+' çiftin tamamı ayrıldı. Zorunlu olaylar hâlâ vardı. Bu uç deney bir boşanma tahmini sunmuyor.'))+
+ sec('Kira ve çocuk kararı',note('Aynı karşılaştırmayı yapabilmek için eski planlarda ev kiralama tek denemeyle sınırlı kaldı. Ev kaybedilirse otomatik oyuncu tekrar kiralamıyordu. Evlat edinmek için ayrı ev gerekir.')+
+ call('Kira planlarındaki '+r.rentRetry.initialTenants+' ailenin '+r.rentRetry.evicted+' tanesi evini kaybetti. Aynı koşullarda yeniden kiraladıklarında çocuklu aile sayısı '+a.children+' → '+r.children+' oldu.')+
+ note('Ortanca bekleme '+r.rentRetry.medianWait+' mevsim. Yeniden kiralama sadece test oyuncusunun davranışını değiştirdi.'))+
+ sec('Ekonomi kontrolleri',table([['Ücretsiz','free'],['Koç + Yatırımcı','paid'],['Sabit isabet','fixed'],['Ödül almadan','noClaims']].map(([label,k])=>row(label,M[k+'60'].meanWealth,M[k+'61'].meanWealth,money)),['Ortalama net ₺','6.0','6.1'])+
+ note('Sabit isabette otomatik oyuncunun becerisi deneyimle artmıyor. Ödülsüz grupta başarımlar açılıyor, ödüller alınmıyor. Her satırda aynı 333 başlangıç var.'),'wide')+'</div>'
+}
+function people(){
+ const opts=xs=>xs.map(t=>[t,t])
+ const controls=select('plan','Plan',[['','Tüm planlar'],...Object.entries(D.names)],plan)+select('origin','Köken',[['','Tüm kökenler'],...opts([...new Set(D.people.map(p=>p.origin))])],origin)+select('sort','Sıra',[['gain','Net artış'],['loss','Net düşüş'],['long','En uzun süre'],['early','Erken ustalık']],sort)
+ const list=D.people.filter(p=>(!plan||p.tag===plan)&&(!origin||p.origin===origin))
+ const items=list.map(p=>{
+ const [a,b]=p.runs.slice(paid*2),d=b.w-a.w
+ return {order:sort==='gain'?-d:sort==='loss'?d:sort==='long'?-b.m:b.u??999,
+ html:'<details '+(list.length===1?'open':'')+'><summary>'+D.names[p.tag]+' · '+p.origin+'</summary><p>'+p.track+' · '+p.gift+' / '+p.flaw+'</p>'+
+ '<b class="pill">'+(d>0?'+':'')+fmt(d)+' ₺</b>'+table([row('Ömür',a.y,b.y),row('Dakika',a.m,b.m,f),row('Giriş puanı',a.h,b.h),row('Burs ₺',a.g,b.g),row('30 yaş ₺',a.d,b.d),row('Son net ₺',a.w,b.w),row('İlk Usta yaşı',a.u,b.u),row('Efsane yaşı',a.e,b.e),row('Son kademe yaşı',a.o,b.o),row('Villa yaşı',a.v,b.v),row('İflas sayısı',a.c,b.c),...(b.style?[row('İlişki turu',a.a,b.a),row('Evlilik turu',a.b,b.b),row('Çocuk turu',a.k,b.k)]:[])])+(b.style?note('6.1 · '+b.style+' · Uyum '+b.fit+'/100'):'')+'</details>'}
+ }).sort((x,y)=>x.order-y.order)
+ return sec(list.length+' eşleşen karakter','<div class="chips">'+controls+'</div><p>Karşılaştırmak için bir karakter seç. Yetişkinlikte ilk tur 0, her tur 3 ay.</p>')+'<div class="plist" id="profiles">'+items.map(x=>x.html).join('')+'</div>'
+}
+function render(){
+ const toggle=tab!==2&&tab!==5
+ $('who').style.display=toggle?'':'none'
+ for(const [id,index] of [['pages',tab],['who',paid]])[...$(id).children].forEach((button,i)=>{
+ button.classList.toggle('on',i===index);button.setAttribute('aria-pressed',i===index)
+ button.onclick=()=>{if(id==='who')paid=i;else tab=i;render()}
+ })
+ $('scope').textContent=['333 eşleşme','252 mini oyun oyuncusu','6–18 yaş','36 aile planı','6.0 → 6.1','Kontrol grupları'][tab]
+ $('main').innerHTML=[overview,games,school,love,people,tests][tab](base(),now())
+ for(const [id,fn] of Object.entries({track:v=>track=v,plan:v=>plan=v,origin:v=>origin=v,sort:v=>sort=v}))if($(id))$(id).onchange=e=>{fn(e.target.value);render();$(id).focus({preventScroll:true})}
+}
+$('digest').textContent='Kısmet · 6.1 · Yerel test · '+D.hashes[61].slice(0,12)
+render()
+</script></html>

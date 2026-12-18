@@ -66,12 +66,12 @@ function spouseQuarter(notes){
 }
 function familyLink(){
  if(!g.married)return ''
- return option('people','Eşinle konuş',esc(names[g.partner])+' · '+partnerRoles[g.spouseWork],familyTable)
+ return option('people','Eşinle konuş','',familyTable)
 }
 // The relationship governs consent. A job offer or a suitable home is a separate condition.
 function agreementChance(topic,closeness=g.rel[g.partner]){
  const base={jobs:11,hours:6,budget:14,child:7,break:4,trip:12}
- return (base[topic]??10)+ .68*clamp(closeness)+edge56(topic)
+ return (base[topic]??10)+ .68*clamp(closeness)+edge56(topic)+partnerApproval62(g.partner)
 }
 function partnerAgrees(topic){
  return Math.random()*100<agreementChance(topic)

@@ -21,8 +21,6 @@ html body .tipBox[open] .btn.wide{height:47px;max-height:47px;padding-block:0}
 #popup.diaryPage .peek{content-visibility:auto;contain-intrinsic-size:auto 66px}
 #nav.medalReady60 button:first-child>span{position:relative}
 #nav.medalReady60 button:first-child>span:after{position:absolute;content:"";right:-3px;top:-2px;width:9px;height:9px;box-shadow:0 1px 3px #02102d33;border:2px solid #fff;border-radius:50%;background:#f3553f}
-#popup .newAward60{background:linear-gradient(112deg,#fff6d7,#fffbf1);border-color:#f6c873}
-#popup .newAward60 small{color:#9a5311}
 #popup.awards60 .stack{background:#f4f7fa;gap:10px}
 .vault60,.badge60,.cats60,.training60 .between b{display:flex;align-items:center;gap:10px}
 .vault60{padding:14px;border-radius:20px;color:#fff;background:radial-gradient(ellipse at 100% 0%,#7f55bd,transparent 80%),#28235c}
@@ -47,6 +45,37 @@ html body .tipBox[open] .btn.wide{height:47px;max-height:47px;padding-block:0}
 .training60{background:#f4f0ff;border-radius:14px;padding:10px 14px;color:#493675}
 .training60 .meter{height:6px;margin:6px 0}
 .training60 small{color:#584885}
+.training60 .between{gap:6px;flex-wrap:wrap}
+.training60 .between small{white-space:nowrap;font-size:13px;font-weight:900}
+.training60 .form63{margin-block:8px 6px}
+.form63 .between b{background:#fff5cd;color:#825000;font-size:13px;border-radius:9px;padding:3px 8px;white-space:nowrap}
+.dots63{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin-top:5px}
+.dots63 span{display:grid;place-items:center;height:20px;background:#e6dffa;border-radius:5px;color:#716293;font-size:15px;line-height:1}
+.dots63 .hit63{background:#ffe598;color:#905600;box-shadow:inset 0 -2px #efc863}
+.training60.legend61{
+ isolation:isolate;position:relative;overflow:hidden;padding:12px 15px;
+ background:radial-gradient(ellipse at 3% 105%,#056789 0,transparent 64%),linear-gradient(118deg,#132052,#4b286c);
+ color:#ffe688;box-shadow:inset 0 0 0 1px #f9be5480,inset 0 -3px #1d14523b
+}
+.legend61 .between b{font-size:19px;font-weight:1000;gap:7px}
+.legend61 .emblem61{filter:drop-shadow(0 2px 2px #16063694)}
+.training60.legend61 small{color:#f7f5ff;font-weight:800;font-size:14px}
+.training60.legend61 .between small{background:#ffffff17;color:#ffecab;padding:5px 10px;border-radius:20px;font-size:13px}
+.training60.unlock61{padding:16px}
+.training60.unlock61 .between{margin-bottom:7px}
+.training60.unlock61 .emblem61{width:54px;height:54px}
+.training60.legend61:before,.training60.legend61:after{content:"";position:absolute;pointer-events:none;z-index:-1}
+.training60.legend61:before{inset:0;opacity:.75;background:
+ radial-gradient(circle at 49% 19%,#fef4cb 1px,transparent 1.6px),
+ radial-gradient(circle at 61% 60%,#fef4cb 1px,transparent 1.6px),
+ radial-gradient(circle at 93% 78%,#fef4cb 1px,transparent 1.6px),
+ radial-gradient(circle at 89% 9%,#fef4cb 1px,transparent 1.6px)}
+@media(prefers-reduced-motion:no-preference){
+ .training60.legend61:after{inset:0;transform:translateX(-110%);background:linear-gradient(105deg,transparent 32%,#fffad13d 50%,transparent 68%);animation:sweep61 1.15s .17s ease-out}
+ .training60.unlock61 .emblem61{animation:crownPop61 .75s cubic-bezier(.2,.8,.25,1)}
+}
+@keyframes sweep61{to{transform:translateX(110%)}}
+@keyframes crownPop61{0%{transform:scale(.5) rotate(-18deg)}50%{transform:scale(1.22) rotate(8deg)}75%{transform:scale(.95) rotate(-3deg)}}
 .memo{position:relative}
 .count60{position:absolute;inset:0;z-index:1;background:#17284bcf;border-radius:18px;font-size:76px;font-weight:1000;color:#ffdf85;display:grid;place-items:center;pointer-events:auto}
 @media(max-width:360px){.vault60 .get60{font-size:12px;padding-inline:8px}.badge60{padding:10px;gap:8px}.badge60>span:first-child{width:38px;height:40px}.vault60 b{font-size:17px}}

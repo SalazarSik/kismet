@@ -6,17 +6,21 @@ function identityPanel(){
  return '<div class="profileBox">'+pair('Büyüdüğün semt',town(localId()))+pair('Yaşadığın semt',town(g.residence))+pair('Bulunduğun semt',town(g.here))+shopShortcut()+moralBar()+'</div>'
 }
 function shopShortcut(){
- return option(g.bg===3?'shop':'home',g.bg===3?'Aile dükkânı · Sv. '+(1+g.stall):'Mahalle etkinliğin',town(localId())+' · '+originName54(),()=>g.here!==localId()?cross(localId()):modal(originName54(),originActivity()))
+ if(!around(localId()).some(r=>r[2].includes('origin')))return ''
+ return option(g.bg===3?'shop':'home',g.bg===3?'Aile dükkânı':'Mahallem','',()=>g.here!==localId()?cross(localId()):modal(originName54(),originActivity()))
 }
 function proposal(j,en){
- const together=g.turn-g.loyal,lock=once('proposal')?'Bu mevsim zaten teklif ettin.':need(en)
- const odds=Math.min(96,Math.max(8,Math.round((g.rel[j]-40)*.8)+Math.min(55,11*together)))
+ const together=g.turn-g.loyal,lock=bondRead61(j).tension>=2?'Önce arayı düzeltin.':once('proposal')?'Bu mevsim zaten teklif ettin.':need(en)
+ const odds=proposalChance61(j)
  const title='Evlenme teklif et'
- return option('heart',title,together*3+' aydır birliktesiniz'+spend(en),()=>detail(title,'<p>Yakınlığınız ve birlikte geçirdiğiniz süre kabul ihtimalini artırır. Sade bir nikâh için tarih alacaksınız. Reddedilirsen yakınlığınız biraz azalır.</p>'+spend(en),lock,()=>{
+ return option('heart',title,(together?together*3+' aydır birlikte':'Yeni birliktelik')+spend(en),()=>detail(title,'<p>Yakınlık, çekim ve birlikte geçirdiğiniz süre önemli.</p>'+spend(en),lock,()=>{
+  if(g.partner!==j||g.married||once('proposal')||need(en)||bondRead61(j).tension>=2)return
   used('proposal');used('met'+j)
   const yes=Math.random()*100<odds
+  const strain=bondRead61(j).tension
+  bondWrite61(j,{tension:yes?0:Math.min(3,strain+1)})
   g.married=yes;if(yes)startHousehold()
-  result(yes?'Evet!':'Biraz daha zaman',names[j]+(yes?' elini tuttu. “Yarın sabah ilk işimiz bu olsun.” Nikâhın ardından iki şahidinizle birlikte vapura bindiniz. '+spouseStatus():' bir süre sessiz kaldı. “Yanında mutluyum ama henüz hazır değilim.” İçiniz biraz buruk, yürümeye devam ettiniz.'),{energy:-en,mood:yes?24:-9,['rel'+j]:yes?10:-6})
+  result(yes?'Evet!':'Biraz daha zaman',names[j]+(yes?' elini tuttu. “Yarın sabah ilk işimiz bu olsun.” Nikâhın ardından iki şahidinizle birlikte vapura bindiniz. '+spouseStatus():' · “'+(strain?'Biraz duralım. Önce konuşmamız gerek.':'Yanında mutluyum ama henüz hazır değilim.')+'”'),{energy:-en,mood:yes?24:-9,['rel'+j]:yes?10:-6})
  },'Teklif et'),lock,'inspect')
 }
 function dating(){
@@ -63,12 +67,12 @@ function underworld(){
  },'Riski kabul et'),lock,'inspect')
  }).join('')
  modal('Yeraltı','<div class="metrics">'+metric('star',underTitle(),g.shadow+' iş')+metric('triangle-alert','Şüphe',g.heat+' / 100')+'</div>'+(g.suspended?pair('Ceza süresi',g.suspended+' mevsim'):'')+
- option('chip60','Arka Oda','Kaçak masalar · Kart ve rulet',cardRoom)+option('shopping-bag','Karaborsa','Kaçak madde ve ruhsatsız silah',blackMarket,g.shadow?'':'İlk işi başarıyla bitir.')+dark)
+ option('chip60','Arka Oda','Kaçak masalar · Kart ve rulet',cardRoom)+option('shopping-bag','Karaborsa','Kaçak madde ve ruhsatsız silah',blackMarket,g.shadow?'':'İlk işi başarıyla bitir.')+(once('dark')?'':dark))
 }
 function blackMarket(){
  modal('Karaborsa',[['seal','Kaçak madde',7500,'Madde ağına girme seçeneği açılır. Şüphe +10.'],['mask','Ruhsatsız silah',23500,'Silah kaçakçılığı ve çete hesaplaşması açılır. Şüphe +18.']].map(([id,t,p,d])=>act('star',t,d,0,p,t+' aldın. '+d,{},()=>{g.items.push(id);g.heat=clamp(g.heat+(id==='seal'?10:18))},has(id)?'Sende var.':'')).join(''),underworld)
 }
 function goodWorks(){
- return act('heart','Mahallede gönüllü ol','Vicdan +15 · Şüphe −8',14,0,'Komşularınla ihtiyaç sahiplerine sıcak yemek dağıttın. Vicdanın yükseldi.',{mood:9},()=>{conscience(15);g.heat=clamp(g.heat-8)})+
- act('school','Dayanışma bursu','Bir eğitim desteği al. Yalnızca bir kez.',5,0,'Mahallen, eğitimin için ortak bir fon kurdu.',{money:9000,skill:6},()=>mark('grant'),flag('grant')?'Desteği aldın.':g.ethic<25?'25 vicdan gerekli.':'')
+ return mapAct62('heart','Mahallede gönüllü ol','Vicdan +15 · Şüphe −8',14,0,'Komşularınla ihtiyaç sahiplerine sıcak yemek dağıttın. Vicdanın yükseldi.',{mood:9},()=>{conscience(15);g.heat=clamp(g.heat-8)})+
+ (flag('grant')?'':mapAct62('school','Dayanışma bursu','Bir eğitim desteği al. Yalnızca bir kez.',5,0,'Mahallen, eğitimin için ortak bir fon kurdu.',{money:9000,skill:6},()=>mark('grant'),flag('grant')?'Desteği aldın.':g.ethic<25?'25 vicdan gerekli.':''))
 }

@@ -4,7 +4,12 @@ let g,draft,creating=false,sound=true,ctx,stopGame=null,resultNotice='',ui={},se
 function hook(f){ui[++seq]=f;return 'data-f="'+seq+'"'}
 const btn=(label,f,cls='btn',disabled=false,tip='')=>'<button '+hook(f)+' class="'+cls+'" '+(disabled?'disabled ':'')+(tip?'aria-label="'+tip+'" title="'+tip+'"':'')+'>'+label+'</button>'
 const iconBtn=(k,title,f,c='square')=>btn(i(k,20),f,c,false,title)
-function option(k,t,d,fn,block='',extra=''){return btn((k.startsWith('<')?k:i(k,29))+'<div class="fill">'+t+(d?'<small>'+d+'</small>':'')+(block?'<small class="bad">'+block+'</small>':'')+'</div>'+i(block?'lock-keyhole':'chevron-right',18),fn,'pick '+extra+(block?' disabled':''),!!block&&extra!=='inspect')}
+function noticeDot66(label='Bildirim'){
+ return '<span class="noticeDot66" role="img" aria-label="'+esc(label)+'"></span>'
+}
+function option(k,t,d,fn,block='',extra=''){
+ const dot=extra.split(' ').includes('notice66')?noticeDot66():''
+ return btn((k.startsWith('<')?k:i(k,29))+'<div class="fill">'+t+(d?'<small>'+d+'</small>':'')+(block?'<small class="bad">'+block+'</small>':'')+'</div>'+dot+i(block?'lock-keyhole':'chevron-right',18),fn,'pick '+extra+(block?' disabled':''),!!block&&!extra.split(' ').includes('inspect'))}
 function portrait(n,age=18,s=64){return '<div class="face '+(n>3?'more':'')+'" style="--x:'+((n%4)*100/3)+'%;--y:'+((age>=68?3:age>=48?2:age>=31?1:0)*100/3)+'%;--s:'+s+'px"></div>'}
 const age=()=>18+Math.floor(g.turn/4),date=()=>seasons[calendarSeason59()]+' '+calendarYear59(),jobTitle=()=>g.retired?'Emekli':g.job>=0?jobs[g.job].titles[g.rank]:g.study?'Öğrenci':'İş arıyor'
 const bar=(v,c)=>'<div class="meter"><div style="--color:'+c+';width:'+clamp(v)+'%"></div></div>'
@@ -61,7 +66,7 @@ log(path.story+' Hayalin “'+goals[g.goal][0]+'”.');commit();tone(760,.3);map
 const has=s=>g.items.includes(s),flag=s=>g.flags.includes(s),mark=s=>{if(!flag(s))g.flags.push(s)},once=s=>g.used.includes(s),used=s=>g.used.push(s)
 const skillVal=j=>g.abilities[j]+(j===1?gearRank('pc'):j===3?gearRank('shoes'):0)
 const pair=(k,v)=>'<div class="between"><span>'+k+'</span><b>'+v+'</b></div>'
-function wallet(){modal('Cüzdan',bankLink()+budget()+financeTools()+option('calendar-days','İstanKart',passName(),()=>passCenter(wallet))+fold('calendar-days','Hesap geçmişi',g.history.length?g.history.length+' mevsim':'Henüz işlem yok',ledger())+fold('shopping-bag','Kısayollar','Kariyer ve alışveriş',option('work','İş ve kariyer',jobTitle(),career)+option('home','Konut',houses[g.house],housing)+marketLink()),null,'walletSheet')}
+function wallet(){modal('Cüzdan',bankLink()+budget()+financeTools()+option('calendar-days','İstanKart','',()=>passCenter(wallet))+fold('calendar-days','Hesap geçmişi','',ledger())+fold('shopping-bag','Kısayollar','',option('work','Kariyer','',career)+option('home','Konut','',housing)+marketLink()),null,'walletSheet')}
 const skillTips=['Diyalog ve müşteri ilişkileri','Araştırma ve yazılım','Tasarım ve sahne sanatları','Koşu, ulaşım ve refleks','Odaklanma ve alışkanlıklar'];
 const iText=(k,t)=>'<span class="row">'+i(k)+t+'</span>'
 function gain(n){g.xp+=n;while(g.xp>=xpNeed()){g.xp-=xpNeed();g.level++;if(g.points+g.abilities.reduce((a,b)=>a+b,0)<50)g.points++;resultNotice+=' Seviye '+g.level+'!';log('Seviye '+g.level+' oldun.');tone(950,.4)}}
@@ -76,14 +81,18 @@ let delta=(rel?g.rel[j]:g[k])-before
 if(actual&&delta)actual[k]=delta
 if(delta)tags.push(impact({[k]:delta},true))
 }return tags.join('')}
-function result(title,msg,e={},xp=15,ap=1,after=closePage,label='Haritaya dön',paid=0){
+function result(title,msg,e={},xp=15,ap=1,after=closePage,label='Haritaya dön',paid=0,stamp=null){
+const pointsBefore=g.points,seen=g.seen
 resultNotice='';let tags=(paid?impact({energy:-paid},true):'')+adjust(e)
 if(ap&&g.strong===4)xp+=3
-gain(xp);log(msg);checkGoal();commit()
-modal(title,'<p>'+msg+'</p><div class="tags">'+tags+(xp?'<b>+'+xp+' DP</b>':'')+'</div>'+(resultNotice?'<div class="panel">'+resultNotice+(g.points?' Karakter ekranından puan dağıtabilirsin.':'')+'</div>':'')+btn(label+i('arrow-right'),after,'btn wide')+(g.points?btn('Beceri puanı dağıt',()=>character(1),'btn light'):''))
+if(stamp)xp+=stamp.xp
+gain(xp);log(msg+(stamp?' '+stampMessage63(stamp):''));checkGoal();commit()
+const opened=seen?.length?g.seen.filter(name=>!seen.includes(name)):[]
+const unlocks=opened.length?fold('star','Yeni açılanlar'+noticeDot66(),'',opened.map(name=>'<b>'+esc(name)+'</b>').join('')):''
+modal(title,'<p>'+msg+'</p><div class="tags">'+tags+(xp?'<b>+'+xp+' DP</b>':'')+'</div>'+(stamp?stampResult63(stamp):'')+(resultNotice?'<div class="panel">'+resultNotice+'</div>':'')+unlocks+btn(label+i('arrow-right'),after,'btn wide')+(g.points>pointsBefore?btn('Beceri puanı dağıt',()=>character(1),'btn light'):''))
 }
 function nextPage(){if(decisionPending())return reply()
-modal('Mevsimi geç',stepOfSeason()+lowEnergy58()+studentNotice55()+cafeWarning()+(g.energy>=30?'<div class="spare">'+i('energy',20)+g.energy+' enerjin var. Yine de ilerleyecek misin?</div>':'')+budget()+'<div class="row turnKeys">'+btn('Haritaya dön',closePage,'btn light fill')+btn('İlerle'+i('fast-forward',18),advance,'btn fill')+'</div>',null,'turnSheet')
+modal('Mevsimi geç',stepOfSeason()+lowEnergy58()+studentNotice55()+cafeWarning()+(g.energy>=30?'<div class="spare">'+i('energy',20)+'Enerjin var. Yine de geçecek misin?</div>':'')+budget()+'<div class="row turnKeys">'+btn('Haritaya dön',closePage,'btn light fill')+btn('İlerle'+i('fast-forward',18),advance,'btn fill')+'</div>',null,'turnSheet')
 }
 const recovery=()=>48+(powerLeft59()?25:0)-strain55(3,8)-(g.job>=0?6:0)-(g.study?(g.job>=0?-3:4):0)+(g.energy<15?9:0)+(has('bed')?10:0)+(has('renovation')?10:0)
 function advance(){
@@ -105,7 +114,7 @@ if(g.child>=0&&(g.turn-g.child)%4===0)notes.push(heirName59()+' '+(g.turn-g.chil
 if(has('cat')&&g.turn-g.catStart===60){g.items=g.items.filter(x=>x!=='cat');notes.push('On beş yılın ardından kedine veda ettin.');g.mood=clamp(g.mood-12)}
 for(const [k,label] of [['mother','Anneni kaybettin'],['father',g.parent59?parentName59(g.parent59.name)+' hayatını kaybetti':'Babanı kaybettin']])if(age()===g.circle[k]&&age()!==old){notes.push(label+'. Mahallede her köşe onu hatırlatıyor.');g.mood=clamp(g.mood-18)}
 g.rel=g.rel.map((v,j)=>clamp(v-(once('met'+j)?0:g.partner===j?4:1)))
-if(g.partner>=0&&g.rel[g.partner]<18){notes.push(names[g.partner]+' uzaklaştığınızı söyledi. Yollarınızı ayırdınız.');forgetCourt60(g.partner);g.married=false;g.partner=-1;g.mood=clamp(g.mood-12)}
+bondSeason61(notes)
 idleFirm(notes)
 if(!inside)chapterSeason57(notes)
 g.used=[]
@@ -128,14 +137,14 @@ if(g.dead)return ending()
 if(!inside)reply()
 }
 function ending(){modal('Bir ömrün hikâyesi','<div class="row">'+avatar(g.appearance,age(),84)+'<div class="fill"><h2>'+esc(g.name)+'</h2>'+age()+' yıl · Seviye '+g.level+'</div></div><p>'+ (g.heart?'Hayatın sona erdi.':'Sağlığını kaybettin ve hayatın sona erdi.')+' '+(g.goalDone?'Hayalini gerçekleştirdin.':'Hayalin “'+goals[g.goal][0]+'” idi.')+'</p>'+dynastyEnding59()+chapterMedals57()+pair('Bakiye',tl(g.money))+debtLine()+pair('Borç sonrası nakit',tl(g.money-debtTotal()-(g.busDue||0)))+pair('Aktif oyun süresi',playTime())+pair('Çalışma hayatın',g.worked*3+' ay')+(g.served?pair('Cezaevinde',g.served*3+' ay'):'')+(loadSeason58()?btn('Zamanı geri al',()=>openStore58(2,'time'),'btn light'):'')+btn('Ana menü ve kayıtlar',showHome)+btn('Anılarını oku',diary,'btn light')+btn('Kaydı indir',download,'btn light'))}
-function help(){modal('Nasıl oynanır?',[
+function help(){modal('Nasıl oynanır?',brandIdentity()+[
 ['city','Haritada semt seçip ücret kartına dokun. Mahallem filtresi büyüdüğün semtte çıkar. Mahalle’de çekiliş ve gönüllülük, Yeraltı’nda kaçak oyun masaları var. Mevsim değişince telefonla proje teklifi alabilirsin. Kabul ettiklerini Profil → Projelerim’de bulabilirsin. Harita simgeleriyle etkinlikleri filtrele. Bir yer seçip etkinliğe dokun. Başla demeden enerji harcamazsın.'],
 ['work','Alt menüden Kariyer’e dokun. İşin varsa her mevsim en az bir vardiya ya da başarılı meslek etkinliği tamamla. Gelir ve giderlerin her mevsim sonunda üç aylık hesaplanır.'],
 ['energy','Enerjin azaldığında evde dinlen veya kafede mola ver. Çoğu etkinlik mevsimde bir kez yapılır. Arka Oda’da masaya otururken bir kez enerji harcarsın. Üç ayı geçirmek için “Mevsimi geç”e bas.'],
 ['people','İlişkiler → Kıvılcım’da beş profil keşfet. Mevsim başında yakınların arayabilir veya mesaj atabilir. Kararı sen verirsin. Seçimin ve sonuçları Günlük → Kararlarım bölümünde saklanır.'],
 ['skill','Profil → Beceriler bölümünden puan dağıt. Becerilerin geliştikçe görüşmelerde ve hikâyelerde başarılı olma şansın artar.'],
 ['school','Üniversitede yıl başına 2 kredi gerekir. Kütüphane ve hafıza çalışmasında bir mevsimde en çok 1 kredi kazanırsın.'],['star','Mor Site’de iş ilanlarını incele. Haritadan semt değiştir. Kendi mahallende geçmişine özel fırsatlar var. İş ilanını seçip hedef belirle. İşe girince vardiyan için iş yerinin olduğu semte git.'],['journal','Profil’den hedefini ve varlıklarını, Günlük’ten anılarını takip et. Sağlığına dikkat et. Yaş aldıkça riskler artar.']].map(([k,t],j)=>fold(k,['Şehir ve etkinlikler','Vardiya ve maaş','Enerji ve mevsimler','İlişkiler','Beceri puanları','Üniversite','İş başvuruları','Profil ve günlük'][j],'','<p>'+t+'</p>')).join('')+btn('Anladım',closePage))}
-function settings(){modal('Ayarlar',brandIdentity()+storeLink58()+option('flower','Renkler','',palette58)+option(sound?'volume-2':'volume-x',sound?'Sesi kapat':'Sesi aç','',switchAudio)+option('home','Ana menü ve kayıtlar','Kayıt '+activeSlot+' · '+esc(g.name),showHome)+(canSave?'':'<b class="bad">Otomatik kayıt kapalı. Kaydını indir.</b>')+fold('download','Kayıt aktarımı','Kod, indir ve yükle','<small>Cihaz değiştirmeden veya tarayıcı verilerini silmeden önce kaydını indir.</small>'+option('journal','Kayıt kodu','Kopyala veya başka cihazdan aktar',transfer)+option('download','Kaydı indir','JSON dosyası',download)+option('upload','Kayıt yükle','Başka bir hayata devam et',()=>$('load').click()))+option('circle-help','Nasıl oynanır?','Kurallar ve ipuçları',help))}
+function settings(){modal('Ayarlar',storeLink58()+option('flower','Renkler','',palette58)+option(sound?'volume-2':'volume-x',sound?'Sesi kapat':'Sesi aç','',switchAudio)+option('home','Ana menü ve kayıtlar','',showHome)+(canSave?'':'<b class="bad">Otomatik kayıt kapalı. Kaydını indir.</b>')+fold('download','Kayıt aktarımı','','<small>Cihaz değiştirmeden veya tarayıcı verilerini silmeden önce kaydını indir.</small>'+option('journal','Kayıt kodu','',transfer)+option('download','Kaydı indir','',download)+option('upload','Kayıt yükle','',()=>$('load').click()))+option('circle-help','Nasıl oynanır?','',help),null,'settings66')}
 function download(){exportRaw(JSON.stringify(g),activeSlot)}
 function valid(s){return s&&typeof s.name==='string'&&s.name.length<=24&&['abilities','records','log','items','used','rel','flags','pending','recent'].every(k=>Array.isArray(s[k]))&&s.abilities.length===5&&s.rel.length>=5&&s.rel.length<=18&&[s.face,s.strong,s.weak,s.bg,s.goal,s.rank,s.job,s.house,s.partner,s.turn,s.money,s.ap,s.energy,s.level,s.skill,s.mood,s.heart,s.points,s.xp,s.pension,s.child,s.worked,s.study,s.perf,...s.abilities,...s.rel,...s.records].every(Number.isSafeInteger)&&(!s.items.includes('cat')||Number.isSafeInteger(s.catStart))&&s.face>=0&&s.face<8&&s.partner>=-1&&(s.partner<4||s.partner>=6&&s.partner<s.rel.length)&&s.house>=0&&s.house<houses.length&&s.turn>=0&&s.turn<=350&&bg[s.bg]&&strong[s.strong]&&weak[s.weak]&&goals[s.goal]&&s.job>=-1&&s.job<jobs.length&&s.rank>=0&&s.rank<=3&&s.log.every(a=>Array.isArray(a))&&s.pending.every(a=>Array.isArray(a)&&Number.isSafeInteger(a[0])&&typeof a[1]==='string')&&(s.event===null||typeof s.event==='string')}
 

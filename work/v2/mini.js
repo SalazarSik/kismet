@@ -14,7 +14,7 @@ let cups=foods.map((f,j)=>'<svg viewBox="0 0 50 50" width="42" height="42" strok
 '<path d="M20 9H30V20Q41 21 41 31V44H9V31Q9 21 20 20Z" fill="#ed869b"/><path d="M17 5H33V12H17ZM10 28H40V38H10Z" fill="#ffd395"/>',
 '<path d="M10 31C2 19 27 21 23 5Q36 12 32 18Q46 20 40 31" fill="white"/><path d="M6 29H44Q39 45 25 45T6 29Z" fill="#98d7ac"/>'
 ][j]+'</svg>')
-modal(games[0],hud+'<div class="panel col" style="text-align:center"><h2 id="dish"></h2><div id="cups" class="row"></div><small id="hint">Malzemeleri sırayla ekle.</small></div><div class="board">'+foods.map((t,j)=>btn(cups[j]+t,()=>add(j),'tile')).join('')+'</div>',null,'playing')
+modal(gameTitle62(0),hud+'<div class="panel col" style="text-align:center"><h2 id="dish"></h2><div id="cups" class="row"></div><small id="hint">Malzemeleri sırayla ekle.</small></div><div class="board">'+foods.map((t,j)=>btn(cups[j]+t,()=>add(j),'tile')).join('')+'</div>',null,'playing')
 function order(){let old=recipe;do{recipe=pick(recipes)}while(old===recipe);pos=1;$('dish').textContent=recipe[0];paint()}
 function paint(){$('cups').innerHTML=recipe.slice(1).map((f,j)=>'<div class="ingredient '+(j+1<pos?'done':'')+'">'+cups[f]+foods[f]+'</div>').join('');$('score').textContent=s+' / 8'}
 function add(j){if(j!==recipe[pos]){pos=1;$('hint').textContent='Karıştı! Bu bardağa baştan başla.';tone(140);paint();return}
@@ -25,7 +25,7 @@ stopGame=()=>cancelAnimationFrame(until);tick()}
 function memory(){
 const beatMs=[750,650,590,530][pace60(1)]
 let round=0,s=0,seq=[],active=false,pos=0,timers=[]
-modal(games[1],hud+'<div class="board memo">'+Array.from({length:9},(_,j)=>btn(j+1,()=>press(j),'tile')).join('')+'</div><div class="panel" id="hint">Diziyi izle.</div>',null,'playing')
+modal(gameTitle62(1),hud+'<div class="board memo">'+Array.from({length:9},(_,j)=>btn(j+1,()=>press(j),'tile')).join('')+'</div><div class="panel" id="hint">Diziyi izle.</div>',null,'playing')
 let cells=Array.from(pop.querySelectorAll('.tile'))
 const wait=(fn,ms)=>timers.push(setTimeout(fn,ms))
 function light(j,ms){cells[j].classList.add('flash');tone(310+j*60,.2);wait(()=>cells[j].classList.remove('flash'),ms)}
@@ -51,7 +51,7 @@ function countdown(){
 countdown()}
 function arcade(n){
 let fish=n===2
-modal(games[n],hud+'<canvas width="360" height="245" id="field" tabindex="0" aria-label="'+games[n]+'"></canvas><small>'+(fish?'Oltayı bırakacağın sütuna dokun.':'Süre yok. 24 engeli tamamla. Üçüncü çarpışmada koşu biter. Yüksek zıplamak için basılı tut.')+'</small>'+btn(fish?'Ortadan olta at':'Zıpla',()=>action(180)),null,'playing')
+modal(gameTitle62(n),hud+'<canvas width="360" height="245" id="field" tabindex="0" aria-label="'+games[n]+'"></canvas><small>'+(fish?'Oltayı bırakacağın sütuna dokun.':'Süre yok. 24 engeli tamamla. Üçüncü çarpışmada koşu biter. Yüksek zıplamak için basılı tut.')+'</small>'+btn(fish?'Ortadan olta at':'Zıpla',()=>action(180)),null,'playing')
 let c=$('field'),x=c.getContext('2d'),frame,prev=performance.now(),t=0,s=0,max=scoreLimit[n],ink='#302941',hit=0,life=3,steps=0,jump=0,vy=0,dist=0,v=173,line=null,bites=[],sand='#f5ca80'
 let extraSky=0
 function fitField(){

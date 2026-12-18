@@ -52,17 +52,18 @@ function vehicleArt(j){
  return '<svg viewBox="0 0 124 82" width="106" height="74" aria-hidden="true"><rect width="124" height="82" rx="11" fill="#e9f0f2"/><text x="7" y="13" font-size="9" font-weight="950" letter-spacing="1" fill="#274059">'+motors[j][0].split(' ')[0].toLocaleUpperCase('tr-TR')+'</text><circle cx="95" cy="19" r="12" fill="#fff8ce"/><ellipse cx="62" cy="71" rx="55" ry="4" fill="#c0cfd6"/><g stroke-linejoin="round" stroke-linecap="round" stroke="#213b51" stroke-width="2">'+wheel(27)+wheel(95)+(type===2?carBody(style,c):frame)+'</g></svg>'
 }
 const spIcon='<span class="spLogo" aria-hidden="true">SS</span>'
-function marketLink(){return option(spIcon,'Sarı Site','Emlak, araçlar ve ekipman',()=>market())}
+function marketLink(){return option(spIcon,'Sarı Site','',()=>market())}
 function vehicleCard(j){
- const [model,type,cost,upkeep,l,w,,,hood]=motors[j]
- const info=g.vehicle===j?'Garajında':g.level<l||g.worked<w?'Sv. '+l+(w?' · '+w*3+' ay deneyim':''):'Bakım ve kullanım '+tl(upkeep)+'/ay'
- return btn(vehicleArt(j)+'<span class="fill"><small>'+motorType[type]+' · '+hood+'</small><strong>'+model+'</strong><b>'+tl(cost)+'</b><small>'+info+'</small></span>'+i('chevron-right',17),()=>listing(j),'listing')
+ const [model,,cost,upkeep,l,w,,,hood]=motors[j]
+ const locked=g.level<l||g.worked<w
+ const info=g.vehicle===j?'Garajında':locked?'Sv. '+l+(w?' · '+w*3+' ay deneyim':''):tl(upkeep)+' / ay'
+ return btn(vehicleArt(j)+'<span class="fill"><small>'+hood+'</small><strong>'+model+'</strong><b>'+tl(cost)+'</b><small>'+info+'</small></span>'+i(locked?'lock-keyhole':'chevron-right',17),()=>listing(j),'listing')
 }
 const vehicleSale=price=>Math.floor(price*Math.max(.4,.82-.016*(g.turn-g.purchased)))
-const houseSale=j=>j>=3?Math.floor(housePrices[j]*factor(g.residence)*.9):0
+const houseSale=j=>j>=3?Math.floor(housePrices[j]*factor(g.residence)*.9):j===g.house&&isRent62(j)?deposit62():0
 const housePrices=[0,17500,51000,2150000,4850000,10300000]
 const housingBoost=j=>[0,0,2,2,4,6][j]
-function housing(){market(3)}
+function housing(){isRent62()?rentHub62():market(3)}
 function propertyArt(j){
  const color=['#f8bb67','#89c7b0','#f6b15c','#f29373','#89afec','#f2c07f'][j],floors=[2,3,4,2,3,2][j],villa=j===5
  const x=villa?16:30,y=66-floors*13
@@ -70,22 +71,22 @@ function propertyArt(j){
  Array.from({length:floors},(_,i)=>[x+7,x+Math.floor((92-x)/2)-5,75].map((a,k)=>'<rect x="'+a+'" y="'+(y+4+i*13)+'" width="10" height="'+(i===floors-1&&k===1?10:7)+'" fill="'+(i===floors-1&&k===1?'#945a44':'#fcf5de')+'"/>').join('')).join('')+'</g></svg>'
 }
 function propertyCard(j,d,monthly=false){
- const here=g.house===j&&d===g.residence,price=Math.round(housePrices[j]*factor(d)),fee=housingFee(j,d),own=j>=3
- const sale=here?0:houseSale(g.house),due=price-sale
- const move=payment=>{
-  g.items=g.items.filter(it=>it!=='renovation');g.house=j;g.here=g.residence=d;mapFilter=''
-  result('Yeni adresin',info+' adresine taşındın.'+(sale?' Önceki evin '+tl(sale)+' karşılığında satıldı.':''),{money:-payment,mood:j?12:-4},0,0)
- }
- const lock=here?'Burada yaşıyorsun.':due>g.money&&due>0?tl(due-g.money)+' daha biriktirmen gerekiyor.':''
+ const q=housingQuote62(j,d),{here,price,fee,due,delta,sale,refund,rental}=q,own=j>=3
+ const lock=rentBlocked62(q),talk=rental&&g.married
  const info=town(d)+' · '+['Aile evi','Kiralık oda','Kiralık 1+1','Satılık 1+1','Satılık 3+1','Satılık 5+1'][j]
- return btn(propertyArt(j)+'<span class="fill"><small>'+info+'</small><strong>'+houses[j]+'</strong><b>'+(monthly?tl(fee)+' / ay':here?'Şu anki evin':price?tl(price)+(own?'':' ilk ödeme'):'İlk ödeme yok')+'</b><small>'+(monthly?tl(price)+' ilk ödeme':tl(fee)+' / ay')+(sale?' · Takaslı':'')+'</small></span>'+i('chevron-right',17),()=>detail(houses[j],
+ const text=monthly?tl(fee)+' / ay':here?'Şu anki evin':price?tl(price)+(own?'':' ilk ödeme'):'İlk ödeme yok'
+ const sub=monthly?tl(price)+' ilk ödeme':tl(fee)+' / ay'
+ const action=talk?'Eşinle konuş':sale?'Evini sat ve taşın':own?'Satın al':'Taşın'
+ const label=['Aile evi','Paylaşımlı daire','Kiralık 1+1','Çatı katı · 1+1','Deniz manzaralı · 3+1','Bahçeli villa · 5+1'][j]
+ return btn(propertyArt(j)+'<span class="fill"><small>'+town(d)+'</small><strong>'+label+'</strong><b>'+text+'</b><small>'+sub+(sale?' · Takaslı':'')+'</small></span>'+i('chevron-right',17),()=>detail(houses[j],
  '<div class="listingHero">'+propertyArt(j)+'<div><small>'+info+'</small><b>'+tl(price)+'</b><small>'+(own?'Satış fiyatı':'İlk ödeme')+'</small></div></div>'+
- (sale?pair('Evini satarsan (%90)',tl(sale))+'<p>Taşındığında '+houses[g.house]+' satılır. Yenileme yeni eve taşınmaz.</p>':'')+
- '<div class="metrics">'+metric('home','Konut / ay',tl(fee))+metric('city','Ulaşım / ay',tl(commuting(g.job,d)))+'</div>'+((j===1||j===2)?'<small>'+(g.married?spouseStatus()+'. Tek başına '+tl(Math.round(tariffs[j]*factor(d)))+' ödersin.':'Eşinin katkısı çalışma durumuna bağlıdır.')+'</small>':'')+
- '<small>'+(j>=2?'Her mevsim +'+housingBoost(j)+' mutluluk.':j?'Masrafları ev arkadaşınla paylaşırsın.':'Çalışmıyorsan emekliliğe kadar konut giderin yok.')+'</small>'+
- (here?'':paymentPreview(due,fee-costs()['Konut ve faturalar']+commuting(g.job,d)-commuting(g.job),'home',own?move:null)+(lock?'':pair('Kalan bakiye',tl(g.money-due)))+'<div class="tags">'+impact({money:sale?-due:0,mood:j?12:-4})+'</div>'),lock,()=>{
- if(!here&&(due<=0||g.money>=due))move(due)
- },sale?'Evini sat ve taşın':own?'Satın al':'Taşın'),'listing estate')
+ (rental?rentSettings62(q):'')+(sale?pair('Evini satarsan (%90)',tl(sale))+(has('renovation')?'<small>Yenileme yeni eve taşınmaz.</small>':''):'')+(refund?pair('Depozito iadesi',tl(refund)):'')+
+ '<div class="metrics">'+metric('home','Konut / ay',tl(fee))+metric('city','Ulaşım / ay',tl(commuting(g.job,d)))+'</div>'+(talk?'<small>'+spouseStatus()+'</small>':'')+
+ '<small>'+(j>=2?'Her mevsim +'+housingBoost(j)+' mutluluk.':j?'Ev arkadaşınla masrafları paylaşırsın.':'İşsizsen emekliliğe kadar konut giderin yok.')+'</small>'+
+ (here?'':paymentPreview(due,delta,'home',own?payment=>completeMove62(q,payment):null)+(lock?'':pair('Kalan bakiye',tl(g.money-due)))+
+ '<div class="tags">'+impact({money:sale||refund?-due:0,mood:j?12:-4})+'</div>'),lock,()=>{
+  if(!rentBlocked62(q))talk?rentTalk62(q):completeMove62(q,due)
+ },action),'listing estate')
 }
 
 function listing(j){
@@ -102,7 +103,7 @@ function listing(j){
  '<small>Kurye ilanına uygun · İkinci el değeri düşer.</small>'+paymentPreview(price,own?-monthly:monthly,'car',!vehicle()&&g.level>=l&&g.worked>=w?buyVehicle:null),lock,()=>buyVehicle(price),own?'Teklifi kabul et ve sat':'Satın al')
 }
 function goods(){
- return Object.keys(kit).map(gearShelf).join('')+fold('home','Ev ve yaşam','Yatak, kedi ve ev yenileme',[
+ return Object.keys(kit).map(gearShelf).join('')+fold('home','Ev ve yaşam','',[
  ['bed','Ortopedik yatak',12000,'Her mevsim 10 enerji daha yenilenir.','home'],['cat','Kedi sahiplen',0,'Aylık gider 800 ₺. Her mevsim +3 mutluluk.','heart']
  ].map(([id,t,c,d,k])=>{
  const gate=has(id)?'Zaten sende.':id==='bed'&&g.level<3?'Seviye 3 gerekli.':id==='cat'&&!flag('fed')?'Önce iskelede kedileri besle.':''
@@ -117,7 +118,7 @@ function goods(){
   (c&&!gate?cardCheckout('Yatella Flex',c,()=>receive(true)):''),lock,()=>receive(),id==='cat'?'Sahiplen':'Satın al · Nakit'),!gate&&c&&!cardBlock(c)?'':lock,'inspect')
  }).join('')+improvements())
 }
-function shop(){venue('Çarşı',{earn:()=>gameOption(8),care:()=>act('heart','Sağlık kontrolü','Muayeneye git ve sağlığını toparla.',0,2200,'Kontrolden sonra kendine daha iyi bakmaya başladın.',{heart:28}),fun:()=>option('star','Büyük planlar','Tatil ve dil eğitimi',extras)})}
+function shop(){if(g.here!==2)return cross(2,false,shop);venue('Çarşı',{care:()=>mapAct62('heart','Sağlık kontrolü','Muayeneye git ve sağlığını toparla.',0,2200,'Kontrolden sonra kendine daha iyi bakmaya başladın.',{heart:28}),fun:()=>!plans62().length?'':option('star','Büyük planlar','Tatil ve dil eğitimi',extras)})}
 
 function gearLabel(id,t){
  const label=kit[id]?kit[id].models[gearRank(id)-1]?.[0]:({bed:'Yatella Flex',studio:'Sonara Studio'})[id]

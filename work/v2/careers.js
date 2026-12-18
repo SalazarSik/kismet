@@ -9,12 +9,14 @@ function applicationLock(j){
  return g.energy<10?'Görüşme için 10 enerji gerekiyor.':''
 }
 function morMenu(board){
- return '<div class="jobHero"><div class="row">'+morLogo+'<div class="fill"><strong>'+(board?'İş ilanları':jobTitle())+'</strong><small>'+(!board&&g.job>=0?tl(takeHome())+' / ay · ':'')+g.worked*3+' ay deneyim</small></div></div><div class="mtabs">'+
- btn('İş ilanları',()=>listJobs(),board?'active':'')+btn('Kariyerim',career,board?'':'active')+'</div></div>'
+ const tabs='<div class="mtabs fill">'+btn('İş ilanları',()=>listJobs(),board?'active':'')+btn('Kariyerim',career,board?'':'active')+'</div>'
+ const role='<div class="fill"><strong>'+jobTitle()+'</strong>'+(g.job>=0?'<small>'+tl(takeHome())+' / ay</small>':'')+'</div>'
+ const experience=board?'':infoButton('Deneyim',pair('Toplam deneyim',g.worked*3+' ay')+'<p>'+experienceNote+'</p>'+([3,17].includes(g.job)&&g.rank===3?pair('İş görevi primi',tl(13500)):''))
+ return '<div class="jobHero"><div class="row">'+morLogo+(board?tabs:role+experience)+'</div>'+(board?'':tabs)+'</div>'
 }
 function openCareers(){if(g.job>=0||g.retired)career();else listJobs()}
 const experienceNote='Herhangi bir işte vardiyanı tamamla. Mevsimi geçince toplam deneyimine ve mevcut kademendeki kıdemine 3 ay eklenir.'
-const jobGuide=n=>town(defaultGameTown(n))+' · '+placesFor[n]
+const jobGuide=n=>town(gameTown62(n))+' · '+(jobAccess(n)||careerOnly.includes(n)?'İş yerim':placesFor[n])
 function requirements(j){
  const q=jobs[j],s=q.s,n=q.game
  const rows=[
@@ -65,25 +67,27 @@ function jobLadder(j){
  const detail=past?'Tamamlandı':!future?(current?'Şu anki kademen':'Başlangıç'):promotionTarget56(j,r-1)+' puan · '+skills[q.s]+' '+(r===3?'9 · Ustalık 24':2+2*r)
  return '<div class="rung '+(future?'lockedRank':past?'pastRank':'atRank')+'"><span>'+mark+'</span><div class="fill"><b>'+t+'</b><small>'+detail+'</small></div><b>'+tl(takeHome(j,r))+'</b></div>'
  }).join('')
- return fold('work','Kariyer yolu',q.titles[3]+' · '+tl(takeHome(j,3)),'<div class="ladder">'+(enabled58('coach')?pair('Kariyer Koçu','+%15 maaş · Hızlı terfi'):'')+steps+(careerEdge56(j)?pair('Kişilik · gereken puan',(careerEdge56(j)>0?'−':'+')+Math.abs(careerEdge56(j))):'')+'<small>Performans 65 / 65 / 85 · Vardiya +2 · Görev +3</small></div>')
+ return fold('work','Kariyer yolu','','<div class="ladder">'+(enabled58('coach')?pair('Kariyer Koçu','+%15 maaş · Hızlı terfi'):'')+steps+(careerEdge56(j)?pair('Kişilik · gereken puan',(careerEdge56(j)>0?'−':'+')+Math.abs(careerEdge56(j))):'')+'<small>Performans 65 / 65 / 85 · Vardiya +2 · Görev +3</small></div>')
 }
 function career(){
  const j=g.job,q=jobs[j],r=g.rank
- let t=q?'<div class="between"><b class="row">'+i('calendar-days',17)+' '+(once('shift')?'Vardiya tamam':'Vardiya bekliyor')+'</b>'+infoButton('Deneyim','<p>'+experienceNote+'</p>')+'</div>'+(g.miss?'<b class="bad">Devamsızlık · '+g.miss+'/3</b>':''):pair(jobTitle(),tl(income())+' / ay')
+
+ let t=q?'<b class="row">'+i('calendar-days',17)+' '+(once('shift')?'Vardiya tamam':'Vardiya bekliyor')+'</b>'+(g.miss?'<b class="bad">Devamsızlık · '+g.miss+'/3</b>':''):(income()?pair('Gelir',tl(income())+' / ay'):'')
  if(q){
- t+=shiftOptions()+tradePath(j)+business()+([3,17].includes(j)&&r===3?'<small>Başarılı iş göreviyle bu dönem 13.500 ₺ ürün primi kazanırsın.</small>':'')
+ t+=shiftOptions()+tradePath(j)+business()
  if(r<3){
  const rows=promotion(j,r),locked=rows.some(x=>!x[1])
- t+='<div class="between"><b>Terfi · '+q.titles[r+1]+'</b><small>'+rows.filter(x=>x[1]).length+' / '+rows.length+' koşul</small></div>'+checklist(rows)+(r===2?train57(j):'')+btn('Terfi · '+tl(takeHome(j,r+1))+' / ay',()=>detail('Terfi',pair('Yeni unvan',q.titles[r+1])+pair('Aylık net maaş',tl(takeHome(j,r+1)))+'<small>Yeni kademede performansın 10 ile başlar.</small>','',()=>{if(g.job!==j||g.rank!==r||promotion(j,r).some(x=>!x[1]))return;g.rank++;g.coached57=0;g.perf=10;g.tenure=g.practiced=0;later('lead',1);result('Terfi aldın!',jobTitle()+' oldun.',{mood:12},45,0)},'Terfiyi kabul et'),'btn',locked)
- }else t+='<div class="panel">En üst kademedesin · '+jobTitle()+'</div>'
+ if(locked)t+=fold('star','Terfi · '+q.titles[r+1],'',checklist(rows)+pair('Aylık net maaş',tl(takeHome(j,r+1))))+(r===2?train57(j):'')
+ else t+=btn('Terfi · '+tl(takeHome(j,r+1))+' / ay',()=>detail('Terfi',pair('Yeni unvan',q.titles[r+1])+pair('Aylık net maaş',tl(takeHome(j,r+1)))+checklist(rows)+'<small>Yeni kademede performansın 10 ile başlar.</small>','',()=>{if(g.job!==j||g.rank!==r||promotion(j,r).some(x=>!x[1]))return;g.rank++;g.coached57=0;g.perf=10;g.tenure=g.practiced=0;later('lead',1);result('Terfi aldın!',jobTitle()+' oldun.',{mood:12},45,0)},'Terfiyi kabul et'),'btn')
+ }
  t+=jobLadder(j)
  }
  t+=tradeLink()
- if(g.track>=0)t+=option('star','Hedefim · '+jobs[g.track].titles[0],missing(g.track).length?missing(g.track).length+' eksik koşul':'Başvuruya hazırsın.',()=>jobDetail(g.track))
- t+=fold('school','Gelişim',g.study?g.stampsStudy+' / 8 kredi':g.degree?'Mezun':'Eğitim ve beceriler',option('school','Eğitim',g.study?'Öğrenci · '+g.stampsStudy+' / 8 kredi':g.degree?'Üniversite mezunu':education55()+' · Kampüs',campus)+option('star','Gelişim','Beceriler, hedefler ve atölyeler',roadmap))
+ if(g.track>=0)t+=option('star','Hedefim · '+jobs[g.track].titles[0],'',()=>jobDetail(g.track),'',applicationLock(g.track)?'':'notice66')
+ t+=fold('school','Gelişim','',option('school','Eğitim',g.study?'Öğrenci · '+g.stampsStudy+' / 8 kredi':g.degree?'Üniversite mezunu':education55()+' · Kampüs',campus)+option('star','Beceriler ve hedefler','',roadmap))
  if(q){
  if(age()>=60){let pension=Math.floor(takeHome()*Math.min(.74,.32+g.worked/240));t+=option('summer','Emekli ol',tl(pension)+' / ay',()=>detail('Emeklilik',pair('Aylık emekli maaşı',tl(pension))+'<p>İşinden ayrılırsın ve yeni bir işe başvuramazsın.</p>','',()=>{g.pension=pension;g.retired=true;g.job=-1;g.track=-1;result('Emeklilik','Artık zamanın sana ait.',{mood:14},50,0)},'Emekli ol'))}
- t+=option('x','İstifa et','Kıdemin ve maaşın sona erer.',()=>modal('İstifa','<p>İşinden ayrılmak istiyor musun?</p>'+btn('Ayrıl',()=>{g.job=-1;g.rank=g.miss=g.tenure=g.practiced=0;result('Yeni bir sayfa','İşinden ayrıldın.',{energy:8},0,0)},'btn red'),career))
+ t+=option('x','İstifa et','',()=>modal('İstifa','<p>Kıdemin ve maaşın sona erer. Ayrılmak istiyor musun?</p>'+btn('Ayrıl',()=>{g.job=-1;g.rank=g.miss=g.tenure=g.practiced=0;result('Yeni bir sayfa','İşinden ayrıldın.',{energy:8},0,0)},'btn red'),career))
  }
  modal('Mor Site',morMenu(false)+t,null,'myCareer')
 }
@@ -91,14 +95,14 @@ function listJobs(ready=false,top=0){
  const listings=jobs.map((q,j)=>({q,j,lock:applicationLock(j)})).filter(x=>x.j!==g.job)
  listings.sort((a,b)=>Number(!!a.lock)-Number(!!b.lock)||missing(a.j).length-missing(b.j).length||a.q.pay[0]-b.q.pay[0])
  const open=listings.filter(x=>!x.lock)
- const filters='<div class="jobFilters">'+btn('Tümü · '+listings.length,()=>listJobs(),ready?'':'active')+btn('Başvurabilirim · '+open.length,()=>listJobs(true),ready?'active':'')+'</div>'
+ const filters='<div class="jobFilters">'+btn('Tümü',()=>listJobs(),ready?'':'active')+btn('Başvurabilirim',()=>listJobs(true),ready?'active':'')+'</div>'
  const source=ready?open:listings
  const rows=source.map(({q,j,lock})=>{
- const gaps=missing(j).length
- const badge=lock?(gaps?gaps+' eksik':lock):staffPass(j)?'İstanKart':''
+ const badge=staffPass(j)?'İstanKart':''
+
  return btn('<span class="jobPic">'+jobArt60(j,25)+'</span><span class="fill"><b>'+q.titles[0]+(g.track===j?' ★':'')+'</b><small>'+town(routesByJob[j])+(badge?' · '+badge:'')+'</small></span><strong>'+tl(takeHome(j,0))+'</strong>'+i(lock?'lock-keyhole':'chevron-right',16),()=>jobDetail(j,ready,pop.scrollTop),'vacancy '+(lock?'closedJob':'openJob'))
  }).join('')
- modal('Mor Site',morMenu(true)+option('lock60','Kayıt dışı işler',underTitle(),underworld)+filters+'<small>Aylık net maaş</small>'+(rows||'<p>Başvuruya uygun ilan yok.</p>'),null,'jobboard')
+ modal('Mor Site',morMenu(true)+option('lock60','Kayıt dışı işler','',underworld)+filters+'<small>Aylık net maaş</small>'+(rows||'<p>Başvuruya uygun ilan yok.</p>'),null,'jobboard')
  if(top)pop.scrollTop=top
 }
 function jobDetail(j,ready=false,top=0){
@@ -107,10 +111,10 @@ function jobDetail(j,ready=false,top=0){
  const lock=applicationLock(j),rows=requirements(j),gaps=rows.filter(x=>!x[1]),met=rows.filter(x=>x[1])
  modal(q.titles[0],'<div class="roleHero">'+jobArt60(j,36)+'<div class="fill"><small>'+town(routesByJob[j])+(staffPass(j)?' · İstanKart dahil':'')+'</small><strong>'+tl(takeHome(j,0))+' / ay</strong></div></div>'+
  '<div class="metrics">'+metric('city','Ulaşım / ay',tl(commuting(j)))+metric('money','3 aylık fark',tl(net(j,0)))+'</div>'+
- (gaps.length?'<b>Eksik koşullar · '+gaps.length+'</b>'+checklist(gaps):'')+
+ (gaps.length?'<b>Eksik koşullar</b>'+checklist(gaps):'')+
  (lock&&!gaps.length?'<b class="bad">'+lock+'</b>':'')+
  btn('İş görüşmesi · −10 enerji',()=>interview(j),'btn',!!lock)+
  btn(g.track===j?'Hedefi kaldır':'Kariyer hedefim yap',()=>{g.track=g.track===j?-1:j;commit();career()},'btn light')+
- jobLadder(j)+(j?fold('work','Girişim fırsatı',ventures[j][0],pair('Sermaye',tl(launchPrice58(j)))+'<small>'+(minFirmRank59()===1?'İkinci':'Üçüncü')+' kademe ve iki portföy adımı gerekiyor.</small>'):'')+(met.length?fold('circle-check','Tamamlanan koşullar',met.length+' / '+rows.length,checklist(met)):'')+
- fold('journal','İş görevi',acts[n]+' · '+target(n)+' puan','<small>Hedefe ulaşınca vardiyan ve meslek görevin tamamlanır.</small>'+(q.score&&g.records[n]<q.score?gameOption(n):'')+option('school','Kampüs','Eğitim ve beceriler',campus)+marketLink()),()=>listJobs(ready,top),'roleSheet')
+ jobLadder(j)+(j?fold('work','Girişim fırsatı','',pair('İşletme',ventures[j][0])+pair('Sermaye',tl(launchPrice58(j)))+'<small>'+(minFirmRank59()===1?'İkinci':'Üçüncü')+' kademe ve iki portföy adımı gerekiyor.</small>'):'')+(met.length?fold('circle-check','Tamamlanan koşullar','',checklist(met)):'')+
+ fold('journal','İş görevi','',pair(acts[n],target(n)+' puan')+'<small>Hedefe ulaşınca vardiyan da tamamlanır.</small>'+(q.score&&g.records[n]<q.score?gameOption(n):'')+option('school','Kampüs','',campus)+marketLink()),()=>listJobs(ready,top),'roleSheet')
 }

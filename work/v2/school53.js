@@ -22,10 +22,12 @@ function restore53(b,y){
  const page=['map','quiz','marks','social','summer','habit','story','hunt'].includes(a.page)?a.page:'map'
  const exam=!!a.exam&&y===11,answers=list(a.answers,exam?8:3).map(x=>num(x,2))
  const memories=list(a.memories,12).map(v=>[0,1,2].includes(v)?v:null)
+ // Remember only the units already earned on the old scale. A new pupil starts at zero.
+ const prep=num(a.prep,40),legacyPrep61=num(a.legacyPrep61??prep,Math.min(15,prep))
  return {found:num(a.found,16),t,acts,answers,exam,memories,summer:[0,1].includes(a.summer)?a.summer:null,habits:Array.from({length:7},(_,j)=>num(a.habits?.[j],48)),feedback:!!a.feedback&&answers.length>0,page:page==='hunt'&&y>=4?'story':page==='habit'&&(!crossroads55[y]||memories[y]!=null)?'story':page==='summer'&&y!==10?'story':page==='social'&&!breaks53[y]?'map':page,
   grades:list(a.grades,24).map(x=>num(x,100)),cash:a.cash==null?80:num(a.cash,5000),bonds:[0,1].map(j=>num(a.bonds?.[j],30)),
   format60:!!a.format60||page!=='quiz',miss60:num(a.miss60,3),
-  joy:num(a.joy,40),fit:num(a.fit,40),prep:num(a.prep,40),score:num(a.score,500),friends:list(a.friends,12).map(x=>x==null?null:num(x,2))}
+  joy:num(a.joy,40),fit:num(a.fit,40),prep,legacyPrep61,score:num(a.score,500),friends:list(a.friends,12).map(x=>x==null?null:num(x,2))}
 }
 function year53(b){return b.picks.length-Number(b.result)}
 function campusState(b){

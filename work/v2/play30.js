@@ -1,5 +1,5 @@
 function beat(){
- modal(games[6],hud+'<canvas id="music"></canvas><div id="drums">'+['A','S','D'].map((l,j)=>'<button style="background:'+['#b03d78','#006c84','#8151bb'][j]+'">'+l+'</button>').join('')+'</div>',null,'playing concert')
+ modal(gameTitle62(6),hud+'<canvas id="music"></canvas><div id="drums">'+['A','S','D'].map((l,j)=>'<button style="background:'+['#b03d78','#006c84','#8151bb'][j]+'">'+l+'</button>').join('')+'</div>',null,'playing concert')
  const c=$('music'),x=c.getContext('2d'),pads=[...$('drums').children],palette=['#ff7eb7','#4fead6','#d4a0ff']
  let t=0,s=0,combo=0,pops=[],flashes=[0,0,0],next=0
  const pattern=[0,1,2,1,0,0,1,2,2,1,0,2,1,0,1,2, 0,2,0,1,2,1,1,0,1,0,2,0,2,1,0,1, 2,2,0,1,0,2,1,2,0,1,2,1,0,2,1,0]
@@ -60,7 +60,7 @@ function beat(){
 function cashier(){
  const cash=[5,10,20,50,100,200]
  let score=0,round=0,total,bill,sum,remain
- modal(games[8],hud+'<div id="timerTrack"><div></div></div><div id="receipt" class="panel col"></div><div id="cashKeys">'+cash.map(v=>'<button class="tile">'+tl(v)+'</button>').join('')+'</div><b id="change">Para üstünü hazırla</b><div class="row">'+btn('Sıfırla',()=>{sum=0;draw()},'btn light fill')+btn('Teslim et',()=>deliver(false),'btn fill')+'</div>',null,'playing cashDesk')
+ modal(gameTitle62(8),hud+'<div id="timerTrack"><div></div></div><div id="receipt" class="panel col"></div><div id="cashKeys">'+cash.map(v=>'<button class="tile">'+tl(v)+'</button>').join('')+'</div><b id="change">Para üstünü hazırla</b><div class="row">'+btn('Sıfırla',()=>{sum=0;draw()},'btn light fill')+btn('Teslim et',()=>deliver(false),'btn fill')+'</div>',null,'playing cashDesk')
  function draw(){$('receipt').innerHTML=pair('Alışveriş',tl(total))+pair('Verilen',tl(bill))+pair('Hazırladığın',tl(sum))}
  function start(){sum=0;remain=roundSeconds60(8);bill=pick([100,200,400,500]);total=5*(1+Math.floor(Math.random()*(bill/5-1)));$('score').textContent=score+' doğru';draw()}
  function deliver(timeout){

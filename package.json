@@ -1,6 +1,6 @@
 {
   "name": "kismet",
-  "version": "6.0.0",
+  "version": "6.7.0",
   "private": true,
   "engines": { "node": ">=22" },
   "scripts": {
@@ -13,7 +13,7 @@
     "qa:ui": "node work/source-kit.cjs ui",
     "qa:balance": "node work/source-kit.cjs balance",
     "qa:turns": "node work/source-kit.cjs turns",
-    "qa:gallery": "node work/v2/balance/next60/gallery60.cjs",
+    "qa:gallery": "node work/v2/balance/next64/gallery.cjs",
     "source": "node work/source-kit.cjs archive"
   }
 }

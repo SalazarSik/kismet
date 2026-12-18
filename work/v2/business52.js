@@ -49,7 +49,7 @@ function startupPanel52(){
  return bulletin52()+'<div class="risk52'+(low?' low':'')+'"><div class="between"><b>Mevsim sonu</b>'+signed(a.margin,tl(Math.abs(a.margin)))+'</div>'+
  bar(100*Math.max(0,a.remaining)/a.limit,low?'#dc4d51':'#118571')+
  '<small>'+(a.remaining<=0?'Bu şekilde ilerlersen iflas edersin.':'İflasa kalan pay · '+tl(a.remaining))+'</small></div>'+
- fold('people','Ekip ve giderler',a.crew+' çalışan · −'+tl(a.cost)+'/mevsim',
+ fold('people','Ekip ve giderler','',pair('Çalışan',a.crew)+pair('Mevsimlik gider',tl(a.cost))+
  pair('Personel',tl(a.pay))+pair('Sabit gider',tl(a.overhead))+pair('Bu mevsim iş sonucu',tl(f.receipts||0))+
  pair('Geçen mevsim',f.last==null?'—':tl(f.last))+
  option('people',action,other.crew+' çalışan · '+tl(other.cost),()=>detail(action,pair('Yeni toplam gider',tl(other.cost))+'<small>Kriz gideri −%20 · İş +7 enerji · Büyük iş −10 puan</small>',block,()=>{

@@ -12,12 +12,7 @@ async function versionRequest(){
 }
 function offer(v){
  offered=v&&v.build!==currentBuild?v:null
- showUpdateLink();let old=$('releaseNotice');if(old)old.remove()
- if(!offered)return
- let el=document.createElement('button');el.id='releaseNotice';el.className='btn wide'
- el.innerHTML=i('download')+' Yeni sürüm '+v.label+' · Güncellemeyi indir'
- el.addEventListener('click',()=>installVersion(v))
- $('profile').closest('main').prepend(el)
+ showUpdateLink()
 }
 async function autoCheck(){
  if(downloading||Date.now()-lastChecked<45000||!navigator.onLine)return

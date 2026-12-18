@@ -1,4 +1,4 @@
-// School progress is derived from the save. Only the current exam format and hunt mistakes need new state.
+const prepLabel61=c=>Math.floor(prepUnits61(c))+'/'+prepGoal61+' çalışma'
 function schoolGuide60(b){
  const c=campusState(b),early=primary54(b)
  return '<p>'+(early?'Yılda 1 etkinlik · 160 ₺':'Dönemde 2 etkinlik · 80 ₺')+'</p>'+
@@ -7,7 +7,7 @@ function schoolGuide60(b){
  pair('Kitapçı','+18 not · +2 çalışma')+
  pair('Kantin','İlk soruda 1 şık elenir')+
  '<p>Üniversite sınavı</p>'+pair('8 soru','Her doğru +40')+
- pair('Not ortalaman','+'+avg53(c)+' / 100')+pair('Hazırlık · 15 çalışma','+'+prep55(c)+' / 80')+
+ pair('Not ortalaman','+'+avg53(c)+' / 100')+pair(prepLabel61(c),'+'+prep55(c)+' / 80')+
  pair('Burs','350 yarım · 430 tam')+
  '<small>Kalan harçlık senin. Üniversiteye kayıtlıysan bursu nakit alırsın.</small>'
 }
@@ -15,20 +15,22 @@ function schoolHud60(b){
  const c=campusState(b),totals=schoolTotals(b),stars=totals.stars+(b.played||0)
  const cell=(key,label,value)=>'<span>'+i(key,17)+'<span>'+label+'<b>'+value+'</b></span></span>'
  const cells='<span class="totals60">'+
-  cell('money','Harçlık',tl(c.cash))+cell('skill','Ortalama',(c.grades.length?avg53(c):'—')+'/100')+
+  cell('money','Harçlık',tl(c.cash))+cell('skill','Ortalama',c.grades.length?avg53(c):'—')+
   cell('journal','Hazırlık',prep55(c)+'/80')+cell('star','Yıldız',stars)+
   cell('heart','Kondisyon',c.fit)+cell('mood','Keyif',c.joy)+
-  '</span><span class="peers60">'+c.bonds.map((v,j)=>'<span>'+i('people',15)+esc(names[j+1])+' <b>'+v+'/30</b></span>').join('')+i('chevron-right',15)+'</span>'+
-  '<span class="votes60">'+skills.map((label,j)=>'<span>'+label+' <b>'+totals.scores[j]+'</b></span>').join('')+'</span>'
+  '</span>'+i('info',17)
+ const peers='<div class="peers60">'+c.bonds.map((v,j)=>'<span>'+i('people',15)+esc(names[j+1])+' <b>'+v+'/30</b></span>').join('')+'</div>'
+ const skillsRow='<div class="votes60">'+skills.map((label,j)=>'<span>'+label+' <b>'+totals.scores[j]+'</b></span>').join('')+'</div>'
  const growth=g.growing54?growth54(b):null
  const a=schoolBonuses(b)
  const tendencies=growth&&b.picks.length?pair('Öne çıkan yönün',strong[growth.gift][0])+(c.memories.some(n=>n!=null)?pair('Zorlandığın yön',weak[growth.flaw][0]):''):''
- const details=pair('Ortalama','En çok 100 puan')+pair('15 çalışma','+80 sınav puanı')+
+ const awards=[a.skill&&'+'+a.skill+' bilgi',a.heart&&'+'+a.heart+' sağlık',a.mood&&'+'+a.mood+' mutluluk'].filter(Boolean)
+ const details=pair('Ortalama',(c.grades.length?avg53(c):'—')+' / 100')+pair('Hazırlık',prepLabel61(c))+peers+
   '<h3>18 yaşına taşınanlar</h3>'+pair('Hafıza','2 ★ = +1 bilgi')+pair('2 kondisyon','+1 sağlık')+
   pair('2 keyif','+1 mutluluk')+pair('2 arkadaşlık puanı','+1 yakınlık')+
-  tags60(['+'+a.skill+' bilgi','+'+a.heart+' sağlık','+'+a.mood+' mutluluk'])+
-  '<small>Okuldaki seçimlerin de dahil. Sağlık bonusu en çok 9, mutluluk 14.</small>'+
-  '<h3>Seçimlerin</h3><p>En çok seçtiğin beceri ve lise alanın mezuniyette +1 alır. ↑ işareti, kişiliğine yön veren eğilimleri gösterir.</p>'+tendencies
+  (awards.length?tags60(awards):'')+
+  '<small>Seçimler dahil en çok +9 sağlık ve +14 mutluluk.</small>'+
+  '<h3>Seçimlerin</h3>'+skillsRow+'<small>En çok seçtiğin beceri ve lise alanın +1 kazanır. ↑ kişilik eğilimini gösterir.</small>'+tendencies
  return '<div class="dashboard60">'+infoButton('Okul puanları',details,cells)+'</div>'
 }
 function tags60(labels){

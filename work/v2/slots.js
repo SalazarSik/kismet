@@ -47,18 +47,23 @@ function showHome(){
  const [n,s]=recentLife(),count=slotIds.filter(j=>readSlot(j)).length
  const version=typeof currentLabel!=='undefined'
  const again=s?btn(youngPic(s,50)+'<span class="fill">'+(s.dead?'Anılarını oku':'Devam et')+'<small>'+esc(s.name)+' · '+youthAge(s)+' yaş</small></span>'+i('play',23),()=>openLife(n),'sail resume'):''
- $('welcome').innerHTML=(window.installHelp?'<div class="installbar">'+btn(i('plus',16)+'Ana ekrana ekle',()=>{$('install').hidden=false;$('try').onclick=()=>$('install').hidden=true},'seaIcon')+'</div>':'')+'<div class="soundbar">'+btn(sprite58(0)+'Mağaza',()=>demoShelf(),'shopEntry58')+iconBtn(sound?'volume-2':'volume-x',sound?'Sesi kapat':'Sesi aç',()=>{sound=!sound;try{localStorage.setItem("omur-sound",sound?"on":"off")}catch{}showHome();tone()},'seaIcon')+'</div>'+
+ $('welcome').innerHTML=(window.installHelp?'<div class="installbar">'+btn(i('plus',16)+'Ana ekrana ekle',()=>{$('install').hidden=false;$('try').onclick=()=>$('install').hidden=true},'seaIcon')+'</div>':'')+'<div class="soundbar">'+btn(shopIcon67(30)+'Mağaza',()=>demoShelf(),'shopEntry58')+iconBtn(sound?'volume-2':'volume-x',sound?'Sesi kapat':'Sesi aç',()=>{sound=!sound;try{localStorage.setItem("omur-sound",sound?"on":"off")}catch{}showHome();tone()},'seaIcon')+'</div>'+
  titleArt()+
  '<div class="landing'+(s?' continuing':'')+'">'+again+
  (count<slotIds.length?btn(i('plus',24)+'Yeni hayat',()=>newIn(),'sail newLife'+(s?' frosted':'')):'')+
- btn(i('book-open',22)+'Kayıtlarım <span class="counter">'+count+' / '+slotIds.length+'</span>',slotList,'sail frosted library')+
- '<div class="menuFoot">'+btn(i('upload',17)+'Kayıt yükle',transfer,'bare')+(version?btn(i('refresh-cw',15)+'v'+currentLabel,updateCenter,'bare version'):'<small class="testVersion">v6.0.0 · Yerel</small>')+'</div>'+
+ btn(i('book-open',22)+'Kayıtlarım',slotList,'sail frosted library')+
+ '<div class="menuFoot">'+btn(i('upload',17)+'Kayıt yükle',transfer,'bare')+(version?btn(i('refresh-cw',15)+'Güncellemeler',updateCenter,'bare version'):'<small class="testVersion">v6.7.0 · Yerel</small>')+'</div>'+
  '<div id="menuUpdate"></div></div>'
- if(version&&offered)showUpdateLink()
+ if(version)showUpdateLink()
 }
+function hasUpdate66(){return typeof offered!=='undefined'&&!!offered}
 function showUpdateLink(){
- if(!$('menuUpdate'))return
- $('menuUpdate').innerHTML=offered?btn(i('download',16)+'Yeni sürüm · '+offered.label,updateCenter,'news'):''
+ const ready=hasUpdate66()
+ for(const b of document.querySelectorAll('.updateSettings66,.updateLink66,.menuFoot .version')){
+  const label=b.classList.contains('updateSettings66')?'Ayarlar':'Güncellemeler'
+  b.classList.toggle('pending66',ready)
+  b.setAttribute('aria-label',label+(ready?' · Yeni sürüm':''))
+ }
 }
 function leaveHome(){
  document.body.classList.remove('lobby','arriving')
@@ -94,8 +99,9 @@ function importLife(s){
  if(g.dead)ending();else if(g.event)reply();else if(canSave)notify('Kayıt '+n+' yüklendi.')
 }
 function slotList(){
- const list=slotIds.map(n=>{
- const s=readSlot(n)
+ const saves=slotIds.map(n=>readSlot(n))
+ const list=slotIds.map((n,index)=>{
+ const s=saves[index]
  if(!s)return btn('<span class="slotPlus">'+i('plus',24)+'</span><span class="fill"><small>Kayıt '+n+'</small>Yeni karakter</span>'+i('chevron-right',19),()=>newIn(n),'slot empty')
  let info='<span class="fill"><small>Kayıt '+n+'</small>Okunamayan kayıt</span>'
  if(!s.broken){
@@ -104,7 +110,7 @@ function slotList(){
  }
  return '<div class="slot">'+btn(info,()=>openLife(n),'slotOpen',!!s.broken)+iconBtn('menu','Kayıt '+n+' seçenekleri',()=>slotActions(n),'slotMore')+'</div>'
  }).join('')
- modal('Kayıtlarım',list+btn(i('upload',18)+'Kayıt yükle',transfer,'btn light')+'<small>Her hayat bu cihazda ayrı kaydedilir.</small>',null,'saves')
+ modal('Kayıtlarım · '+saves.filter(Boolean).length+' / '+slotIds.length,list+btn(i('upload',18)+'Kayıt yükle',transfer,'btn light'),null,'saves')
 }
 function slotActions(n){
  const s=readSlot(n)
@@ -112,7 +118,7 @@ function slotActions(n){
  const raw=localStorage.getItem(keyFor(n))
  modal('Kayıt '+n,'<b>'+esc(s.broken?'Okunamayan kayıt':s.name)+'</b>'+
  (!s.broken?option('play',s.dead?'Anıları aç':'Devam et','',()=>openLife(n)):'')+
- option('download','Yedek indir','JSON dosyası',()=>exportRaw(raw,n))+
+ option('download','Yedek indir','',()=>exportRaw(raw,n))+
  btn('Kaydı sil',()=>modal('Kaydı sil?','<p>'+esc(s.broken?'Kayıt '+n:s.name)+' için bu cihazdaki kayıt ve güncelleme yedeği silinecek. Diğer karakterler etkilenmez.</p>'+btn('Vazgeç',slotList,'btn light')+btn('Evet, sil',()=>{
  const key=keyFor(n)
  if(localStorage.getItem(key)!==raw)return slotList()

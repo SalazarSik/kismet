@@ -11,20 +11,26 @@ function firmSale(){
 function tradeLink(){
  if(!g.firm)return ''
  const f=g.firm
- return option(jobIcon(f.id),ventures[f.id][0],'Kademe '+f.level+' · '+(once('client51')?'Bu mevsim tamam':'İş seç'),()=>firmDesk())
+ const ready=!once('client51')&&[0,1,2].some(k=>!firmOffer(k).lock)
+ return option(jobIcon(f.id),ventures[f.id][0],'',()=>firmDesk(),'',ready?'notice66':'')
+}
+function tradeLocks66(j,n,price){
+ const lock=g.rank<n?'Önce '+jobs[j].titles[n]+' ol.':!once('shift')?'Bu mevsim vardiyanı tamamla.':once('folio51')?'Gelecek mevsim devam et.':need(14)
+ const launch=g.reopen52>g.turn?'İflas sonrası '+(g.reopen52-g.turn)+' mevsim bekle.':g.firm?'Önce açık girişimini devret.':g.rank<minFirmRank59()?(minFirmRank59()===1?'İkinci':'Üçüncü')+' kademeye ulaş.':n<2?'İki portföy adımını tamamla.':g.arrears?'Yapılandırılmış borcu kapat.':need(0,price)
+ return {lock,launch}
 }
 function tradePath(j){
  if(j<=0)return ''
- const p=g.portfolio[j],v=ventures[j]
- return option(jobIcon(j),p===3?'Uzmanlık belgesi':p?'Meslek dosyam':v[3],p+'/3 · '+v[0],()=>tradeDesk(j))
+ const p=g.portfolio[j],v=ventures[j],{lock,launch}=tradeLocks66(j,p,launchPrice58(j))
+ return option(jobIcon(j),p===3?'Uzmanlık belgesi':p?'Meslek dosyam':v[3],'',()=>tradeDesk(j),'',(p<3&&!lock)||!launch?'notice66':'')
 }
 function tradeDesk(j){
  if(j!==g.job||j<=0)return career()
  const n=g.portfolio[j],v=ventures[j],price=launchPrice58(j),title=v[0]
  const steps=[v[3],v[4]+' · İlk referans',v[5]+' · Ustalık dosyası']
  const rows=steps.map((t,k)=>'<div class="rung '+(k<n?'pastRank':k>n?'lockedRank':'atRank')+'">'+i(k<n?'circle-check':k>n?'lock-keyhole':'star',20)+'<div class="fill">'+t+'<small>'+jobs[j].titles[k]+'</small></div></div>').join('')
- const lock=g.rank<n?'Önce '+jobs[j].titles[n]+' ol.':!once('shift')?'Bu mevsim vardiyanı tamamla.':once('folio51')?'Gelecek mevsim devam et.':need(14)
- const launch=g.reopen52>g.turn?'İflas sonrası '+(g.reopen52-g.turn)+' mevsim bekle.':g.firm?'Önce açık girişimini devret.':g.rank<minFirmRank59()?(minFirmRank59()===1?'İkinci':'Üçüncü')+' kademeye ulaş.':n<2?'İki portföy adımını tamamla.':g.arrears?'Yapılandırılmış borcu kapat.':need(0,price)
+ const {lock,launch}=tradeLocks66(j,n,price)
+
  const practice=n===3?'<small>Ustalık belgen büyük işlerin başarı ihtimalini 6 puan artırır.</small>':
  option('star','Portföye ekle','−14 enerji · +10 performans',()=>detail('Portföy',pair('Çalışma',steps[n])+spend(14),lock,()=>{
    if(g.portfolio[j]!==n||once('folio51')||g.job!==j)return
@@ -88,7 +94,7 @@ function firmDesk(){
  const f=g.firm
  if(!f)return wallet()
  const v=ventures[f.id],sector=sectors[v[1]],market=firmOffer(0).market
- const top='<div class="firmTop"><div class="between"><b>'+sector[0]+' · '+f.level+'/3</b><b>'+(market52().crisis?'Kriz dönemi':market===0?'Yoğun talep':market===1?'Durgun':'Normal talep')+'</b></div><strong>'+tl(f.net)+'</strong><small>Kuruluştan beri net · '+f.wins+' teslimat</small>'+bar(f.rep,'#fbc872')+'<small>İtibar '+f.rep+'/100</small></div>'
+ const top='<div class="firmTop"><div class="between"><b>'+sector[0]+'</b>'+(market52().crisis?'':'<b>'+(market===0?'Yoğun talep':market===1?'Durgun':'Normal talep')+'</b>')+'</div>'+bar(f.rep,'#fbc872')+'<small>İtibar '+f.rep+'/100</small></div>'
  const rows=once('client51')?'<small>Yeni teklifler gelecek mevsim açılır.</small>':[0,1,2].map(k=>{
   const a=firmOffer(k)
   return option(['work','trophy','people'][k],a.title,(k===2?'−'+tl(a.spend):'+'+tl(a.gain))+' · '+(a.uncertain?'%'+a.chance+' başarı':k===2?'+'+sector[5]+' itibar':'Sabit gelir')+' · −'+a.en+' enerji',()=>firmJob(k),a.lock,'inspect')
@@ -100,7 +106,7 @@ function firmDesk(){
   if(f!==g.firm||tier!==f.level||need(0,price))return
   f.level++;f.net-=price;result('Kapasite arttı',sector[0]+' gelişti. '+(tier===1?benefit:'En yüksek kapasiteye ulaştın.'),{money:-price},10,0,()=>firmDesk(),'İşletmeme dön')
  },'Yatırım yap'),block,'inspect'):''
- modal(v[0],top+startupPanel52()+rows+up+(tier>=2?fold('star',special,'Etkin','<small>'+benefit+'</small>'):'')+fold('settings','Yönetim','Devir değeri · '+tl(sale),'<small>İkinci boş mevsimden itibaren −4 itibar / mevsim.</small>'+option('work','İşletmeyi devret',tl(sale),()=>detail('İşletmeyi devret',pair('Satış',tl(sale))+pair('Son dönem gideri',tl(finalCost))+pair('Son net sonuç',tl(f.net+sale-finalCost)),'',()=>{
+ modal(v[0],top+startupPanel52()+rows+up+(tier>=2?fold('star',special,'','<small>'+benefit+'</small>'):'')+fold('settings','Yönetim','',pair('Kademe',tier+' / 3')+pair('Teslimat',f.wins)+pair('Kuruluştan beri net',tl(f.net))+'<small>İkinci boş mevsimden itibaren −4 itibar / mevsim.</small>'+option('work','İşletmeyi devret',tl(sale),()=>detail('İşletmeyi devret',pair('Satış',tl(sale))+pair('Son dönem gideri',tl(finalCost))+pair('Son net sonuç',tl(f.net+sale-finalCost)),'',()=>{
    if(g.firm!==f)return
    g.firm=null;result('Devir tamam',v[0]+' el değiştirdi.',{money:sale-finalCost},0,0)
  },'Devri onayla'))),wallet)

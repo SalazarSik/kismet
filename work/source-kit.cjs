@@ -8,7 +8,11 @@ const { version } = require('../package.json')
 
 const root = path.resolve(__dirname, '..')
 const game = path.join(__dirname, 'v2')
-const tests = path.join(game, 'balance', 'next60')
+const previous = path.join(game, 'balance', 'next60')
+const prior = path.join(game, 'balance', 'next61')
+const mapTests = path.join(game, 'balance', 'next62')
+const tests = path.join(game, 'balance', 'next63')
+const maps = path.join(game, 'balance', 'next64')
 const endgame = path.join(tests, 'endgame')
 const output = path.join(root, 'outputs')
 const standalone = path.join(output, 'Kismet.html')
@@ -59,8 +63,8 @@ if (task === 'archive') {
   process.exitCode = r.status ?? 1
 } else if (task === 'turns') {
   // This comparison deliberately runs against the archived 5.9 release.
-  for (const mode of ['season','month','ledger','tuned']) run(tests, 'sim60.cjs', mode)
-  run(tests, 'report60.cjs')
+  for (const mode of ['season','month','ledger','tuned']) run(previous, 'sim60.cjs', mode)
+  run(previous, 'report60.cjs')
 } else {
   assert.ok(['build', 'pwa', 'check', 'ui', 'balance'].includes(task))
   build()
@@ -69,19 +73,21 @@ if (task === 'archive') {
     verify()
     console.log(path.relative(root, site))
   }
-  if (task === 'ui' || task === 'balance') {
-    fs.copyFileSync(standalone, path.join(tests, 'Kismet.html'))
-  }
   if (task === 'ui') {
-    run(tests, 'game60.cjs')
-    run(tests, 'relations.cjs', 'Kismet.html')
-    run(tests, 'school-test.cjs', '--built', '--fast')
+    fs.copyFileSync(standalone, path.join(maps, 'Kismet.html'))
+    run(prior, 'game61.cjs', standalone)
+    run(prior, 'school-test.cjs', '--fast', '--next64')
+    for (const name of ['atlas','relations62','rent']) run(mapTests, name + '.cjs', standalone)
+    for (const name of ['mastery','discovery']) run(tests, name + '.cjs', standalone)
+    for (const name of ['pins','pitch']) run(maps, name + '.cjs', standalone)
+    run(maps, 'places.cjs', standalone, '--shot')
+    run(maps, 'tales.cjs', standalone)
+    run(maps, 'menus66.cjs', standalone)
   }
   if (task === 'balance') {
-    run(endgame, 'school-pairs.cjs')
-    for (const mode of ['baseFree','basePaid','free','paid','fixed','noClaims']) run(endgame, 'run.cjs', mode)
+    for (const mode of ['free','paid','fixed','noClaims','effort','neglect','rentRetry','cheat','deny','housing','roomIdle','travel','seek','plain']) run(endgame, 'run.cjs', mode)
+    run(endgame, 'run.cjs', 'campus')
     run(endgame, 'check.cjs')
-    run(endgame, 'retrospective.cjs')
-    run(endgame, 'dashboard.cjs')
+    run(endgame, 'report.cjs')
   }
 }

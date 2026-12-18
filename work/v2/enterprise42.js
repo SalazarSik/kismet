@@ -129,10 +129,11 @@ function closeCafeBooks(notes){
  settleChain(active,positive,notes)
  notes.push('Şubelerin dönem sonucu '+tl(balance)+' · bütçeye dahil.')
 }
+const cafeWarning66=b=>b&&(b.slump||b.fault||b.streak>=2||b.condition<45||b.morale<40)
 function cafeLink(){
  if(!hasCafes())return ''
- const danger=g.cafes.filter(b=>b&&(b.slump||b.fault||b.streak>=2||b.condition<45||b.morale<40)).length
- return option('cafe','Şubelerim',g.cafes.filter(Boolean).length+' şube · '+tl(shopShare())+' / ay'+(danger?' · ⚠ '+danger+' riskli':''),cafeBoard)
+ const danger=g.cafes.some(cafeWarning66)
+ return option('cafe','Şubelerim','',cafeBoard,'',danger?'notice66':'')
 }
 function chainPanel(shops=g.cafes,preview=false){
  const {target,trial,discount,duration}=chainTerms
@@ -147,10 +148,10 @@ function chainPanel(shops=g.cafes,preview=false){
  const gain=active?'<b class="'+(change<0?'bad':'good')+'">'+(change>0?'+':'')+tl(change)+' / ay</b>':''
  return '<div class="chainCard"><div class="between"><b>'+short+'</b><small>'+counts+'</small></div>'+
  bar(100*(won?g.chainLeft/duration:g.chainRun/target),won?'#118568':'#7360c3')+
- '<small>'+note+'</small><details'+(preview?' open':'')+'><summary>Ortak payları '+gain+'</summary>'+
+ '<details'+(preview?' open':'')+'><summary>Ortak payları '+gain+'</summary><small>'+note+'</small>'+
  '<small>Beşiktaş · Maslak · Bebek</small><b>'+rates+'</b><small>Üsküdar tamamen senin.'+(active?' Fark, standart paylara göre aylık net gelirindeki değişimdir.':'')+'</small>'+
  (won?'<small>Tek indirim · Şube azalırsa veya müdür atanırsa indirim durur, süre işler.</small>':
- '<small>Dört şubeyi müdürsüz yönetirken ortaklar hedefe kadar '+trial+' puan fazla pay alır. Hedefi tutturursan ertesi mevsimden itibaren '+duration/4+' yıl boyunca standarttan '+discount+' puan az alırlar.</small><small>Seri için 4 şubeyi kârda tut ve kendin yönet. Zararda pay yok.</small>')+'</details></div>'
+ '<small>Dört şubeyi müdürsüz yönetirken ortaklar hedefe kadar '+trial+' puan fazla pay alır. Hedefi tutturursan ertesi mevsimden itibaren '+duration/4+' yıl boyunca standarttan '+discount+' puan az alırlar.</small><small>Zararda pay yok.</small>')+'</details></div>'
 }
 function expansion(){
  if(g.rank!==3||g.job!==0)return ''
@@ -176,13 +177,14 @@ function cafeBoard(){
  const cards=g.cafes.map((b,k)=>{
   if(!b)return ''
   const q=cafePlan(k,b)
+  const issues=[b.slump?'İnşaat · '+b.slump+' mevsim':'',cafeFault[b.fault],b.condition<45?'Ekipman':null,b.morale<40?'Ekip':null].filter(Boolean)
   return btn('<div class="between"><strong>'+cafeName(k)+'</strong><b class="'+(q.net<0?'bad':'good')+'">'+tl(q.net)+' / ay</b></div>'+
-  '<small>'+(b.slump?'İnşaat · '+b.slump+' mevsim':cafeFault[b.fault]||cafeMarket[b.market][0])+' · '+crewNames[b.crew]+'</small>'+cafeGauges(b)+
+  (issues.length?'<small class="bad">'+issues.join(' · ')+'</small>':'')+
   (b.streak?'<b class="bad">Üst üste zarar '+b.streak+'/4</b>':'')+
   '',()=>manageCafe(k),'cafeTile')
  }).join('')
  modal('Şubelerim',bulletin52()+'<div class="cafeStrip"><small>Bu mevsim · net</small><strong>'+tl(shopShare()*3)+'</strong></div>'+chainPanel()+cards+expansion()+
- fold('journal','Kapanan şubeler',String(g.closedCafes),'<small>Üst üste 4 zarar şubeyi kapatır. Demirbaşlar yatırımın %20’sine satılır.</small>'),wallet)
+ fold('journal','Kapanan şubeler','',pair('Kapanan şube',g.closedCafes)+'<small>Üst üste 4 zarar şubeyi kapatır. Demirbaşlar yatırımın %20’sine satılır.</small>'),wallet)
 }
 function cafeGauges(b){
  return '<div class="cafeGauges">'+[['Ekip',b.morale],['Müşteri',b.loyalty],['Ekipman',b.condition]].map(([t,v])=>'<div>'+t+' '+v+'<span><em style="width:'+v+'%;background:'+(v<45?'#bd4653':'#198376')+'"></em></span></div>').join('')+'</div>'
@@ -201,8 +203,8 @@ function manageCafe(k){
  }).join('')
  const value=exitPrice(k)
  modal(name+' · Yönetim',
- bulletin52()+'<div class="cafeStrip"><small>'+(b.slump?'Cadde kapalı':cafeMarket[b.market][0])+' · '+(b.streak?'Zarar '+b.streak+'/4':'Bu mevsim')+'</small><strong>'+tl(p.net)+' / ay</strong><small>Şu ana kadarki işletme sonucu '+tl(b.total)+'</small></div>'+
- cafeGauges(b)+'<details><summary>Aylık hesap</summary>'+pair('Geçen mevsim',b.last==null?'—':tl(b.last))+pair('Ciro',tl(p.sales))+pair('Malzeme ve komisyon',tl(p.stock))+pair('Ortak payı · %'+p.cut,tl(p.share))+pair('Kira',tl(p.rent))+pair('Personel',tl(p.pay))+pair('Açılış yatırımı',tl(b.capital59||cafeBranches[k][2]))+pair('Yatırım sonrası toplam',tl(b.total-(b.capital59||cafeBranches[k][2])))+'</details>'+
+ bulletin52()+'<div class="cafeStrip"><small>'+(b.slump?'Cadde kapalı':cafeMarket[b.market][0])+(b.streak?' · Zarar '+b.streak+'/4':'')+'</small><strong>'+tl(p.net)+' / ay</strong></div>'+
+ cafeGauges(b)+'<details><summary>Aylık hesap</summary>'+pair('Toplam net',tl(b.total))+pair('Geçen mevsim',b.last==null?'—':tl(b.last))+pair('Ciro',tl(p.sales))+pair('Malzeme ve komisyon',tl(p.stock))+pair('Ortak payı · %'+p.cut,tl(p.share))+pair('Kira',tl(p.rent))+pair('Personel',tl(p.pay))+pair('Açılış yatırımı',tl(b.capital59||cafeBranches[k][2]))+pair('Yatırım sonrası toplam',tl(b.total-(b.capital59||cafeBranches[k][2])))+'</details>'+
  slumpPanel(k)+faultChoices(k)+'<div class="between"><b>Ekip</b>'+infoButton('Ekip ve menü','<p>Küçük ekip daha az sipariş alır ve daha çabuk yorulur. Müdürün maaşına rutin bakım ve ekip yönetimi dahil.</p><p>Son seçimlerin mevsim sonunda uygulanır.</p>')+'</div>'+change('crew',crewNames)+(g.cafes.every(Boolean)?'<small>Ortak payı %'+p.cut+(ownerChain()?'':' · Müdür var')+'</small>':'')+
  '<b>Menü · semtin tercihi '+menuNames[cafeAreas[k][5]]+'</b>'+change('menu',menuNames)+
  ops+
@@ -214,7 +216,7 @@ const cafeFault=['','Su baskını','Soğutucu arızası']
 function slumpPanel(k){
  const b=g.cafes[k],price=48000+k*16000,live=!!b.delivery,offer=b.slump&&!live
  const lock=offer?need(6,price):''
- const line=live?deliveryLabels[b.orders]+' talep · '+b.slump+' mevsim':offer?'Cadde kapalı · '+b.slump+' mevsim'+spend(6,price):'Paket servis · Cadde açık'
+ const line=live?deliveryLabels[b.orders]+' talep · '+b.slump+' mevsim':offer?'Cadde kapalı · '+b.slump+' mevsim'+spend(6,price):''
  return option(deliveryMark(),offer?'Paket servise geç':'YemekÇantası',(offer?'YemekÇantası · ':'')+line,()=>{
   const page=deliveryPanel(k,price)
   if(!offer)return modal('YemekÇantası',page+btn('Şubeye dön',()=>manageCafe(k),'btn wide'),()=>manageCafe(k),'parcel')

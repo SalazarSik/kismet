@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kısmet · 6.3 denge testi</title>
+<style>
+*{box-sizing:border-box}body{background:#eff4f7;color:#152f46;margin:0;font:15px/1.5 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}main,header>div,nav{max-width:1050px;margin:auto;padding:18px}header{background:linear-gradient(122deg,#0b223f,#183d61 70%,#125966);color:white}header>div{display:flex;align-items:center;gap:16px}header svg{width:74px;height:74px;flex:none}header b{font-size:13px;letter-spacing:2px;color:#ffdb85}h1,h2,h3,p{margin:0}h1{font-size:clamp(22px,4vw,34px);letter-spacing:-1px}h2{font-size:20px;letter-spacing:-.5px}header p{color:#c4dce9;font-size:14px}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:0}button,input,select{font:inherit;border:1px solid #dce5eb;border-radius:13px;background:#fff;color:inherit;padding:10px 14px;min-height:44px;max-width:100%;font-size:14px;font-weight:650}button{cursor:pointer}button[aria-pressed=true]{color:white;background:#116559;border-color:#116559}
+main{display:grid;gap:15px;grid-template-columns:minmax(0,1fr)}section,.cards>div{padding:19px;border-radius:19px;box-shadow:0 3px 12px #15427608;border:1px solid #dfe8ee;background:white;min-width:0}.cards,.grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.cards strong{display:block;font-size:clamp(18px,3vw,27px);color:#07695f;line-height:1.7}.cards b{font-size:13px}small,section p,summary{color:#486479;font-size:13px}section p{margin-top:9px}table{border-collapse:collapse;width:100%;font-size:14px;text-align:right}th{color:#536c80;font-size:12px}th,td{padding:9px 6px;border-bottom:1px solid #e8eef2}td:first-child,th:first-child{text-align:left;padding-left:0}td:last-child{font-weight:700;color:#00695c}tr:last-child td{border:none}td:not(:first-child){white-space:nowrap}tr:hover{background:#eff9f8}.scroll{overflow:auto;max-height:64vh;margin-top:9px}thead{position:sticky;top:0;background:white}.note{background:#fff5dd;border-color:#efdfb5}.note p{color:#65480a}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.bar{display:grid;grid-template-columns:minmax(96px,1fr) 2fr 45px;gap:11px;align-items:center;margin-top:10px;font-size:14px}.bar i{border-radius:5px;height:9px;background:#e3edef}.bar em{display:block;height:100%;border-radius:5px;background:#21817c}.bar b{text-align:right}summary{cursor:pointer}details[open] summary{margin-bottom:9px}.compare small{margin-right:8px;color:#647789;font-size:12px}
+@media(max-width:740px){main,header>div,nav{padding:12px}nav{padding-bottom:0}button{padding:8px 11px;font-size:13px}section,.cards>div{padding:14px}.cards,.grid{gap:8px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:minmax(0,1fr)}td,th{padding:8px 3px;font-size:12px}header svg{width:49px;height:49px}h2{font-size:18px}h1{line-height:1.2;margin:4px 0}header p{font-size:12px}}
+</style><header><div>__MARK__<div><b>KISMET · 6.2 → 6.3</b><h1>Ustalık ve İstanbul</h1><p>333 karakter · 37 oyun planı · 9 köken · 6 yaştan ömür sonuna</p></div></div></header>
+<nav></nav><main></main>
+<script>
+const data=__DATA__
+const {sets:S,family:F,people:P,travel:T,reward:R,legend:L,contrast:D,control:C}=data
+const $=q=>document.querySelector(q)
+const n=(x,d=2)=>x==null?'—':typeof x==='number'?x.toLocaleString('tr-TR',{maximumFractionDigits:d}):x
+const mil=x=>n(x/1e6)+' mn ₺'
+const time=x=>Math.floor(Math.round(x)/60)+' sa '+Math.round(x)%60+' dk'
+const panel=(title,body,desc='',c='')=>'<section class="'+c+'"><h2>'+title+'</h2>'+body+(desc?'<p>'+desc+'</p>':'')+'</section>'
+const grid=(...items)=>'<div class="grid">'+items.join('')+'</div>'
+const table=(heads,lines)=>'<div class="scroll"><table><thead><tr>'+heads.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+lines.map(line=>'<tr>'+line.map(v=>'<td>'+n(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+const cmp=(a,b,fields,heads=['6.2','6.3'])=>table(['Gösterge',...heads],Object.entries(fields).map(([k,t])=>[t,a[k],b[k]]))
+const card=(label,v,old)=>'<div><b>'+label+'</b><strong>'+v+'</strong><small>6.2 · '+old+'</small></div>'
+const cards=(...list)=>'<div class="cards">'+list.join('')+'</div>'
+const mean=(a,f)=>a.reduce((t,r)=>t+f(r),0)/a.length
+function three(a,b,c,fields,heads=['6.2','6.3','Keşif']){
+ return table(['Gösterge',...heads],Object.entries(fields).map(([k,label])=>[label,...[a,b,c].map(row=>row[k])]))
+}
+function overview(){
+ const a=S.free62,b=S.free63,c=S.seek63
+ return cards(card('Efsane olan',b.legend.n+' / '+b.players,a.legend.n+' / '+a.players),card('Efsane yaşı',b.legend.medianAge+' yaş',a.legend.medianAge+' yaş'),card('Oyun süresi',time(b.minutes),time(a.minutes)),card('Ort. varlık',mil(b.meanWealth),mil(a.meanWealth)))+
+ panel('Aynı 333 karakter',three(a,b,c,{meanLife:'Ortalama ömür',minutes:'Süre · dk',schoolMinutes:'Okul · dk',meanTrips:'Yolculuk',top:'Son kariyer kademesi',degree:'Üniversite mezunu',villa:'Villa sahibi',resets:'Borç yapılandıran',failed:'İflas yaşayan',healthDeath:'Sağlık kaybıyla ölüm',goals:'Hayaline ulaşan'}),
+ 'İlk iki sütunda aynı karar kuralları kullanıldı. Keşif sütununda 6.3 oyuncuları, işleri bittikten sonra yeni bir damga için en fazla bir semt etkinliği daha denedi.')+
+ grid(panel('Ömür sonundaki varlık',table(['Yaşam','Ortalama','Medyan'],[a,b,c].map((v,j)=>[['6.2','6.3','6.3 keşif'][j],mil(v.meanWealth),mil(v.medianWealth)])),
+ 'Standart senaryoda 6.2’ye göre '+D.free63.wealth.up+' karakterin varlığı arttı, '+D.free63.wealth.down+' karakterinki azaldı. '+D.free63.wealth.same+' karakterde aynı kaldı.'),
+ panel('Aile planları',three(F.free62,F.free63,F.seek63,{n:'Karakter',married:'Evlilik',children:'Çocuklu',terminations:'Ayrılık',quarterCentury:'25 yıl evli kalan'}),'Dört oyun planındaki aynı dokuz başlangıç karşılaştırıldı.'))+
+ panel('14 koşum ve kampüs deneyi · '+n(data.count)+' yaşam',table(['Plan','Kişi','Efsane','Süre · dk','Net varlık'],['free','paid','fixed','noClaims','effort','neglect','rentRetry','cheat','deny','housing','roomIdle','travel','seek','plain'].map((mode,i)=>{
+ const s=S[mode+'63']
+ return [['Standart','Koç ve Yatırımcı','Sabit beceri modeli','Ödül almadan','İlişkiye emek','İletişimsiz evlilik','Tekrar kirala','İtiraf','İnkâr','Ev arkadaşıyla iş bölümü','Oda arkadaşıyla iletişimsiz','Sürekli gezi','Damga hedefi','Keşif ödülleri kapalı'][i],s.n,s.legend.n,s.minutes,mil(s.meanWealth)]})),
+ 'Tablo 6.3 sürümündeki 1.989 yaşamı gösterir. Keşif sekmesindeki ek kampüs deneyinde aynı dokuz öğrenci bir kez daha oynatıldı.')+
+ panel('Nasıl ölçüldü?','<details><summary>Kararlar, süre ve sınırlamalar</summary>Başlangıç tohumları, okul tercihleri, sorulara verilen yanıtlar ve yetişkinlik planları eşleştirildi. Değişen kararlar sonraki olayları farklılaştırabilir. Mini oyunlarda puanlar önceki beceri modeliyle simüle edildi. Gerçek oyuncuların tepkileri ölçülmedi. Süre tahmininde tur geçişi 5 sn, olay 14 sn, işlem 7 sn ve yol 5 sn olarak alındı. Okulda sorular, mini oyunlarda dokunuşlar ve oyun süreleri ayrıca hesaba katıldı.</details>')
+}
+function legendPage(){
+ const a=L.free62,b=L.free63
+ const played=data.actualGames.filter(x=>x.current[0]||x.old[0])
+ return panel('Aynı oyunda yeni Efsane şartı',cmp(a,b,{players:'Mini oyun oynayan',eligible:'75 başarıya ulaşan',legend:'Efsane olan',waiting:'75 başarıya rağmen Usta kalan',below75:'75’e ulaşamayan'}),
+ '75 başarıya ek olarak son 12 Usta turunda oyuna özel yıldız hedefini tutturmak gerekiyor. Rütbe kazanılınca kalıcı. Eski Efsane kayıtları korunuyor.')+
+ panel('Kimler ulaşabildi?',table(['Mini oyun','Oynayan','6.2','6.3','Ortanca yaş'],played.map(x=>[x.title,x.current[0],x.old[1],x.current[1],b.byGame[x.n].medianAge])),
+ 'Sadece standart 333 yaşamda oynanan oyunlar gösteriliyor. Aynı karakter birkaç oyun oynayabilir. Ortanca yaş o oyunda Efsane olanların 6.3 sonucudur.')+
+ panel('Her oyun için yıldız hedefi',table(['Oyun','Yıldız için en az','Son 12 turda'],data.actualGames.map(x=>[x.title,x.qualityScore+' puan',x.qualityNeeded+' yıldız'])),
+ 'Yıldızların arka arkaya gelmesi gerekmiyor. Usta olduktan sonra tamamladığın son 12 tur sayılıyor.')+
+ panel('Planlara göre Efsane sayısı',table(['Plan','6.2','6.3','Keşif'],Object.entries(data.names).filter(([key])=>P.some(r=>r.tag===key&&r.b.games)).map(([key,name])=>[name,...['a','b','c'].map(k=>P.filter(r=>r.tag===key&&r[k].legend!=null).length)])),'Oyun oynanan her plan dokuz başlangıçla denendi.')
+}
+function mapPage(){
+ const a=R.free62,b=R.free63,c=R.seek63,p=C.plain,q=C.seek
+ return panel('Kaç farklı semte gitmek gerekiyor?',three(a,b,c,{meanVisited:'Ziyaret edilen semt',meanActive:'Etkinlik yapılan semt',meanUnique:'Özel etkinliği biten semt',completed:'18 semti tamamlayan kişi'}),
+ 'Standart planlarda rutin işlemler için seyahat var. Bu planlar serbest zamanda semte özel etkinlik seçmiyor. Keşif planında yol ve etkinlik giderini ödeyebilen, sonunda en az 15 enerjisi kalacak karakterler yeni bir damga arıyor. Bu deney gerçek oyuncu tercihlerini ölçmüyor.')+
+ panel('İstanbul defterini dolduranlar',table(['Damga','Kişi','Ortanca yaş','Ödül'],[3,6,12,18].map((k,j)=>[k,c.milestones[k].stamped,c.milestones[k].medianAge,['3 bilet, 25 DP','Yolda −1 enerji','Bilete %25 indirim','Yolda −2 enerji, 100 DP'][j]])),
+ 'İlk tamamlamada her semt 5 DP daha veriyor. Her karakter ortalama '+n(c.meanXP)+' DP kazandı, '+n(c.meanSaved)+' ₺ bilet ve '+n(c.meanEnergySaved)+' yol enerjisi tasarrufu yaptı.')+
+ panel('Kampüse dönüş',three(...data.campus,{n:'Aynı öğrenciler',denied:'Yol parası yetmeyen',graduates:'Mezun olan',completed:'18 damgayı alan'},['Olağan','Keşif','Dönüşlü']),
+ 'Önce üniversite planındaki dokuz öğrenci karşılaştırıldı. Son deneyde öğrenciler kampüse dönüş için 125 ₺ ve 11 enerji ayırıp gezinin ardından kampüse döndü. Bu seçim otomatik uygulanmıyor.','note')+
+ panel('Ödüller tek başına neyi değiştiriyor?',cmp(p,q,{n:'Karakter',meanTrips:'Yolculuk',minutes:'Süre · dk',meanLife:'Ortalama ömür',top:'Son kademe',resets:'Borç yapılandıran',meanWealth:'Ort. net varlık · ₺'},['Kapalı','Açık'])+
+ cmp(p.travel,q.travel,{meanCost:'Ömür boyu bilet · ₺',meanEnergy:'Yolda harcanan enerji'},['Kapalı','Açık']),
+ 'Aynı 36 aile karakteri iki grupta da 18 farklı etkinliği hedefledi. '+D.seekVsPlain.sameRoute+' çiftte aynı semtler aynı mevsimlerde tamamlandı. Bu alt grupta ortanca tasarruf '+n(-D.seekVsPlain.sameRouteFare.median)+' ₺ ve '+n(-D.seekVsPlain.sameRouteEnergy.median)+' enerji oldu. Kapalı grupta etkinliğin olağan getirileri ve eski başarımlar korundu. Bilet hesabına avanslar dahil.')+
+ panel('18 damgadan sonra da gezenler',cmp(S.travel62,S.travel63,{n:'Karakter',meanTrips:'Yolculuk',minutes:'Süre · dk',meanLife:'Ömür',top:'Son kademe',meanWealth:'Ort. varlık · ₺'})+
+ cmp(T.travel62,T.travel63,{meanCost:'Bilet · ₺',meanEnergy:'Yol enerjisi'}),
+ 'Bu ayrı deneyde 36 karakter mevsim başına bir ücretsiz etkinliğe gitmeyi ömür boyu sürdürdü. İki ücretli semti özellikle seçmediler. En çok 16 damga toplanabilir.')+
+ panel('Semtlere göre damgalar',table(['Semt','333 karakter','Sürekli gezi · 36'],data.areas.map((name,i)=>[name,c.stops[i]||0,R.travel63.stops[i]||0])))
+}
+function traits(){
+ const bars=(labels,k)=>labels.map((label,i)=>'<div class="bar"><span>'+label+'</span><i><em style="width:'+S.free63[k][i]+'%"></em></i><b>'+S.free63[k][i]+'</b></div>').join('')
+ return panel('Okul ve karakter',cmp(S.free62,S.free63,{schoolMinutes:'Okul süresi · dk',degree:'Üniversite mezunu'}),'Aynı 333 çocukta güçlü yönü değişen '+data.paired.free63.strongChanges+', zayıf yönü değişen '+data.paired.free63.weakChanges+' kişi. Çubuklardaki sayılar 6.3’deki kişi sayısını gösterir.')+
+ grid(panel('Güçlü yön',bars(data.positive,'strong')),panel('Zorlandığı yön',bars(data.negative,'weak')))+
+ panel('Alan seçimi',table(['Alan','Kişi','Ort. okul · dk','Ort. son yaş'],['Fen','Sosyal','Meslek'].map(k=>{const rows=P.filter(r=>r.common[4]===k);return [k,rows.length,mean(rows,r=>r.b.school),mean(rows,r=>r.b.life)]})))
+}
+function profiles(){
+ return panel('333 karakteri karşılaştır','<div class="chips"><select aria-label="Plan" id="plan"><option value="">Tüm planlar</option>'+Object.entries(data.names).map(([key,v])=>'<option value="'+key+'">'+v+'</option>').join('')+'</select><select aria-label="Gösterge" id="field">'+Object.entries({minutes:'Oyun süresi · dk',life:'Son yaş',wealth:'Net varlık · ₺',rides:'Yolculuk',areas:'Ziyaret edilen semt',active:'Etkinlik yapılan semt',stamps:'Damga',discount:'Bilet tasarrufu · ₺',saved:'Enerji tasarrufu',bonus:'Keşif DP',games:'Mini oyun turu',legend:'Efsane yaşı',married:'Evlilik yaşı',child:'Çocuk yaşı'}).map(([key,v])=>'<option value="'+key+'">'+v+'</option>').join('')+'</select></div><div id="pairs"></div>','Son sütun, aynı karakterin 6.3’te keşfi de hedeflediği yaşamı gösterir. Çizgi, o hedefe ulaşılamadığı anlamına gelir.')
+}
+function draw(){
+ const k=$('#field').value,plan=$('#plan').value
+ const rows=P.filter(r=>!plan||r.tag===plan)
+ $('#pairs').innerHTML=table(['Plan · Köken','6.2','6.3','Keşif'],rows.map(r=>[r.common[1]+' · '+r.common[2],r.a[k],r.b[k],r.c[k]]))
+}
+const views={'Özet':overview,'Efsane':legendPage,'Keşif':mapPage,'Kişilik':traits,'Karakterler':profiles}
+for(const [name,view] of Object.entries(views)){
+ const btn=document.createElement('button')
+ btn.textContent=name
+ btn.onclick=()=>{for(const el of document.querySelectorAll('button'))el.setAttribute('aria-pressed',el===btn);$('main').innerHTML=view();if(view===profiles){draw();$('#field').onchange=$('#plan').onchange=draw}}
+ $('nav').append(btn)
+}
+$('button').click()
+</script></html>

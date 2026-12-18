@@ -19,7 +19,7 @@ function bio54(){
 }
 function startAge54(){
  tabPart=0
- modal('','<div class="between"><h2 id="title">Ne zaman başlayalım?</h2>'+iconBtn('x','Kayıtlarım',backFromWizard,'plain')+'</div>'+
+ modal('','<div class="between"><h2 id="title">Başlangıç yaşı</h2>'+iconBtn('x','Kayıtlarım',backFromWizard,'plain')+'</div>'+
  [6,18].map((age,n)=>btn(avatar(look(),age,74)+'<span>'+age+' yaş<small>'+(n?'Hızlı başlangıç':'Okul yılları')+'</small></span>'+i('chevron-right',21),()=>{
    draft.fromSix=!n
    if(n){delete draft.growing54;wizard(0);return}
@@ -39,7 +39,7 @@ function childSetup54(){
  modal('','<div class="between"><h2 id="title">6 yaş</h2>'+iconBtn('x','Vazgeç',backFromWizard,'plain')+'</div>'+
  '<div class="row">'+btn(avatar(d.appearance,6,74),()=>portraitEditor54(d,6,childSetup54),'photo54',false,'Görünüşünü değiştir')+
  '<label class="nameBox fill">Adın ve soyadın<input autocomplete="off" maxlength="24" id="name" value="'+esc(d.name)+'" placeholder="İsim gir"></label></div>'+
- '<h3>Çocukluğun nerede başlıyor?</h3><div class="originGrid">'+origins54.map(([label],j)=>btn(i(bg[j].icon,26)+'<span>'+label+'</span><small>'+town(hometownByStory[j])+'</small>',()=>{
+ '<h3>Çocukluğun</h3><div class="originGrid">'+origins54.map(([label],j)=>btn(i(bg[j].icon,26)+'<span>'+label+'</span><small>'+town(hometownByStory[j])+'</small>',()=>{
  const scroll=pop.scrollTop;d.bg=j;childSetup54();pop.scrollTop=scroll
  },'originTile home54'+(d.bg===j?' selected54':''))).join('')+'</div><div class="row">'+
  iconBtn('arrow-left','Başlangıç yaşı',startAge54)+btn('Okula başla'+i('arrow-right',18),()=>{
@@ -75,7 +75,7 @@ function graduation54(){
  btn('İstanbul’a geç'+i('arrow-right',18),finish,'btn wide'),null,'grad54')
 }
 function welcome54(){
- modal('Yeni bir dönem','<div class="welcome54"><b>18 yaşındasın.</b><small>'+ (g.study?'Üniversiteye kayıtlısın.':'Okumak da çalışmak da sana bağlı.')+'</small></div>'+
- [['city','Haritada bir yere dokun.'],['work','Mor Site’den iş ara.'],['chevrons-right','Ortadaki tuşla mevsimi geç.']].map(([k,t])=>'<div class="row guide54">'+i(k,23)+t+'</div>').join('')+
+ modal('Yeni bir dönem','<div class="welcome54"><b>İstanbul · 18 yaş</b>'+(g.study?'<small>Üniversiteye kayıtlısın.</small>':'')+'</div>'+
+ [['city','Haritadan etkinlik seç'],['work','Mor Site’de iş ara'],['chevrons-right','Orta tuşla mevsimi geç']].map(([k,t])=>'<div class="row guide54">'+i(k,23)+t+'</div>').join('')+
  btn('Başlayalım',()=>{delete g.guide54;save();reply()},'btn wide'),null,'intro54')
 }

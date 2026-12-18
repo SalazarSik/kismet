@@ -1,0 +1,47 @@
+body #popup.playing.pitch64[open]{background:#111d3f;overflow:hidden}
+#popup.pitch64 #pane{height:100%}
+#popup.pitch64 #pane>.head{color:#fff;background:#111d3f;border:0;padding:6px 14px 3px}
+#popup.pitch64 #pane>.head .plain{background:#ffffff18;color:#fff}
+#popup.pitch64 #pane>.head h2{font-size:18px;color:#fff}
+#popup.pitch64 #pane>.stack{padding:0;position:relative;overflow:hidden;background:#111d3f;isolation:isolate}
+#popup.pitch64 #pitchField64{width:100%;height:100%;display:block;position:absolute;inset:0;touch-action:none}
+#popup.pitch64 #pitchGoal64{position:absolute;border:0;padding:0;outline-offset:6px;cursor:grab;background:none;box-shadow:none;transform:none;touch-action:none;opacity:1;min-height:0;border-radius:0}
+#popup.pitch64 #pitchGoal64[data-drag]{cursor:grabbing}
+#popup.pitch64 #pitchGoal64:focus-visible{outline:3px solid #ffda70}
+.pitchHud64{position:absolute;inset:8px 13px auto 13px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.pitchHud64>div,.pitchHud64>button{display:flex;align-items:center;gap:7px;background:#101c3ecf;color:white;border:1px solid #c4deff49;box-shadow:0 2px 5px #10224b40;border-radius:15px;font-weight:950;font-size:14px}
+.pitchHud64>div{padding:9px 12px}
+.pitchHud64>div>span{color:#87f7cd;padding-left:10px;border-left:1px solid #c4deff58}
+.pitchHud64>button{justify-content:center;pointer-events:auto;width:44px;height:44px;padding:0}
+.pitchHud64 i{width:11px;height:11px;background:#fff2;border:1px solid #ebf4ff82;border-radius:50%}
+.pitchHud64 i.turn{border:2px solid #fff}
+.pitchHud64 i.goal{background:#46e5a6;border-color:#cefce1}
+.pitchHud64 i:is(.save,.short,.post,.high,.wide){background:#ff7378;border-color:#ffdfdf}
+#pitchHint64{position:absolute;top:66%;left:50%;transform:translate(-50%,-50%);border-radius:14px;background:#102448db;color:#fff;border:1px solid #dbebff35;box-shadow:0 3px 12px #0c344e4d;white-space:nowrap;font-weight:900;padding:8px 14px;font-size:clamp(13px,3.75vw,16px);pointer-events:none}
+#pitchHint64:is([data-state=kick],[data-state=drag]){visibility:hidden}
+#pitchHint64:not([data-state=aim]){font-size:21px;border:2px solid #ffffff9e;padding-inline:25px}
+#pitchHint64[data-state=goal]{background:#0d5150;color:#bbffee}
+#pitchHint64:is([data-state=save],[data-state=post],[data-state=short],[data-state=wide],[data-state=high]){background:#713348;color:#fff0eb}
+#pitchPower64{position:absolute;pointer-events:none;left:50%;bottom:3%;transform:translateX(-50%);width:min(82%,304px);display:flex;align-items:center;gap:12px;padding:9px 15px;background:#101e40ee;color:#fff;font-size:14px;font-variant-numeric:tabular-nums;border-radius:18px;border:1px solid #fff3;box-shadow:0 3px 9px #0d2d4c44}
+#pitchPower64>div{position:relative;height:11px;flex:1;background:linear-gradient(to right,#fdb765 42%,#5cf1b7 42% 84%,#ff696d 84%);border-radius:12px;box-shadow:inset 0 -2px 0 #0002}
+#pitchPower64>div:after{content:'';position:absolute;inset:0 0 0 var(--shot);background:#111b462f;border-radius:inherit}
+#pitchPower64 i{position:absolute;left:var(--shot);top:50%;transform:translate(-50%,-50%);height:21px;width:8px;background:#fff;border:1.5px solid #112044;border-radius:8px;box-shadow:0 0 0 1px white;z-index:1}
+#pitchPower64 b,#pitchPower64 strong{font-weight:950;font-size:inherit}
+#pitchPower64 strong{width:45px;text-align:right}
+#pitchShade64{position:absolute;inset:0;background:#061631b8;color:white;display:grid;place-content:center;justify-items:center;gap:18px;font-size:20px;font-weight:950}
+#pitchShade64[hidden]{display:none}
+#pitchShade64 button{color:#102448;background:#adffdc;padding:13px 26px;border-radius:14px;font-weight:950}
+@media(max-height:480px){
+ #popup.pitch64 #pane>.head{padding-block:0}
+ .pitchHud64{top:1px;inset-inline:8px}
+ .pitchHud64>div{padding:6px 10px}
+ #pitchPower64{bottom:2%;padding:6px 11px;font-size:12px}
+ #pitchHint64{top:64%;font-size:13px;padding:4px 12px}
+}
+@media(max-height:480px) and (min-aspect-ratio:5/4){
+ #pitchPower64{left:auto;right:2%;width:min(30%,216px);bottom:13%;transform:none;gap:7px}
+ #pitchPower64 strong{width:35px}
+ #pitchPower64 b{display:none}
+ #pitchHint64{top:80%;left:4%;transform:translateY(-50%);white-space:normal;text-align:center;max-width:30%}
+ #pitchHint64:not([data-state=aim]){padding:6px 9px;font-size:16px}
+}

@@ -1,0 +1,33 @@
+/* Each balloon points at a fixed pixel on the illustration, independent of the list. */
+body #map #labels{container-type:size}
+body #map #labels button.marker,body #map #labels button.marker:not(:disabled):hover{
+ --tip:8px;--offset:calc(-100% - var(--tip));left:var(--x);top:var(--y);
+ transform:translate(-50%,var(--offset));flex-direction:column;min-width:clamp(56px,16cqw,78px);
+ font-size:clamp(11px,3.25cqw,15px);font-weight:850;min-height:44px;border:0;padding:5px 7px;gap:3px;
+ background:white;color:#142b46;box-shadow:0 2px 4px #13294d33,0 5px 12px #13294d45;
+ border-radius:13px;line-height:1.1
+}
+body #map #labels button.marker.below64,body #map #labels button.marker.below64:hover{--offset:var(--tip)}
+body #map #labels button.marker:before{
+ content:"";display:block;position:absolute;pointer-events:none;top:100%;left:50%;
+ border:var(--tip) solid transparent;border-top-color:white;border-bottom:0;
+ transform:translate(-50%,-.5px);filter:drop-shadow(0 2px 1px #15223555)
+}
+body #map #labels button.marker.below64:before{top:auto;bottom:100%;transform:translate(-50%,.5px) rotate(180deg)}
+body #map #labels button.marker:not(:disabled):active{background:#dff4ff}
+body #map #labels .pinIcons .caticon{width:21px;height:18px;border-radius:6px}
+body #map #labels .stampPin63{height:19px;width:19px;top:-9px;right:-7px}
+@container (max-height:500px) {
+ body #map #labels button.marker,body #map #labels button.marker:not(:disabled):hover{--tip:6px;font-size:11px;padding:4px;gap:2px;min-width:52px;min-height:39px;border-radius:11px}
+ body #map #labels .stampPin63{height:17px;width:17px;top:-8px;right:-6px}
+}
+@container (max-height:350px) {
+ body #map #labels button.marker,body #map #labels button.marker:not(:disabled):hover{--tip:5px;flex-direction:row-reverse;min-height:29px;gap:4px;padding:4px 7px}
+ body #map #labels .pinIcons .caticon:nth-child(2){display:none}
+}
+@container (max-height:205px) {
+ body #map #labels button.marker,body #map #labels button.marker:not(:disabled):hover{--tip:4px;font-size:10px;padding:2px 4px;gap:3px;min-height:23px;min-width:45px}
+ body #map #labels .pinIcons .caticon{height:14px;width:14px}
+ body #map #labels .stampPin63{top:-2px;right:-4px;width:14px;height:14px}
+}
+.districtArt>.theatre64{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}

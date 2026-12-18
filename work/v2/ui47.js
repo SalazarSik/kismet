@@ -7,7 +7,7 @@ function metric(icon,name,value){
 }
 function stepOfSeason(){
  const next=calendarSeason59(g,g.turn+1),year=calendarYear59(g,g.turn+1)
- return '<div class="seasonNext">'+i(seasonIcons[next],40)+'<div class="fill"><small>'+date()+'　→　1 tur · 3 ay</small><strong>'+seasons[next]+' '+year+'</strong></div>'+infoButton('Mevsim geçişi','<p>Etkinliklerin yenilenir. Yeni mevsimde bir karar verirsin.</p><p>Üç aylık bütçe tahminine çekiliş ve borç yapılandırması dahil değil.</p>')+'</div>'+
+ return '<div class="seasonNext">'+i(seasonIcons[next],40)+'<div class="fill"><small>'+date()+' →</small><strong>'+seasons[next]+' '+year+'</strong></div>'+infoButton('Mevsim geçişi','<p>Etkinliklerin yenilenir. Yeni mevsimde bir karar verirsin.</p><p>Üç aylık bütçe tahminine çekiliş ve borç yapılandırması dahil değil.</p>')+'</div>'+
  '<div class="metrics">'+metric('energy','Enerji'+(powerLeft59()?' · +25 × '+powerLeft59():''),g.energy+' → '+clamp(g.energy+recovery()))+metric('heart','Sağlık',g.heart+' → '+clamp(g.heart-healthLoss()))+'</div>'
 }
 function traitPicker(d,key,options){

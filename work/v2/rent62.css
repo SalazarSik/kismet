@@ -1,0 +1,15 @@
+.rentTerms62,.rentHome62,.rentSpeaker62,.rentWarn62{border-radius:16px;padding:12px 14px;background:#ecf4f8;color:#173e55;font-weight:750}
+.rentTerms62{display:grid;gap:5px;font-size:14px}
+.rentTerms62 .between,.rentSheet62 .between{gap:8px}
+.rentSheet62 .between>b,.rentTerms62 .between>b{text-align:right}
+.rentHome62,.rentSpeaker62,.rentWarn62{display:flex;gap:10px;align-items:center}
+.rentHome62{background:linear-gradient(127deg,#ffe3ab,#fff2cd);color:#563814}
+.rentHome62>svg{width:27%;height:auto;flex:none}
+.rentHome62 .fill small,.rentHome62 .fill b{display:block}
+.rentHome62 .fill small{color:#7c531f}
+.rentHome62 .infoDot{color:#503715;background:#fffc}
+.rentSpeaker62{background:#f5edfd;color:#563982}
+.rentSpeaker62 p{margin:4px 0 0;line-height:1.35}
+.rentWarn62{background:#ffebd5;color:#87381a;width:100%;text-align:left;font-weight:850}
+#popup .rentSheet62,.rentSheet62 .between{font-size:15px}
+@media(max-width:360px){.rentHome62,.rentSpeaker62,.rentTerms62{padding:10px}.rentHome62{gap:7px}.rentSheet62 .between{font-size:14px}}

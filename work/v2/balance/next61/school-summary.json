@@ -1,0 +1,717 @@
+{
+  "snapshots": {
+    "old": "d3d2876bd42d343b39ab680987bf5074f6608629eceeff6aa32bbe6514153a7b",
+    "current": "43b3d2e1c5aaa35bc40c3cc101ab4281dd9a9905fb566bb7b1227634b48b2c54",
+    "phase": "d5d0f9569708593d400c056a83e93e0687e5565340dbac0840ea1f8572aac4ee",
+    "priorSchoolFieldsMatched": 333
+  },
+  "old": {
+    "n": 333,
+    "gifts": [
+      {
+        "name": "Girişken",
+        "index": 0,
+        "n": 64,
+        "pct": 19.2192
+      },
+      {
+        "name": "Meraklı",
+        "index": 1,
+        "n": 64,
+        "pct": 19.2192
+      },
+      {
+        "name": "Sportif",
+        "index": 2,
+        "n": 72,
+        "pct": 21.6216
+      },
+      {
+        "name": "Yaratıcı",
+        "index": 3,
+        "n": 70,
+        "pct": 21.021
+      },
+      {
+        "name": "Disiplinli",
+        "index": 4,
+        "n": 63,
+        "pct": 18.9189
+      }
+    ],
+    "flaws": [
+      {
+        "name": "İçe kapanık",
+        "index": 0,
+        "n": 49,
+        "pct": 14.7147
+      },
+      {
+        "name": "Savurgan",
+        "index": 1,
+        "n": 72,
+        "pct": 21.6216
+      },
+      {
+        "name": "Mükemmeliyetçi",
+        "index": 2,
+        "n": 65,
+        "pct": 19.5195
+      },
+      {
+        "name": "Gece kuşu",
+        "index": 3,
+        "n": 69,
+        "pct": 20.7207
+      },
+      {
+        "name": "Sabırsız",
+        "index": 4,
+        "n": 78,
+        "pct": 23.4234
+      }
+    ],
+    "academic": {
+      "questions": 64,
+      "hits": 49.7838,
+      "grade": 83.4024,
+      "grade100": 0,
+      "entrance": 359.7477,
+      "entranceHits": 5.1141,
+      "preparation": 71.7808,
+      "prep80": 189,
+      "full": 52,
+      "half": 143,
+      "any": 195,
+      "none": 138,
+      "avgGrant": 3152.4024
+    },
+    "start": {
+      "knowledge": 46.9159,
+      "money": 18323.6186,
+      "mood": 89.8258,
+      "moodCap": 304,
+      "heart": 96,
+      "joy": 23.5105,
+      "friend1": 67.1051,
+      "friend2": 57.2733
+    },
+    "minutes": [
+      {
+        "pace": "fast",
+        "primary": 2.9452,
+        "middle": 3.9904,
+        "high": 4.5059,
+        "school": 11.4414
+      },
+      {
+        "pace": "regular",
+        "primary": 5.6494,
+        "middle": 7.5937,
+        "high": 8.5702,
+        "school": 21.8133
+      },
+      {
+        "pace": "slow",
+        "primary": 9.4076,
+        "middle": 13.0718,
+        "high": 14.7363,
+        "school": 37.2157
+      }
+    ]
+  },
+  "fresh": {
+    "n": 333,
+    "gifts": [
+      {
+        "name": "Girişken",
+        "index": 0,
+        "n": 64,
+        "pct": 19.2192
+      },
+      {
+        "name": "Meraklı",
+        "index": 1,
+        "n": 64,
+        "pct": 19.2192
+      },
+      {
+        "name": "Sportif",
+        "index": 2,
+        "n": 72,
+        "pct": 21.6216
+      },
+      {
+        "name": "Yaratıcı",
+        "index": 3,
+        "n": 70,
+        "pct": 21.021
+      },
+      {
+        "name": "Disiplinli",
+        "index": 4,
+        "n": 63,
+        "pct": 18.9189
+      }
+    ],
+    "flaws": [
+      {
+        "name": "İçe kapanık",
+        "index": 0,
+        "n": 49,
+        "pct": 14.7147
+      },
+      {
+        "name": "Savurgan",
+        "index": 1,
+        "n": 72,
+        "pct": 21.6216
+      },
+      {
+        "name": "Mükemmeliyetçi",
+        "index": 2,
+        "n": 65,
+        "pct": 19.5195
+      },
+      {
+        "name": "Gece kuşu",
+        "index": 3,
+        "n": 69,
+        "pct": 20.7207
+      },
+      {
+        "name": "Sabırsız",
+        "index": 4,
+        "n": 78,
+        "pct": 23.4234
+      }
+    ],
+    "academic": {
+      "questions": 64,
+      "hits": 49.7838,
+      "grade": 83.4024,
+      "grade100": 0,
+      "entrance": 353.0691,
+      "entranceHits": 5.1141,
+      "preparation": 65.1021,
+      "prep80": 103,
+      "full": 45,
+      "half": 132,
+      "any": 177,
+      "none": 156,
+      "avgGrant": 2833.3333
+    },
+    "start": {
+      "knowledge": 46.9159,
+      "money": 18259.8048,
+      "mood": 89.8258,
+      "moodCap": 304,
+      "heart": 96,
+      "joy": 23.5105,
+      "friend1": 67.1051,
+      "friend2": 57.2733
+    },
+    "minutes": [
+      {
+        "pace": "fast",
+        "primary": 2.9452,
+        "middle": 3.9904,
+        "high": 4.5059,
+        "school": 11.4414
+      },
+      {
+        "pace": "regular",
+        "primary": 5.6494,
+        "middle": 7.5937,
+        "high": 8.5702,
+        "school": 21.8133
+      },
+      {
+        "pace": "slow",
+        "primary": 9.4076,
+        "middle": 13.0718,
+        "high": 14.7363,
+        "school": 37.2157
+      }
+    ]
+  },
+  "paired": {
+    "gift": {
+      "mean": 0,
+      "up": 0,
+      "down": 0,
+      "same": 333
+    },
+    "flaw": {
+      "mean": 0,
+      "up": 0,
+      "down": 0,
+      "same": 333
+    },
+    "grade": {
+      "mean": 0,
+      "up": 0,
+      "down": 0,
+      "same": 333
+    },
+    "entrance": {
+      "mean": -6.6787,
+      "up": 0,
+      "down": 230,
+      "same": 103
+    },
+    "grant": {
+      "mean": -319.0691,
+      "up": 0,
+      "down": 25,
+      "same": 308
+    },
+    "grantTransition": [
+      [
+        138,
+        0,
+        0
+      ],
+      [
+        18,
+        125,
+        0
+      ],
+      [
+        0,
+        7,
+        45
+      ]
+    ],
+    "preparation": {
+      "mean": -6.6787,
+      "up": 0,
+      "down": 230,
+      "same": 103
+    },
+    "money": {
+      "mean": -63.8138,
+      "up": 0,
+      "down": 5,
+      "same": 328
+    },
+    "minutes": {
+      "mean": 0,
+      "up": 0,
+      "down": 0,
+      "same": 333
+    }
+  },
+  "byTrack": [
+    {
+      "label": "Fen",
+      "n": 115,
+      "gifts": [
+        {
+          "name": "Girişken",
+          "index": 0,
+          "n": 20,
+          "pct": 17.3913
+        },
+        {
+          "name": "Meraklı",
+          "index": 1,
+          "n": 33,
+          "pct": 28.6957
+        },
+        {
+          "name": "Sportif",
+          "index": 2,
+          "n": 24,
+          "pct": 20.8696
+        },
+        {
+          "name": "Yaratıcı",
+          "index": 3,
+          "n": 28,
+          "pct": 24.3478
+        },
+        {
+          "name": "Disiplinli",
+          "index": 4,
+          "n": 10,
+          "pct": 8.6957
+        }
+      ],
+      "flaws": [
+        {
+          "name": "İçe kapanık",
+          "index": 0,
+          "n": 20,
+          "pct": 17.3913
+        },
+        {
+          "name": "Savurgan",
+          "index": 1,
+          "n": 21,
+          "pct": 18.2609
+        },
+        {
+          "name": "Mükemmeliyetçi",
+          "index": 2,
+          "n": 19,
+          "pct": 16.5217
+        },
+        {
+          "name": "Gece kuşu",
+          "index": 3,
+          "n": 27,
+          "pct": 23.4783
+        },
+        {
+          "name": "Sabırsız",
+          "index": 4,
+          "n": 28,
+          "pct": 24.3478
+        }
+      ]
+    },
+    {
+      "label": "Sosyal",
+      "n": 111,
+      "gifts": [
+        {
+          "name": "Girişken",
+          "index": 0,
+          "n": 29,
+          "pct": 26.1261
+        },
+        {
+          "name": "Meraklı",
+          "index": 1,
+          "n": 20,
+          "pct": 18.018
+        },
+        {
+          "name": "Sportif",
+          "index": 2,
+          "n": 26,
+          "pct": 23.4234
+        },
+        {
+          "name": "Yaratıcı",
+          "index": 3,
+          "n": 16,
+          "pct": 14.4144
+        },
+        {
+          "name": "Disiplinli",
+          "index": 4,
+          "n": 20,
+          "pct": 18.018
+        }
+      ],
+      "flaws": [
+        {
+          "name": "İçe kapanık",
+          "index": 0,
+          "n": 13,
+          "pct": 11.7117
+        },
+        {
+          "name": "Savurgan",
+          "index": 1,
+          "n": 30,
+          "pct": 27.027
+        },
+        {
+          "name": "Mükemmeliyetçi",
+          "index": 2,
+          "n": 23,
+          "pct": 20.7207
+        },
+        {
+          "name": "Gece kuşu",
+          "index": 3,
+          "n": 14,
+          "pct": 12.6126
+        },
+        {
+          "name": "Sabırsız",
+          "index": 4,
+          "n": 31,
+          "pct": 27.9279
+        }
+      ]
+    },
+    {
+      "label": "Meslek",
+      "n": 107,
+      "gifts": [
+        {
+          "name": "Girişken",
+          "index": 0,
+          "n": 15,
+          "pct": 14.0187
+        },
+        {
+          "name": "Meraklı",
+          "index": 1,
+          "n": 11,
+          "pct": 10.2804
+        },
+        {
+          "name": "Sportif",
+          "index": 2,
+          "n": 22,
+          "pct": 20.5607
+        },
+        {
+          "name": "Yaratıcı",
+          "index": 3,
+          "n": 26,
+          "pct": 24.2991
+        },
+        {
+          "name": "Disiplinli",
+          "index": 4,
+          "n": 33,
+          "pct": 30.8411
+        }
+      ],
+      "flaws": [
+        {
+          "name": "İçe kapanık",
+          "index": 0,
+          "n": 16,
+          "pct": 14.9533
+        },
+        {
+          "name": "Savurgan",
+          "index": 1,
+          "n": 21,
+          "pct": 19.6262
+        },
+        {
+          "name": "Mükemmeliyetçi",
+          "index": 2,
+          "n": 23,
+          "pct": 21.4953
+        },
+        {
+          "name": "Gece kuşu",
+          "index": 3,
+          "n": 28,
+          "pct": 26.1682
+        },
+        {
+          "name": "Sabırsız",
+          "index": 4,
+          "n": 19,
+          "pct": 17.757
+        }
+      ]
+    }
+  ],
+  "byClub": [
+    {
+      "label": "Bilim",
+      "n": 95,
+      "gifts": [
+        {
+          "name": "Girişken",
+          "index": 0,
+          "n": 14,
+          "pct": 14.7368
+        },
+        {
+          "name": "Meraklı",
+          "index": 1,
+          "n": 43,
+          "pct": 45.2632
+        },
+        {
+          "name": "Sportif",
+          "index": 2,
+          "n": 9,
+          "pct": 9.4737
+        },
+        {
+          "name": "Yaratıcı",
+          "index": 3,
+          "n": 9,
+          "pct": 9.4737
+        },
+        {
+          "name": "Disiplinli",
+          "index": 4,
+          "n": 20,
+          "pct": 21.0526
+        }
+      ],
+      "flaws": [
+        {
+          "name": "İçe kapanık",
+          "index": 0,
+          "n": 13,
+          "pct": 13.6842
+        },
+        {
+          "name": "Savurgan",
+          "index": 1,
+          "n": 24,
+          "pct": 25.2632
+        },
+        {
+          "name": "Mükemmeliyetçi",
+          "index": 2,
+          "n": 18,
+          "pct": 18.9474
+        },
+        {
+          "name": "Gece kuşu",
+          "index": 3,
+          "n": 17,
+          "pct": 17.8947
+        },
+        {
+          "name": "Sabırsız",
+          "index": 4,
+          "n": 23,
+          "pct": 24.2105
+        }
+      ]
+    },
+    {
+      "label": "Tiyatro",
+      "n": 114,
+      "gifts": [
+        {
+          "name": "Girişken",
+          "index": 0,
+          "n": 20,
+          "pct": 17.5439
+        },
+        {
+          "name": "Meraklı",
+          "index": 1,
+          "n": 10,
+          "pct": 8.7719
+        },
+        {
+          "name": "Sportif",
+          "index": 2,
+          "n": 12,
+          "pct": 10.5263
+        },
+        {
+          "name": "Yaratıcı",
+          "index": 3,
+          "n": 53,
+          "pct": 46.4912
+        },
+        {
+          "name": "Disiplinli",
+          "index": 4,
+          "n": 19,
+          "pct": 16.6667
+        }
+      ],
+      "flaws": [
+        {
+          "name": "İçe kapanık",
+          "index": 0,
+          "n": 18,
+          "pct": 15.7895
+        },
+        {
+          "name": "Savurgan",
+          "index": 1,
+          "n": 19,
+          "pct": 16.6667
+        },
+        {
+          "name": "Mükemmeliyetçi",
+          "index": 2,
+          "n": 24,
+          "pct": 21.0526
+        },
+        {
+          "name": "Gece kuşu",
+          "index": 3,
+          "n": 30,
+          "pct": 26.3158
+        },
+        {
+          "name": "Sabırsız",
+          "index": 4,
+          "n": 23,
+          "pct": 20.1754
+        }
+      ]
+    },
+    {
+      "label": "Atletizm",
+      "n": 124,
+      "gifts": [
+        {
+          "name": "Girişken",
+          "index": 0,
+          "n": 30,
+          "pct": 24.1935
+        },
+        {
+          "name": "Meraklı",
+          "index": 1,
+          "n": 11,
+          "pct": 8.871
+        },
+        {
+          "name": "Sportif",
+          "index": 2,
+          "n": 51,
+          "pct": 41.129
+        },
+        {
+          "name": "Yaratıcı",
+          "index": 3,
+          "n": 8,
+          "pct": 6.4516
+        },
+        {
+          "name": "Disiplinli",
+          "index": 4,
+          "n": 24,
+          "pct": 19.3548
+        }
+      ],
+      "flaws": [
+        {
+          "name": "İçe kapanık",
+          "index": 0,
+          "n": 18,
+          "pct": 14.5161
+        },
+        {
+          "name": "Savurgan",
+          "index": 1,
+          "n": 29,
+          "pct": 23.3871
+        },
+        {
+          "name": "Mükemmeliyetçi",
+          "index": 2,
+          "n": 23,
+          "pct": 18.5484
+        },
+        {
+          "name": "Gece kuşu",
+          "index": 3,
+          "n": 22,
+          "pct": 17.7419
+        },
+        {
+          "name": "Sabırsız",
+          "index": 4,
+          "n": 32,
+          "pct": 25.8065
+        }
+      ]
+    }
+  ]
+}

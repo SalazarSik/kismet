@@ -1,0 +1,37 @@
+/* Navigation uses a single cue. Counts and progress stay in the destination. */
+.noticeDot66,.pending66::after{
+ display:inline-block;flex:none;vertical-align:middle;width:10px;height:10px;
+ border:0;border-radius:50%;background:#ec3e48;box-shadow:0 0 0 2px #fff,0 2px 4px #87304335;
+ margin-inline-start:7px;pointer-events:none
+}
+.pending66{position:relative}
+.pending66::after{content:"";position:absolute;top:4px;right:3px}
+#popup .updateLink66::after{top:calc(50% - 5px);right:42px}
+#popup .pick>.noticeDot66{margin-inline:3px}
+#popup .subTabs button:has(.noticeDot66),#popup .profileLinks .pick{position:relative}
+#popup .subTabs .noticeDot66{position:absolute;top:6px;right:7px;width:8px;height:8px}
+#popup.profilePage .profileLinks{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#popup.profilePage #pane .profileLinks .pick{
+ display:flex;flex-direction:column;justify-content:center;align-items:center;
+ text-align:center;gap:6px;min-width:0;min-height:79px;padding:9px 1px;
+ border-radius:17px;font-size:clamp(12px,3.6vw,15px);font-weight:900;
+ background:linear-gradient(150deg,#fffaf0,#ffefcb);border:1px solid #f5d993
+}
+#popup.profilePage #pane .profileLinks .pick:nth-child(2){background:linear-gradient(150deg,#faf6ff,#eee5ff);border-color:#dfd1fa}
+#popup.profilePage #pane .profileLinks .pick:nth-child(3){background:linear-gradient(150deg,#f5fbff,#deefff);border-color:#cee4f9}
+#popup.profilePage .profileLinks .pick>.fill{flex:none;line-height:1.22}
+#popup.profilePage .profileLinks .pick>svg:first-child{max-width:none;width:32px;height:32px}
+#popup.profilePage .profileLinks .pick>svg:last-child{display:none}
+#popup.profilePage .profileLinks .pick .noticeDot66{position:absolute;top:10px;right:9px;margin:0}
+#popup .personal66{display:flex;align-items:stretch;gap:8px}
+#popup .personal66:empty{display:none}
+#popup.profilePage #pane .personal66>.pick{flex:1;min-width:0;padding:10px;gap:7px;min-height:52px;font-size:14px;line-height:1.15}
+#popup .personal66:has(>:nth-child(2))>.pick>svg:last-child{display:none}
+#popup.profilePage #pane>.stack>.peek>summary{min-height:50px;padding-block:7px}
+#popup.profilePage #pane>.stack>.pick,#popup.settings66 #pane>.stack>.pick{min-height:52px;padding-block:10px}
+#popup.settings66 #pane>.stack{background:#f4f7fa;gap:8px}
+@media(max-width:360px){
+ #popup .subTabs .noticeDot66{top:4px;right:4px}
+ #popup.profilePage #pane .personal66>.pick{font-size:13px;padding-inline:8px}
+ #popup.profilePage #pane .personal66>.pick>svg:first-child{width:23px}
+}

@@ -1,10 +1,10 @@
 const drawName='Kısmet Çekilişi'
 function lotteryStand(){
  const bought=g.ticket>=0
- return option('ticket60',drawName,bought?'Biletin · '+digits(g.ticket)+' · '+date():'Bir mevsim · Bir bilet<span class="tags">'+impact({money:-350})+possibleIncome(50000)+'</span>',()=>lottery())
+ return option('ticket60',drawName,bought?i('circle-check',17):'<span class="tags">'+impact({money:-350})+possibleIncome(50000)+'</span>',()=>lottery())
 }
 function arcadeHall(){
- venue('Mahalle meydanı',{fun:lotteryStand,social:()=>goodWorks()+option('people','Bir arkadaşını ara','Rehberini aç',people)})
+ venue('Gişe',{fun:lotteryStand})
 }
 const backTables=[
  ['Hi-Lo',100,5000,5,250,1.6,'İlk kartı gördükten sonra sıradaki kartın daha yüksek mi düşük mü olacağını seç. Kartlar 1–9 arası. Beraberlikte masa kazanır. Doğru tahmin toplam 1,6 kat öder.',highLow],

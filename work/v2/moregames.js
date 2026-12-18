@@ -12,16 +12,18 @@ function gameLock(n){
  !flag('rehearsed')?'Sahnede '+names[2]+' ile prova yap.':'',
  !flag('album')?'Haydarpaşa Garı’nda albümü hazırla.':g.skill<42?'42 bilgiye ulaş.':'',
  ''][n]}
-const placesFor=['Kafe','Kampüs','İskele','Park','Meydan','Kafe','Sahne','Sahne','Çarşı']
+const placesFor=['Kafe','Kampüs','İskele','Park','Meydan','Kafe','Sahne','Stüdyo','Çarşı']
 const target=n=>[3,2,2,4,1,2,12,2,3,6][n]
 // Each activity pays on the full run, including tips, before rounding.
 const scoreLimit=[8,5,7,24,3,5,48,4,5],plateTip=180
 const unitPay=n=>[390,0,n===2?fishValue():0,0,950,470,50,620,380,0][n]
-const payFactor=n=>(g.strong===3?1.25:1)*(n===7&&flag("album")?1.25:1)*(100+practice60(n).bonus)/100
-const runPay=(n,s,tips=0)=>Math.floor((s*unitPay(n)+tips)*payFactor(n))
+// Keep all three percentages integral until the final payout. 7 × 390 × 1.4 must pay 3,822.
+const scalePay61=n=>(g.strong===3?125:100)*(n===7&&flag('album')?125:100)*(100+practice60(n).bonus)
+const payFactor=n=>scalePay61(n)/1000000
+const runPay=(n,s,tips=0)=>Math.floor((s*unitPay(n)+tips)*scalePay61(n)/1000000)
 const maxPay=n=>runPay(n,scoreLimit[n],n===5?scoreLimit[n]*plateTip:0)
 function finish(n,s,bonus=0){
-const xp60=s?practice60(n).xp:0
+const practice=practice60(n),xp60=s?practice.xp:0
 let rec=s>g.records[n],duty=jobs[g.job]?.game===n,done=s>=target(n)
 
 let e=[{mood:s>3?7:2},{skill:s*3,mood:s>=3?8:2},{mood:s+3},{heart:Math.round(s*1.4)+2,mood:s+2},{heart:s*2},{mood:s+2},{mood:Math.ceil(s/3)},{skill:s*2,mood:0},{skill:s},{heart:3+s,mood:2+s}][n]
@@ -31,13 +33,15 @@ if(!s&&strain55(2,6))e.mood=-strain55(2,6)
 if(duty&&done)onDuty(26,true)
 let lesson=n===1&&s>0&&credit();if(n===1&&g.study&&s>=4)e.skill+=3
 if(n!==9&&done&&!flag('won'+n)){mark('won'+n);g.stamps++;later('badge'+n,1)}
-const trained=noteGame60(n,s)
+const trained=noteGame60(n,s),legend=practice.level<4&&practice60(n).level===4
 g.records[n]=Math.max(s,g.records[n])
-tone(rec?980:640,.22)
-result(rec?'Yeni rekor!':'Etkinlik bitti',games[n]+' · '+s+' '+['sipariş hazırladın.','diziyi hatırladın.','balık yakaladın.','engeli aştın.','teslimat yaptın.','tabak hazırladın.','vuruş tutturdun.','renk eşleştirdin.','müşteriye doğru para üstü verdin.','basket attın.'][n]+(duty?(done?' İş görevin tamamlandı.':' İş hedefini kaçırdın. Normal vardiya yapabilirsin.'):'')+(lesson?' Bir ders kredisi kazandın.':'')+trained,e,8+xp60+Math.min(s*4,32)+(g.strong===4?3:0),0,closePage,'Haritaya dön',playCost(n))}
+tone(legend?1175:rec?980:640,legend?.35:.22)
+result(rec?'Yeni rekor!':'Etkinlik bitti',games[n]+' · '+s+' '+['sipariş hazırladın.','diziyi hatırladın.','balık yakaladın.','engeli aştın.','teslimat yaptın.','tabak hazırladın.','vuruş tutturdun.','renk eşleştirdin.','müşteriye doğru para üstü verdin.','basket attın.'][n]+(duty?(done?' İş görevin tamamlandı.':' İş hedefini kaçırdın. Normal vardiya yapabilirsin.'):'')+(lesson?' Bir ders kredisi kazandın.':'')+trained,e,8+xp60+Math.min(s*4,32)+(g.strong===4?3:0),0,closePage,'Haritaya dön',playCost(n))
+if(legend&&pop.open)pop.querySelector('#pane>.stack').insertAdjacentHTML('afterbegin',practicePanel60(n,true))
+}
 function route(){
 let round=0,score=0,remaining,pos,grid,visited
-modal(games[4],hud+'<div id="grid"></div><small>Komşu kareye dokun. Kırmızı eve ulaş.</small><div id="routeFeedback" class="panel"></div>',null,'playing')
+modal(gameTitle62(4),hud+'<div id="grid"></div><small>Komşu kareye dokun. Kırmızı eve ulaş.</small><div id="routeFeedback" class="panel"></div>',null,'playing')
 function start(){
 if(round===scoreLimit[4])return finish(4,score)
 let d
@@ -54,7 +58,7 @@ function run(now){let dt=Math.min(.055,(now-prev)/1000);prev=now;if(!document.hi
 stopGame=()=>{cancelAnimationFrame(frame);cleanup()};frame=requestAnimationFrame(run)}
 function kitchen(){
 let round=0,s=0,t=0,x=0,center=55,width=28,pause=.6,tips=0
-modal(games[5],hud+'<div class="stove">'+i('chef-hat',66)+'<h2 id="plate"></h2><div class="linebar"><div id="goalzone"></div><div id="needle"></div></div></div><b id="judge"></b>'+btn('Tabağı çıkar',()=>{if(pause>0)return
+modal(gameTitle62(5),hud+'<div class="stove">'+i('chef-hat',66)+'<h2 id="plate"></h2><div class="linebar"><div id="goalzone"></div><div id="needle"></div></div></div><b id="judge"></b>'+btn('Tabağı çıkar',()=>{if(pause>0)return
 let err=Math.abs(x-center),ok=err<=width/2;if(ok)s++;if(err<4)tips+=plateTip
 $('judge').textContent=err<4?'Kusursuz! +'+tl(plateTip*payFactor(5))+' bahşiş':ok?'Tam kıvamında!':x<center?'Erken aldın.':'Geç kaldın.'
 tone(ok?720:150);pause=.72;round++;if(round===scoreLimit[5])return finish(5,s,tips);order()},'btn bigtap'),null,'playing')
@@ -63,7 +67,7 @@ order();$('judge').textContent='İbre yeşildeyken dokun.'
 frameLoop(dt=>{pause-=dt;if(pause>0)return;t+=dt;x=50-49*Math.cos(t*((2.45+round*.47)*tempo60(5)));$('needle').style.left=x+'%'})}
 function pigment(){
 let round=0,s=0,goal,mix
-modal(games[7],hud+'<div class="row"><div class="paint" id="goalpaint">Hedef</div><div class="paint" id="mix">Karışım</div></div>'+['Kırmızı','Yeşil','Mavi'].map((v,j)=>'<label>'+v+'<input type="range" min="0" max="255" id="c'+j+'" style="accent-color:'+['#e95849','#18a66b','#317cde'][j]+'"></label>').join('')+'<small id="diff">İki rengi eşleştir.</small>'+btn('Rengi gönder',()=>{let d=goal.map((v,k)=>Math.abs(v-mix[k]));let ok=Math.max(...d)<=tolerance60();if(ok)s++;$('diff').textContent=(ok?'Eşleşti! ':'Olmadı. ')+'Kanal farkları '+d.join(' · ');if(++round===scoreLimit[7])return finish(7,s);draw()}),null,'playing')
+modal(gameTitle62(7),hud+'<div class="row"><div class="paint" id="goalpaint">Hedef</div><div class="paint" id="mix">Karışım</div></div>'+['Kırmızı','Yeşil','Mavi'].map((v,j)=>'<label>'+v+'<input type="range" min="0" max="255" id="c'+j+'" style="accent-color:'+['#e95849','#18a66b','#317cde'][j]+'"></label>').join('')+'<small id="diff">İki rengi eşleştir.</small>'+btn('Rengi gönder',()=>{let d=goal.map((v,k)=>Math.abs(v-mix[k]));let ok=Math.max(...d)<=tolerance60();if(ok)s++;$('diff').textContent=(ok?'Eşleşti! ':'Olmadı. ')+'Kanal farkları '+d.join(' · ');if(++round===scoreLimit[7])return finish(7,s);draw()}),null,'playing')
 function draw(){goal=Array.from({length:3},()=>Math.floor(Math.random()*220)+15);mix=[128,128,128];$('status').textContent='Palet '+(round+1)+' / 4';$('score').textContent=s+' eşleşme';$('goalpaint').style.background='rgb('+goal+')';$('mix').style.background='rgb('+mix+')'
 mix.forEach((_,j)=>{let el=$('c'+j);el.value=128;el.oninput=()=>{mix[j]=+el.value;$('mix').style.background='rgb('+mix+')'}})}
 draw()}

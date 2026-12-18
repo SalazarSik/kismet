@@ -25,6 +25,8 @@ function forgetCourt60(j){
 }
 function dateLock60(j){
  if(!peer60(j)||g.partner>=0)return 'Buluşma uygun değil.'
+ const wait=courtPause61(j)
+ if(wait)return wait
  const dates=visits60(j)
  if(dates.length===3)return 'Üç buluşma tamam.'
  return dates.at(-1)?.[0]===g.turn?'Yeni mevsimi bekle.':''
@@ -34,11 +36,14 @@ function rememberDate60(j,n){
  const dates=visits60(j)
  if(!g.court60||typeof g.court60!=='object'||Array.isArray(g.court60))g.court60={}
  g.court60[j]=[...dates,[g.turn,n]]
+ bondWrite61(j,{last:'dateYes',declines:0,pause:0})
  used('met'+j)
  return true
 }
 function confessionLock60(j){
  if(!peer60(j)||g.partner>=0)return 'İlişki için uygun değil.'
+ const wait=courtPause61(j)
+ if(wait)return wait
  if(visits60(j).length<3)return '3 ayrı mevsim · 65 yakınlık'
  if(g.rel[j]<65)return '65 yakınlık gerekli.'
  return need(socialEnergy60())
@@ -55,13 +60,15 @@ const datePlaces60=[
  ['flower','Fidan dikimi',5,350,12,{heart:4,skill:3},'Fidanın yanına ufak bir işaret koydunuz. Bir gün buraya dönüp ne kadar büyüdüğüne bakacaksınız.','bir avuç tohum']
 ]
 function courtship60(j){
+ if(bondRead61(j).friends)return ''
  const count=visits60(j).length
  const lock=confessionLock60(j)
  const en=socialEnergy60()
- let rows=count<3?option('heart','Buluşma planla','<span class="steps60">'+[0,1,2].map(n=>'<span class="'+(n<count?'lit':'')+'"></span>').join('')+' '+count+'/3</span>',()=>datePage60(j),dateLock60(j),'date60'):''
+ let rows=count<3?option('heart','Buluşma planla','<span class="steps60" role="img" aria-label="'+count+'/3 buluşma">'+[0,1,2].map(n=>'<span class="'+(n<count?'lit':'')+'"></span>').join('')+'</span>',()=>datePage60(j),dateLock60(j),'date60'):''
  rows+=option('sparkles','Hislerini açıkla',count===3?spend(en):'',()=>detail('Hislerini açıkla',pair('Buluşmalar','3/3')+pair('Yakınlık',g.rel[j]+' / 100')+spend(en),lock,()=>{
-  if(confessionLock60(j))return
+  if(confessionLock60(j)||!confess61(j))return
   const keepsake=datePlaces60[visits60(j)[0][1]][7]
+  delete g.pair62
   g.partner=j;g.loyal=g.turn;used('met'+j)
   for(const k of Object.keys(g.court60))if(Number(k)!==j)delete g.court60[k]
   result('Artık birliktesiniz',names[j]+' gülümsedi. “İlk buluşmamızı hatırlıyor musun?” Masaya '+keepsake+' koydu. “O günden beri saklıyorum.”',{energy:-en,mood:18,['rel'+j]:8},15,1,()=>meet(j),'Birlikte plan yap')
@@ -72,23 +79,25 @@ function datePage60(j){
  const visits=visits60(j),n=visits.length
  if(dateLock60(j))return meet(j)
  const title=['İlk buluşma','İkinci buluşma','Üçüncü buluşma'][n]
- const intro=n?names[j]+' · “'+(n===1?'Geçen seferki gibi saatleri unutalım mı?':'Bu kez de sen seç. Pazarı sana ayırdım.')+'”':names[j]+' ile nereye gidelim?'
+ const intro=names[j]+' · “'+bondProfile61(j).quote+'”'
+ const preferred=bondProfile61(j).dates[n]
  const items=datePlaces60.slice(n*3,n*3+3).map(([icon,label,extra,cost,close,e,msg],idx)=>{
   const en=socialEnergy60()+extra,lock=need(en,cost)
   const delta={energy:-en,money:-cost,...e,['rel'+j]:close}
-  return option(icon,label,spend(en,cost),()=>detail(label,'<div class="tags">'+impact(delta)+'</div>'+riskHint(-en),lock,()=>{
-   if(need(en,cost)||visits60(j).length!==n||!rememberDate60(j,n*3+idx))return
+  const favorite=preferred===n*3+idx
+  return option(icon,label,(favorite?'<b class="pick61">'+i('heart',13)+' Seviyor</b>':'')+spend(en,cost),()=>detail(label,'<div class="tags">'+impact(delta)+'</div>'+riskHint(-en)+'<small>Geri çevirirse yalnızca 2 enerji harcarsın.</small>',lock,()=>{
+   if(need(en,cost)||dateLock60(j)||visits60(j).length!==n||!invite61(j,n*3+idx))return
    result(title+' · '+(n+1)+'/3',names[j]+' · '+msg,delta,12,1,()=>meet(j),names[j]+' ile planlar')
-  },'Buluş',()=>datePage60(j)),lock,'dateChoice60')
+  },'Davet et',()=>datePage60(j)),lock,'dateChoice60')
  }).join('')
  modal(title,'<div class="personHero">'+personArt(j,48)+'<b>'+intro+'</b></div>'+items,()=>meet(j),'social60')
 }
 // A shared plan belongs to the pair who started it. Each milestone needs a new season.
 const jointPlans60=[
- {title:'Mahalle radyosu',icon:'journal',min:50,skill:0,steps:[
-  ['İlk kaydı al',7,0,'Bir telefon, iki sandalye. Sokağın eski esnafına ilk müşterisini sordunuz.'],
-  ['Sokaktan ses topla',9,0,'Buzdolabı gürültüsünü kesemediniz. Onu programın açılış müziğine çevirdiniz.'],
-  ['Canlı yayına çık',10,0,'İlk arayan mahalleden taşınan bakkaldı. Sesi duyunca sokağını özlediğini söyledi.']]},
+ {title:'Sokak röportajları',icon:'people',min:50,skill:0,steps:[
+  ['Menemen soğanlı mı olur?',7,0,'İlk “Soğansız!” cevabını alır almaz üst kattaki pencere açıldı. “Bir dakika evladım, o benim kocam!”'],
+  ['Bir de eşine sor',9,0,'Teyze kameraya döndü. “Otuz senedir soğanlı yiyor. Kamerayı görünce mi damak tadı değişti?”'],
+  ['Videoyu yayımla',10,0,'İlk yorum amcadan geldi. “Videoyu kaldırır mısınız? Üç haftadır kahvaltıyı ben hazırlıyorum.”']]},
  {title:'Şehrin renkleri',icon:'city',min:65,skill:2,steps:[
   ['Bir renk seç',6,0,'Kırmızıyı seçtiniz. İlk karede bir tramvay, ikincisinde pencereden sarkan bir yorgan var.'],
   ['Film banyosu',7,450,'Yanlışlıkla üst üste çektiğiniz iki karede, tramvayın içinde bir martı uçuyor.'],
@@ -112,24 +121,25 @@ function jointLock60(j,k){
  if(part?.step===3)return 'Tamamlandı.'
  if(part&&part.j!==j)return names[part.j]+' ile başladın.'
  if(g.rel[j]<p.min)return p.min+' yakınlık gerekli.'
+ if(g.partner===j&&bondRead61(j).tension>=2)return 'Önce arayı düzeltin.'
  if(once('plan60')||part?.last===g.turn)return 'Yeni mevsimi bekle.'
  const [,en,cost]=p.steps[part?.step||0]
  return need(en+strain55(0,5),cost)
 }
 function jointLink60(j){
  const active=jointPlans60.map((p,k)=>[p,plan60(k)]).find(([,a])=>a&&a.j===j&&a.step<3)
- return option('star','Ortak hayaller',active?active[0].title+' · '+active[1].step+'/3':'Birlikte beceri kazan',()=>jointPage60(j),'','joint60')
+ return option('star','Ortak hayaller',active?active[0].title+' · '+active[1].step+'/3':'',()=>jointPage60(j),'','joint60')
 }
 function jointPage60(j){
  const list=jointPlans60.map((p,k)=>{
   if(p.couple&&j!==g.partner||p.married&&!g.married)return ''
   const part=plan60(k),n=part?.step||0
-  if(n===3)return '<div class="done60">'+i('circle-check',20)+'<div>'+p.title+'<small>'+names[part.j]+' ile tamamlandı</small></div></div>'
+  if(n===3)return '<div class="done60">'+i('circle-check',20)+'<div>'+p.title+(part.j===j?'':'<small>'+names[part.j]+'</small>')+'</div></div>'
   const [title,energy,cost,msg]=p.steps[n],en=energy+strain55(0,5),lock=jointLock60(j,k)
   const capped=g.abilities[p.skill]>=10||g.abilities.reduce((a,b)=>a+b,0)+g.points>=50
   const tip=capped?'+15 mutluluk':'+1 '+skills[p.skill]
   return option(p.icon,p.title,title+' · '+n+'/3',()=>detail(p.title,'<h3>'+title+'</h3>'+spend(en,cost)+pair('3 mevsim sonunda',tip)+
-   '<small>'+names[j]+' ile tamamla. Her mevsim bir adım.</small>',lock,()=>{
+   '<small>Mevsimde bir adım.</small>',lock,()=>{
     if(jointLock60(j,k)||(plan60(k)?.step||0)!==n)return
     if(!g.shared60||typeof g.shared60!=='object'||Array.isArray(g.shared60))g.shared60={}
     g.shared60[k]={j,step:n+1,last:g.turn}
@@ -187,21 +197,24 @@ function partnerOptions60(j){
 function partnerInfo60(j){
  const at=turn=>seasons[calendarSeason59(g,turn)]+' '+calendarYear59(g,turn)
  const history=visits60(j).map(([turn,place])=>pair(datePlaces60[place][1],at(turn))).join('')
- return infoButton('İlişkiniz',history+pair('Birlikteliğiniz',at(g.loyal))+(g.married?pair('Nikâh',at(g.spouseSince)):'')+
+ const since=g.turn>g.loyal?' · '+(g.turn-g.loyal)*3+' ay':''
+ return infoButton('İlişkiniz',bondDetails61(j)+history+pair('Birlikteliğiniz',at(g.loyal)+since)+(g.married?pair('Nikâh',at(g.spouseSince)):'')+
   '<p>Yıl dönümünüzde ilk anınızı canlandırmak iki kat mutluluk verir.</p><p>Mevsim sonunda yakınlık 18’in altına düşerse ayrılırsınız.</p>')
 }
 function meet(j){
  if(!alive(j)||j===4&&g.child<0||(!peer60(j)&&j!==4&&j!==0&&j!==5))return people()
  const en=socialEnergy60(),t=names[j],p=g.partner===j
- const since=p?'<small>'+(g.turn<=g.loyal?'Yeni birliktelik':(g.turn-g.loyal)*3+' aydır birliktesiniz')+'</small>':''
- const tip=p?partnerInfo60(j):''
- let h='<div class="personHero">'+personArt(j,62)+'<div class="fill"><b>'+personAge(j)+' yaş</b><small>'+role(j)+'</small>'+since+'</div>'+bondBadge60(j)+tip+'</div>'
+ const tip=p?partnerInfo60(j):peer60(j)?infoButton('Tanıyalım',(g.rel[j]>=75&&j<6?pair('Bağınız','Yakın arkadaş'):'')+bondDetails61(j)):''
+ let h='<div class="personHero">'+personArt(j,62)+'<div class="fill"><b>'+personAge(j)+' yaş</b><small>'+role(j)+'</small>'+(peer60(j)?bondTags61(j):'')+'</div>'+bondBadge60(j)+tip+'</div>'
  if(g.partner<0&&peer60(j))h+=courtship60(j)
+ if(g.partner>=0&&peer60(j)&&!p)h+=affairLink62(j)
+ if(p)h+=pairPanel62(j)
+ if(p&&bondRead61(j).tension>=2&&!pairRead62().exposed)h+=reconcile61(j)
  if(p)h+=g.married?familyLink():proposal(j,en)
- if(p&&g.married&&g.child<0)h+=act('home','Aileni büyüt','Evlat edin · İlk 6 yıl payın '+tl(5500*playerShare())+'/ay, sonra '+tl(7500*playerShare())+'/ay.'+(g.childPlan>g.turn?' Eşin evrakları üstlendi.':''),g.childPlan>g.turn?0:en,10000,'Ailenize yeni bir üye katıldı.',{mood:25,rel4:70},()=>{used('met'+j);g.child=g.turn},g.level<6?'Seviye 6 gerekli.':g.house<2?'Ayrı bir daireye taşın.':'')
+ if(p&&g.married&&g.child<0)h+=act('home','Aileni büyüt','Evlat edin · İlk 6 yıl payın '+tl(5500*playerShare())+'/ay, sonra '+tl(7500*playerShare())+'/ay.'+(g.childPlan>g.turn?' Eşin evrakları üstlendi.':''),g.childPlan>g.turn?0:en,10000,'Ailenize yeni bir üye katıldı.',{mood:25,rel4:70},()=>{used('met'+j);g.child=g.turn},childWait62(j)||(g.level<6?'Seviye 6 gerekli.':g.house<2?'Ayrı bir daireye taşın.':''))
  h+=outing60(j,outingOptions60(j))
  if(p)h+=outing60(j,partnerOptions60(j),true)
  if(peer60(j))h+=jointLink60(j)
- if(p)h+=btn('Yolları ayır',()=>modal('Emin misin?',btn('Ayrıl',()=>{if(g.partner!==j)return;forgetCourt60(j);g.partner=-1;g.married=false;result('Ayrılık',t+' ile ayrıldınız.',{mood:-16,['rel'+j]:-40},5,0)},'btn red'),()=>meet(j)),'btn light split60')
+ if(p)h+=btn('Yolları ayır',()=>modal('Emin misin?',btn('Ayrıl',()=>{if(g.partner!==j)return;separate61(j);result('Ayrılık',t+' ile ayrıldınız.',{mood:-16,['rel'+j]:-40},5,0)},'btn red'),()=>meet(j)),'btn light split60')
  modal(t,h,people,'social60')
 }

@@ -28,7 +28,9 @@ function remember55(b,n){
  c.memories[y]=n;c.page='story'
  g.log.unshift(['Okul · '+(2014+y),y+6,row[1]])
 }
-const prep55=c=>Math.min(80,Math.round(c.prep*16/3))
+const prepGoal61=18
+const prepUnits61=c=>Math.min(prepGoal61,c.prep+(c.legacyPrep61||0)*(prepGoal61-15)/15)
+const prep55=c=>Math.round(80*prepUnits61(c)/prepGoal61)
 function growth54(b){
  const c=campusState(b),{scores,stars}=schoolTotals(b)
  // Adjust for unequal numbers of opportunities across the twelve annual scenes.

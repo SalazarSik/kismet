@@ -43,7 +43,7 @@ function ledger(){return '<h3>Geçmiş mevsimler</h3>'+(g.history.length?g.histo
 const qualification={degree:'Üniversite diploması',course:'Meslek sertifikası',network:'İlk iki arkadaşından biriyle 75 yakınlık',bike:'Bisiklet, motosiklet veya araba',rod:'Olta',shoes:'Koşu ayakkabısı',pc:'Bilgisayar'}
 const missing=j=>requirements(j).filter(t=>!t[1]),available=j=>!missing(j).length
 function credit(){if(!g.study||once('lesson')||g.stampsStudy>=8)return false;used('lesson');g.stampsStudy++;return true}
-function discover(silent=false){rememberLeads();let unlocked=[...acts.filter((v,j)=>!gameLock(j)),...jobs.filter((v,j)=>available(j)).map(v=>v.titles[0]),...(g.level>=2?['Atölyeler']:[]),...(g.level>=3?['Sertifika eğitimi','Bilgisayar']:[])];let additions=unlocked.filter(v=>!g.seen.includes(v));if(!silent&&g.seen.length&&additions.length){let notice=' Yeni açıldı · '+additions.join(', ')+'.';resultNotice+=notice;log(notice)}g.seen=[...new Set([...g.seen,...unlocked])]}
+function discover(silent=false){rememberLeads();let unlocked=[...acts.filter((v,j)=>!gameLock(j)),...jobs.filter((v,j)=>available(j)).map(v=>v.titles[0]),...(g.level>=2?['Atölyeler']:[]),...(g.level>=3?['Sertifika eğitimi','Bilgisayar']:[])];let additions=unlocked.filter(v=>!g.seen.includes(v));if(!silent&&g.seen.length&&additions.length){let notice=' Yeni açıldı · '+additions.join(', ')+'.';log(notice)}g.seen=[...new Set([...g.seen,...unlocked])]}
 function onDuty(performance,played=false){
 if(g.job>=0)mark(professionKey(g.job))
 if(!once('shift')){g.earned=Math.max(g.earned,takeHome());used('shift');g.perf=clamp(g.perf+performance)}
@@ -53,13 +53,15 @@ if(g.job<0)return
 if(once('shift')){g.worked++;g.tenure++;g.miss=0;notes.push('Kıdemine 3 ay eklendi.')}
 else{g.perf=clamp(g.perf-18);notes.push("Çalışmadığın için bu işten maaş almadın.");g.miss++;notes.push('İşi aksattın. Uyarı '+g.miss+'/3.');if(g.miss===3){notes.push(jobTitle()+' pozisyonunu kaybettin.');g.rank=g.tenure=g.practiced=g.perf=g.miss=0;g.job=-1}}
 if(age()===60)notes.push('Emeklilik hakkın açıldı.')}
-function roadmap(){let t='<div class="panel col">'+pair('Seviye '+g.level,g.xp+' / '+xpNeed()+' DP')+bar(100*g.xp/xpNeed(),'#098878')+pair('Meslek koşulları tamam',jobs.filter((_,k)=>available(k)).length+' / '+jobs.length)+pair('Açık etkinlikler',games.filter((_,k)=>!gameLock(k)).length+' / '+games.length)+'</div>'
-t+=g.track>=0?option('work',jobs[g.track].titles[0],missing(g.track).map(v=>v[0]).join(' · ')||'Başvuruya hazırsın.',()=>jobDetail(g.track)):option('work','Meslek hedefi seç','İlanlardan bir hedefi takip et.',()=>listJobs())
-t+=option('star','Becerilerim',g.points+' kullanılabilir puan',()=>character(1))+option('school','Kampüs','Atölyeler, sertifika ve diploma',campus)+marketLink()
+function roadmap(){
+ const [goal,what]=goals[g.goal]
+ let t='<div class="panel col">'+pair(goal,g.goalDone?'✓ Tamamlandı':'100 DP')+'<small>'+what+'</small></div><div class="panel col">'+pair('Seviye '+g.level,g.xp+' / '+xpNeed()+' DP')+bar(100*g.xp/xpNeed(),'#098878')+pair('Meslek koşulları tamam',jobs.filter((_,k)=>available(k)).length+' / '+jobs.length)+pair('Açık etkinlikler',games.filter((_,k)=>!gameLock(k)).length+' / '+games.length)+'</div>'
+t+=g.track>=0?option('work',jobs[g.track].titles[0],'',()=>jobDetail(g.track),'',available(g.track)?'notice66':''):option('work','Meslek hedefi seç','',()=>listJobs())
+t+=option('star','Becerilerim','',()=>character(1),'',g.points?'notice66':'')+option('school','Kampüs','',campus)+marketLink()
 modal('Gelişim',t )}
 function extras(){
 modal('Büyük planlar',
-act('sea','Ada tatili','Sağlık +15 · Mutluluk +25 · Enerji +60',0,14500,'Birkaç günlüğüne iş telefonunu kapatıp ada yollarında yürüdün.',{heart:15,mood:25,energy:60},()=>used('holiday'),g.level<3?'Seviye 3 gerekli.':once('holiday')?'Bu mevsim tatile çıktın.':'')+
-act('journal','Yurt dışında dil eğitimi','İletişim +2 · Bilgi +15',15,59000,'Bir dönem farklı bir ülkede yaşadın. Artık yabancılarla konuşurken çok daha rahatsın.',{skill:15,mood:12},()=>{g.abilities[0]=Math.min(10,g.abilities[0]+2);mark('language')},flag('language')?'Programı tamamladın.':g.level<5?'Seviye 5 gerekli.':'') ,shop)}
+mapAct62('sea','Ada tatili','Sağlık +15 · Mutluluk +25 · Enerji +60',0,14500,'Birkaç günlüğüne iş telefonunu kapatıp ada yollarında yürüdün.',{heart:15,mood:25,energy:60},()=>used('holiday'),g.level<3?'Seviye 3 gerekli.':once('holiday')?'Bu mevsim tatile çıktın.':'')+
+(flag('language')?'':mapAct62('journal','Yurt dışında dil eğitimi','İletişim +2 · Bilgi +15',15,59000,'Bir dönem farklı bir ülkede yaşadın. Artık yabancılarla konuşurken çok daha rahatsın.',{skill:15,mood:12},()=>{g.abilities[0]=Math.min(10,g.abilities[0]+2);mark('language')},flag('language')?'Programı tamamladın.':g.level<5?'Seviye 5 gerekli.':'')) ,shop)}
 function improvements(){return act('skill','Sonara · Ev stüdyosu kur','Ritim ve renk başarılarında +8 mutluluk ve +4 bilgi',10,87500,'İlk kaydını yeni stüdyonda aldın. Duvarda hâlâ ilk afişin asılı.',{skill:6},()=>g.items.push('studio'),has('studio')?'Stüdyo hazır.':g.house<1?'Önce aile evinden ayrıl.':!has('pc')?'Bilgisayar gerekli.':'')+
 act('home','Evi yenile','Her mevsim +10 enerji · +2 mutluluk',12,240000,'Daireni baştan yeniledin. Artık daha rahat dinleniyorsun.',{mood:22},()=>g.items.push('renovation'),has('renovation')?'Ev yenilendi.':g.house<3?'Kendi daireni satın al.':'')}

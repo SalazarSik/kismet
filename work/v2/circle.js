@@ -46,21 +46,22 @@ function role(j){
  if(j===4)return 'Çocuğun'
  if(g.partner===j)return g.married?'Eşin':'Sevgilin'
  if(j>=6)return 'Kıvılcım · '+town(g.matches[j-6].area)
- return (g.rel[j]>=75?'Yakın arkadaş · ':'')+(j===3?'Fotoğraf grubundan':g.yearbook52?(j===1?'Sıra arkadaşın':'Okul arkadaşın'):bg[g.bg].roles[j-1])
+ return j===3?'Fotoğraf grubundan':g.yearbook52?(j===1?'Sıra arkadaşın':'Okul arkadaşın'):bg[g.bg].roles[j-1]
 }
 function people(){
  function card(j){
  if(j===5&&g.ancestors59?.length&&!g.parent59)return ''
   if(!alive(j))return '<div class="row memorial">'+personArt(j,40)+'<div>'+parentLabel59(j)+'<small>Vefat etti</small></div></div>'
-  const own=j===g.partner
-  return option(personArt(j,own?50:42),names[j]+(own?' · '+role(j):''),bondBadge60(j),()=>meet(j),'','bond60 contact60-'+j+(own?' couple60':''))
+  const own=j===g.partner,pair=own?pairRead62():null
+  const pending=pair&&(pair.exposed||pair.pact||pair.repair&&!once('repair61'))
+  return option(personArt(j,own?50:42),names[j]+(own?' · '+role(j):''),bondBadge60(j),()=>meet(j),'','bond60 contact60-'+j+(own?' couple60':'')+(pending?' notice66':''))
  }
  const section=(title,ids)=>ids.length?'<h3>'+title+'</h3>'+ids.map(card).join(''):''
  const friends=[1,2,...(flag('ada')?[3]:[])].filter(j=>j!==g.partner)
  const matches=g.matches.map((m,j)=>j+6).filter(j=>j!==g.partner)
- modal('İlişkiler','<div class="kinGrid relations60">'+option('heart','Kıvılcım','Yeni profiller',dating,'','spark60')+
+ modal('İlişkiler','<div class="kinGrid relations60">'+option('heart','Kıvılcım','',dating,'','spark60')+
   (g.partner>=0?card(g.partner):'')+section('Ailen',[0,5,...(g.child<0?[]:[4])])+section('Yakın çevren',friends)+
-  (flag('ada')?'':option('park','Yeni biriyle tanış','Fotoğraf yürüyüşü',()=>{mapFilter='';render();park()},'','new60'))+
+  (flag('ada')?'':option('park','Yeni biriyle tanış',g.here===8?'':town(8),()=>{mapFilter='';render();park()},'','new60'))+
   section('Eşleşmelerin',matches)+'</div>',null,'kinSheet')
 }
 function storyCopy(str){

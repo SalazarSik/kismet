@@ -34,7 +34,7 @@ const badges60=[
  ['hoops',6,'File sesi','Tek turda 8 basket at','ball60',8,()=>g.records[9],20],
  ['music',6,'Sahnede','40 notayı yakala','summer',40,()=>g.records[6],20],
  ['runner',6,'Kusursuz koşu','24 engeli aş','park',24,()=>g.records[3],25],
- ['pro',6,'Ustalık','Bir oyunda Usta ol','cup60',3,()=>Math.max(...games.map((_,n)=>practice60(n).level)),25]
+ ['pro',6,'Ustalık','Bir mini oyunda Usta ol','cup60',bands60[3],()=>Math.max(...games.map((_,n)=>practice60(n).wins)),25]
 ]
 function savings60(){return g.money-debtTotal()-(g.busDue||0)}
 function yearsMarried60(){return g.married?Math.max(0,g.turn-(g.spouseSince??g.turn)):0}
@@ -44,16 +44,16 @@ function trackMedals60(){
  let m=g.medals60
  if(!m||!Array.isArray(m.areas)||!Array.isArray(m.grants)||!Array.isArray(m.open))m=g.medals60={areas:[],grants:[],open:[]}
  if(city[g.here]&&!m.areas.includes(g.here))m.areas.push(g.here)
- for(const [id,,,,,target,read] of badges60)if(!m.open.includes(id)&&Number(read())>=target)m.open.push(id)
+ for(const [id,,,,,target,read] of badges60)if(!m.open.includes(id)&&(Number(read())>=target||id==='pro'&&games.some((_,n)=>practice60(n).level>=3)))m.open.push(id)
 }
 function available60(){const m=g?.medals60;return Array.isArray(m?.open)&&Array.isArray(m.grants)?badges60.filter(([id])=>m.open.includes(id)&&!m.grants.includes(id)):[]}
 function medalLink60(){
  trackMedals60()
- const n=available60().length
- return option('cup60','Başarımlar',g.medals60.open.length+' / '+badges60.length+(n?' · '+n+' ödül hazır':''),()=>medals60(),'',n?'newAward60':'')
+ const reward=available60().length?noticeDot66('Alınabilir ödül'):''
+ return option('cup60','Başarımlar'+reward,'',()=>medals60())
 }
 function recordLink60(){
- return fold('journal','Sicil ve vicdan',g.convictions+' hapis · Şüphe '+g.heat,moralBar()+pair('Vicdan puanı',g.ethic)+pair('Yakalanma',g.caught)+pair('Hapis süresi',g.served*3+' ay')+pair('Yeraltı kazancı',tl(g.darkBalance))+'<small>Her mevsim şüphe 12 azalır.</small>')
+ return fold('journal','Sicil ve vicdan','',moralBar()+pair('Hapis cezası',g.convictions)+pair('Vicdan puanı',g.ethic)+pair('Yakalanma',g.caught)+pair('Hapis süresi',g.served*3+' ay')+pair('Yeraltı kazancı',tl(g.darkBalance))+'<small>Her mevsim şüphe 12 azalır.</small>')
 }
 function collect60(ids,group){
  if(!g||g.dead||g.school52||g.event||!canSave)return
@@ -70,6 +70,7 @@ function collect60(ids,group){
  pop.scrollTop=top
 }
 function medalProgress60(id,n){
+ if(id==='pro'&&n===bands60[3])return n+' başarı'
  if(id==='work'||id.startsWith('anniversary'))return (n/4).toLocaleString('tr-TR')+' yıl'
  return fmt(n)
 }

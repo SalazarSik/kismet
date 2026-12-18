@@ -1,6 +1,6 @@
 // Area indices are part of the save format. Keep the original ten in order.
 city.push(
- ['Esenyurt',14,47,false,.43,'Pazar','Sabah tezgâhı','Pazarcıyla birlikte tezgâh kur.','Yağmur bastırınca bütün sıra tek bir tentenin altına sığdınız. İlk yevmiyeni eve götürdün.',{money:2200,heart:-2},'earn'],
+ ['Esenyurt',14,47,false,.43,'Pazar','Sabah tezgâhı','Pazarcıyla birlikte tezgâh kur.','Yağmur bastırınca bütün sıra tek bir tentenin altına sığdınız. Yevmiyeni eve götürdün.',{money:2200,heart:-2},'earn'],
  ['Bağcılar',26,59,false,.60,'Tekstil','Desen çıkar','Kumaş parçalarından yeni bir desen oluştur.','Deneme baskısındaki hafif kayma desene derinlik kattı. Usta parçayı numune defterine ekledi.',{skill:6,money:1250},'learn'],
  ['Fatih',40,68,false,.79,'Kapalıçarşı','Hanlarda çıraklık','Bir cilt ustasının yanında gün geçir.','Eski seyahat defterinin sayfalarını diktin. Sahibi sana ilk sayfadaki tren yolculuğunu anlattı.',{skill:5,money:1650},'earn'],
  ['Sarıyer',78,8,false,1.68,'Balık pazarı','Mezatta çalış','Balıkçıların sabah satışını kayda al.','Defterde unutulan küçük tekneyi sen fark ettin. Reis günün sonunda kasadan payını ayırdı.',{money:2700,skill:3},'earn'],
@@ -27,8 +27,8 @@ const circuits=[
  [6,'Kulübe teslim et','Tekneyi Bebek koyuna götür.','Tekne bu yaz yelken öğrencilerine eşlik edecek. Kulüp sana bakım işlerini de teklif etti.',17600]]],
  ['Semt turnuvası','Antrenörlük',[
  [14,'Takımı topla','Mahalle sahasında takım seçmeleri yap.','En son gelen çocuk potanın altını kimseye bırakmadı. Ekip kondisyon için ormanda buluşacak.'],
- [8,'Takım kampı','Kent Ormanı parkurunda takımı çalıştır.','Sonuncuyu bekleyen ekibin tümü birlikte bitişe girdi. Beşiktaş’taki turnuvaya hazırsınız.'],
- [1,'Finale çık','Akatlar’da takımını finale çıkar.','İlk yarıyı geride kapattınız. Son saniyede gelen basketle tribün ayağa kalktı.',13100]]],
+ [8,'Takım kampı','Korudaki parkurda takımı çalıştır.','Sonuncuyu bekleyen ekibin tümü birlikte bitişe girdi. Beşiktaş’taki turnuvaya hazırsınız.'],
+ [1,'Finale çık','Beşiktaş’ta takımını finale çıkar.','İlk yarıyı geride kapattınız. Son saniyede gelen basketle tribün ayağa kalktı.',13100]]],
  ['İlk girişim','Ürün danışmanlığı',[
  [10,'Pazar araştırması','Esnafa gün sonunda elde kalan ürünleri sor.','Üç tezgâhta bir günlük satıştan fazla ürün kalmış. Maslak’taki bir ekip fikrini denemeye hazır.'],
  [7,'Prototip geliştir','Artan ürünleri listeleyen ilk sürümü hazırla.','Esnafın istediği tek özellik büyük bir sesli sipariş düğmesiymiş. Levent’te bir alıcı buldun.'],
@@ -40,20 +40,58 @@ const circuits=[
 ]
 const routeIndex=d=>circuits.findIndex(r=>r[2].some(v=>v[0]===d))
 const routeStep=(j,d)=>circuits[j][2].findIndex(v=>v[0]===d)
+const repeatOrders65=[
+ [
+  ['Bir ceketin astarına nikâh tarihini işle.','Provada damat iç cebi açınca tarihi gördü. “Artık unutmam” diyerek ceketi aldı.'],
+  ['Bir müzisyen için sahne ceketi tasarla.','Mızrap için diktiğin küçük cep o kadar sevildi ki grubun kalanı da ölçü verdi.'],
+  ['Butiğe çift taraflı bir ceket hazırla.','Vitrindeki iki mankenin aslında aynı modeli giydiğini müşteriler ancak yakından anladı.']
+ ],
+ [
+  ['Kısa filmin gece seansını düzenle.','İzleyiciler son vapura yetişmek için jenerikle birlikte kalktı. Filmin müziğini ıslıkla çalarak çıktılar.'],
+  ['Gösterimden sonra seyirci sorularını yanıtla.','Ön sıradan biri filmdeki ıslığı çaldı. Arkadan başka biri melodiyi tamamladı.'],
+  ['Öğrenciler için özel bir gösterim yap.','Bir öğrenci sesleri nasıl kaydettiğinizi sordu. Çıkışta salon kapısının gıcırtısını kaydediyordu.']
+ ],
+ [
+  ['Teknenin güvertesini yenile.','Tahtaların arasından çıkan eski bir madeni parayı kaptan uğur diye sakladı.'],
+  ['Kulübün teknesindeki gıcırtıyı bul.','Herkes dümeni suçladı. Ses kaptanın katlanır sandalyesinden geliyordu. Bakımı bitirip sandalyeyi de yağladın.'],
+  ['Teknenin solan adını yeniden boya.','İlk harfi çizmenle kıyıdan biri teknenin adını seslendi. Yıllar önce bu teknede çalışmış.']
+ ],
+ [
+  ['Takıma son saniye hücumu çalıştır.','Herkes şut beklerken kaptan boşta kalan oyuncuya pas verdi. Maçı o basketle aldınız.'],
+  ['Yeni oyuncularla serbest atış çalış.','İlk beşini kaçıran oyuncu çizgiden ayrılmadı. Son üçü üst üste girince takım sahaya koştu.'],
+  ['Bir hazırlık maçı yönet.','Son çeyrekte yedeklere şans verdin. Maç bitince ilk beş senden rövanş istedi.']
+ ],
+ [
+  ['Esnafla sipariş ekranını sadeleştir.','Metin gözlüğünü takmadan siparişi okuyunca yazı boyutunda anlaştınız.'],
+  ['Teslim saatlerini gösteren yeni ekranı dene.','Herkes aynı anda gelmesin diye saatleri böldünüz. İlk kez pazar kapanırken tezgâhın önü boş kaldı.'],
+  ['Kasa ve adet seçeneklerini ayır.','Denemede tek tuşla otuz kasa biber isteyen müşteri bu kez tam otuz biber aldı.']
+ ],
+ [
+  ['Eski ve yeni manzarayı tek çerçeveye sığdır.','Müşteri eski evini solda, yeni evini sağda bulup iki çatıyı da parmağıyla gösterdi.'],
+  ['Bir kitapçı için geniş bir panorama bas.','Baskıyı duvara asarken kitapçı merdivene çıktı. Çocukluğunun geçtiği sokağı arıyormuş.'],
+  ['Sahil sergisinden üç kareyi kartpostal yap.','İlk müşteri kartı yıllar önce taşındığı mahallenin bakkalına göndereceğini söyledi.']
+ ]
+]
 function routeCard(d){
- const j=routeIndex(d),[title,repeat,legs]=circuits[j],step=routeStep(j,d),done=g.trips[j],next=legs[done],here=legs[step]
+ const j=routeIndex(d),[,repeat,legs]=circuits[j],step=routeStep(j,d),done=g.trips[j],next=legs[done],here=legs[step]
  if(!projectAt(d))return ''
  const steps=legs.map(([area,name],k)=>'<div class="leg '+(done>k?'past':done===k?'now':'')+'">'+i(done>k?'circle-check':done===k?'map-pin':'lock-keyhole',15)+'<span>'+town(area)+' · '+name+'</span></div>').join('')
- const header='<div class="routeNote"><div class="between"><strong>'+title+'</strong><b>'+done+'/3</b></div>'+bar(done*100/3,'#15836a')+fold('map-pin','Proje rotası',tl(legs[2][4])+' · '+repeat,steps+'<small>Son durakta ödülü alırsın. İlerlemen korunur.</small>')+'</div>'
- if(!next)return header+(step===2?act('work',repeat,'Tamamladığın projeden yeni bir sipariş al.',19,0,'“'+title+'” için yeni bir sipariş tamamladın.',{money:Math.floor(legs[2][4]*.32),skill:2}):option('map-pin',repeat,town(legs[2][0])+' · Tekrar çalış',()=>cross(legs[2][0],false,project)))
+ const header=fold('map-pin','Proje rotası','',pair('İlerleme',done+' / 3')+bar(done*100/3,'#15836a')+steps+pair('Son durak',tl(legs[2][4]))+pair(repeat,tl(Math.floor(legs[2][4]*.32))))
+ if(!next){
+  if(step!==2)return header+option('map-pin',repeat,town(legs[2][0])+spend(...fareTo(legs[2][0])),()=>cross(legs[2][0],false,project))
+  const draw=tale65('order'+j,3),[task,outcome]=repeatOrders65[j][draw.index]
+  return header+act('work',repeat,task,19,0,outcome,{money:Math.floor(legs[2][4]*.32),skill:2},()=>rememberTale65(draw))
+ }
  if(step!==done)return header+option('city','Sıradaki durak · '+town(next[0]),next[1]+spend(...fareTo(next[0])),()=>cross(next[0],false,project))
  return header+act('work',here[1],here[2],step===2?18:14,0,here[3]+(step===2?' Artık '+repeat.toLocaleLowerCase('tr-TR')+' işi yapabilirsin.':' Sırada '+town(legs[step+1][0])+' var.'),{skill:3,...(here[4]?{money:here[4]}:{})},()=>g.trips[j]++)
 }
 function borough(){
- const d=g.here,c=city[d],features={
- ...(d===14?{care:()=>gameOption(9)+act('park',c[6],c[7],localEffort[d],0,c[8],c[9])}:{
- [c[10]]:()=>act('city',c[6],c[7],localEffort[d],localPrice[d],c[8],c[9],()=>{if(d===5||d===11)mark(preparationKey(d))})})
- }
+ const d=g.here,c=city[d]
+ const story=tale65('city'+d,boroughStories65[d].length)
+ const [prompt,outcome]=boroughStories65[d][story.index]
+ const special=()=>mapAct62(d===14?'park':'city',c[6],prompt,localEffort[d],localPrice[d],outcome,c[9],
+  ()=>{rememberTale65(story);if(d===5||d===11)mark(preparationKey(d))},'',d)
+ const features={[c[10]]:()=>(d===14?publicGame62(9):'')+special()}
  if(d===localId())features.origin=originActivity
  venue(c[5]+' · '+c[0],features)
 }
@@ -67,10 +105,10 @@ function jobDesk(){
 }
 function shiftOptions(){
  const j=g.job,q=jobs[j],d=routesByJob[j]
- if(!q)return ''
- if(d!==g.here)return option('work','İşe git · '+town(d),'Vardiyan ve iş görevin burada.'+spend(...fareTo(d)),()=>cross(d,false,jobDesk))
- return gameOption(q.game,true)+act('work','Vardiyayı tamamla','Performans +16',18,0,q.story,{skill:2,mood:-2},()=>onDuty(16),once('shift')?'Bu mevsim çalıştın.':'')
+ if(!q||!workNames62().length)return ''
+ if(d!==g.here)return option('work','İşe git · '+town(d),spend(...fareTo(d)),()=>cross(d,false,jobDesk))
+ return gameOption(q.game,true)+extraShift62()+(once('shift')?'':mapAct62('work','Vardiyayı tamamla','Performans +16',18,0,q.story,{skill:2,mood:-2},()=>onDuty(16),once('shift')?'Bu mevsim çalıştın.':''))
 }
 function nightOut(){
- return act('summer','Felekten bir gece',g.here===3?'Asmalımescit’te canlı müzikle başlayıp sabah çorbasıyla bitir.':'Çarşıda arkadaşlarınla buluş. Geceyi sahilde bitir.',16,g.here===3?1850:1450,g.here===3?'Grubun solisti mikrofonu masana uzattı. Sabah eve dönerken sesin kısıktı ama o nakarat hâlâ dilindeydi.':'Son otobüsü kaçırdınız. İskeleye inip gün doğana kadar birbirinize çocukluk anılarınızı anlattınız.',{mood:24,rel1:7,heart:-2})
+ return mapAct62('summer','Felekten bir gece',g.here===3?'Asmalımescit’te canlı müzikle başlayıp sabah çorbasıyla bitir.':'Çarşıda arkadaşlarınla buluş. Geceyi sahilde bitir.',16,g.here===3?1850:1450,g.here===3?'Grubun solisti mikrofonu masana uzattı. Sabah eve dönerken sesin kısıktı ama o nakarat hâlâ dilindeydi.':'Son otobüsü kaçırdınız. İskeleye inip gün doğana kadar birbirinize çocukluk anılarınızı anlattınız.',{mood:24,rel1:7,heart:-2})
 }

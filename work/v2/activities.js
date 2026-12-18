@@ -36,17 +36,20 @@ function need(en=0,cost=0){return g.energy<en?'Enerji yetersiz.':cost>0&&g.money
 function detail(title,body,blocked,run,label='Başla',back=previewBack()){
  modal(title,body+(blocked?'<div class="reason">'+i('lock-keyhole',18)+blocked+'</div>':'')+btn(label+i('arrow-right',18),()=>{if(!blocked)run()},'btn wide',!!blocked),back,'activity')
 }
-function act(k,t,d,en,cost,msg,e,fn,block=''){
+function act(k,t,d,en,cost,msg,e,fn,block='',district=null){
+ if(district==null)[d,msg,fn]=action65(t,d,msg,fn)
  const key='act:'+t+(Object.keys(e).find(k=>k.startsWith('rel'))||'')
  const lock=block||(once(key)?'Bu mevsim tamamlandı.':need(en,cost))
  const rebate=cost>0&&['Kahve molası','Sağlık kontrolü','Felekten bir gece'].includes(t)?cashReward(cost):0
  const delta={energy:-en,money:rebate-cost,...e}
  const purpose=({ 'Meslek sertifikası':'Muhasebe, lojistik ve emlak','Üniversiteye kaydol':'Diploma · 4 yıl ve 8 kredi','Vardiyayı tamamla':'Performans +16','Garın hikâyesini araştır':'Albüm · '+g.archive+'/3','Mahalle etkinliğine katıl':'Yeni bir arkadaş edin' })[t]||(t.endsWith(' atölyesi')?'+1 beceri':'')
  const about=activityText(t,d)
- const badges='<span class="tags">'+impact(delta)+'</span>'
- return option(k,t,purpose+badges,()=>detail(t,quickLook(k,t,purpose,about,badges)+(rebate?pair('Dahil olan iade',tl(rebate)):'')+riskHint(delta.energy,delta.mood),lock,()=>{
- if(once(key)||need(en,cost))return
- used(key);if(rebate)bankMove(t+' · İade',rebate);fn?.();result(t,msg,delta)
+ const badges='<span class="tags">'+impact(delta)+stampTag63(district)+'</span>'
+ return option(k,t,badges,()=>detail(t,quickLook(k,t,purpose,about,badges)+(rebate?pair('Dahil olan iade',tl(rebate)):'')+riskHint(delta.energy,delta.mood),lock,()=>{
+ if(once(key)||need(en,cost)||district!=null&&district!==g.here)return
+ used(key);if(rebate)bankMove(t+' · İade',rebate);fn?.()
+ if(district==null)return result(t,msg,delta)
+ result(t,msg,delta,15,1,closePage,'Haritaya dön',0,stamp63(district))
  }),lock,'inspect')
 }
 function activityText(t,d){
@@ -72,24 +75,34 @@ const gameIcons=['cafe','skill','sea','park','bike','chef-hat','journal','flower
 const possibleIncome=amount=>amount>0?'<b class="potential">En çok '+tl(amount)+'</b>':''
 const gameTags=n=>'<span class="tags">'+impact({energy:-playCost(n)})+possibleIncome(maxPay(n))+'</span>'
 function payoff(n){
- const cash=(unitPay(n)*payFactor(n)).toLocaleString('tr-TR',{maximumFractionDigits:2})+' ₺'
+ const cash=(unitPay(n)*scalePay61(n)/1000000).toLocaleString('tr-TR',{maximumFractionDigits:2})+' ₺'
  return ['Sipariş başına '+cash,'Doğru dizi başına +3 bilgi','Balık başına '+cash,'Sağlık ve mutluluk kazan','Teslimat başına '+cash,'Tabak başına '+cash+' ve bahşiş','Vuruş başına '+cash,'Tasarım başına '+cash+' ve +2 bilgi','Müşteri başına '+cash+' ve +1 bilgi','10 atış · Hedef 6 basket'][n]
 }
-const defaultGameTown=n=>[0,4,13,8,10,1,3,0,11][n]
+const defaultGameTown=n=>[0,4,13,8,10,1,3,15,11,14][n]
+const gameTown62=n=>jobAccess(n)?routesByJob[g.job]:defaultGameTown(n)
 function gameOption(n,duty=false){
- const d=jobAccess(n)?routesByJob[g.job]:defaultGameTown(n)
- if(n!==9&&!duty&&(jobAccess(n)?g.here!==d:!amenities[g.here].includes([6,1,2,5,4,6,7,7,3][n])&&!(n===7&&g.here===0)))return option('city',acts[n]+' · '+town(d),'Etkinlik için yola çık'+spend(...fareTo(d)),()=>cross(d))
- const lock=gameLock(n)||(once('game'+n)?'Bu mevsim tamamlandı.':need(playCost(n)))
- return option(gameIcons[n],(duty?'İş görevi · ':'')+acts[n],payoff(n)+gameTags(n),()=>gamePage(n,lock),lock,'inspect')
+ if(once('game'+n))return ''
+ const d=gameTown62(n)
+ if(!duty&&g.here!==d)return option('city',acts[n]+' · '+town(d),spend(...fareTo(d)),()=>cross(d))
+ const lock=gameLock(n)||need(playCost(n))
+ return option(gameIcons[n],(duty?'İş görevi · ':'')+acts[n]+legendTag62(n),gameTags(n),()=>gamePage(n,lock),lock,'inspect')
 }
-function campus(){if(!amenities[g.here].includes(1))return cross(4);venue('Kampüs',{earn:campusWork55,learn:()=>
+function campus(){if(g.here!==4)return cross(4,false,campus);venue('Kampüs',{earn:()=>studentWork62()?campusWork55():'',learn:()=>
  registration55()+
- act('book-open','Kütüphanede çalış','Bilgi ve ders kredisi',15,0,'Kütüphanede çalıştın.'+(g.study&&!once('lesson')&&g.stampsStudy<8?' 1 ders kredisi aldın.':''),{skill:8},credit,g.study?'':'Üniversite öğrencisi olmalısın.')+gameOption(1)+
- act('journal','Meslek sertifikası','Muhasebe ve lojistik',16,7800,'Ön muhasebe sertifikan hazır. Muhasebe elemanı ve lojistik uzmanı ilanlarında belge koşulu tamamlandı. Kalan koşulları Kariyer bölümünde görebilirsin.',{skill:5},()=>g.items.push('course'),has('course')?'Sertifikan var.':g.level<3?'Seviye 3 gerekli.':'')+
- option('star','Beceri atölyeleri','Bir beceriyi geliştir',()=>modal('Atölyeler',skills.map((s,j)=>act('skill',s+' atölyesi',s+' +1 · İş başvuruları ve hikâye seçimlerinde avantaj sağlar.',14,3000,s+' becerin 1 arttı.',{},()=>{g.abilities[j]++;used('workshop')},once('workshop')?'Bu mevsim atölyeye katıldın.':g.level<2?'Seviye 2 gerekli.':g.abilities[j]>=10?'En yüksek seviyedesin.':'')).join(''),campus))})}
-function cafe(){venue('Mahalle kafesi',{earn:()=>gameOption(0)+gameOption(5)+act('work','Ek vardiya al','Bahşişleri paylaş',26,0,'Kapanışa kadar çalıştın.',{money:2400,mood:-3},()=>used('extra'),![0,6].includes(g.job)?'Önce kafede veya mutfakta işe gir.':routesByJob[g.job]!==g.here?'İş yerin '+town(routesByJob[g.job])+' semtinde.':once('extra')?'Bu mevsim ek vardiya aldın.':''),care:()=>act('cafe','Kahve molası','Enerji kazan',0,200,'Bir kahve içtin.',{energy:12,mood:5}),social:()=>option('people','Kahveye çağır','Bir yakınını seç',people)})}
-function pier(){venue(g.here?'Ulaşım':'İskele',{earn:()=>gameOption(2),fun:()=>option('sea','Vapurla karşıya geç',town(city[g.here][3]?1:0)+' · +10 mutluluk'+spend(5,transit(city[g.here][3]?1:0,true).bill),()=>cross(city[g.here][3]?1:0,true))+act('heart','Sokak kedilerini besle','Sarı Site’de kedi sahiplenme seçeneği açılır.',6,350,'Bir tekir seni takip etti. Sarı Site’den kedi sahiplenebilirsin.',{mood:7},()=>mark('fed'))})}
-function park(){if(!amenities[g.here].includes(5))return cross(8);venue(g.here?'Semt parkı':'Moda sahili',{care:()=>gameOption(3)+act('park','Uzun yürüyüş','Fotoğraf grubuyla parkı gez. İlk yürüyüşte yeni bir arkadaş edinirsin.',g.strong===2?6:12,0,flag('ada')?'Parkta uzun bir tur attın.':'Yolunu şaşıran bir fotoğrafçıya eşlik ettin. '+names[3]+' ile tanıştın.',{heart:10,mood:7,...(flag('ada')?{}:{rel3:35})},()=>mark('ada')),social:()=>act('people','Mahalle etkinliğine katıl','Yeni bir arkadaş edin',12,0,'Fotoğraf gezisinde '+names[3]+' ile tanıştın.',{rel3:35,mood:10},()=>mark('ada'),flag('ada')?names[3]+' ile tanıştın.':'')})}
-function home(){venue('Evim',{learn: ()=>act('book-open','Kendi başına çalış' ,'Evde ders videoları izleyip not çıkar. Öğrencilik gerekmez. Kampüs kütüphanesinde 15 enerjiyle 8 bilgi kazanabilirsin.',22,0,'Konuyu kendi kaynaklarınla öğrendin.',{skill:4}),care:()=>act('home','Dinlen','Dinlen',0,0,'Telefonu sessize aldın ve uyudun.',{energy:25,heart:4,mood:5},null,g.energy===100?'Enerjin zaten tam.':''),social:()=>option('people','Aile ve arkadaşlar','Yakınlarınla zaman geçir',people)+goodWorks(),fun:()=>act('skill','Hobine zaman ayır','Sevdiğin parçayı çalmayı öğren.',12,0,'Bir parça öğrendin.',{mood:9,skill:4})+(has('cat')?act('heart','Kedinle oyna','Kedine vakit ayır.',5,0,'Kedin karton kutuyla oynadı.',{mood:15}):'')})}
-function boga(){venue(g.here?'Meydan':'Altıyol · Boğa',{earn:()=>gameOption(4),social:()=>option('people','Meydanda buluş','Arkadaşlarını gör',people)})}
-function stage(){venue(g.here?'Sanat merkezi':'Sahne',{...([1,3].includes(g.here)?{fun:nightOut}:{}),earn:()=>gameOption(6)+gameOption(7),social:()=>act('people',names[2]+' ile prova yap','Sokakta müzik yapma etkinliği açılır.',12,0,names[2]+' ile prova yaptın. Burada müzik yapabilirsin.',{rel2:10},()=>mark('rehearsed'),flag('rehearsed')?'Provayı tamamladın.':g.rel[2]<40?names[2]+' ile 40 yakınlık gerekli.':'')})}
+ mapAct62('book-open','Kütüphanede çalış','Bilgi ve ders kredisi',15,0,'Kütüphanede çalıştın.'+(g.study&&!once('lesson')&&g.stampsStudy<8?' 1 ders kredisi aldın.':''),{skill:8},credit,g.study?'':'Üniversite öğrencisi olmalısın.')+publicGame62(1)+
+ (has('course')?'':mapAct62('journal','Meslek sertifikası','Muhasebe ve lojistik',16,7800,'Ön muhasebe sertifikan hazır. Muhasebe elemanı ve lojistik uzmanı ilanlarında belge koşulu tamamlandı. Kalan koşulları Kariyer bölümünde görebilirsin.',{skill:5},()=>g.items.push('course'),has('course')?'Sertifikan var.':g.level<3?'Seviye 3 gerekli.':''))+
+ (!workshops62()?'':option('star','Beceri atölyeleri','Bir beceriyi geliştir',()=>modal('Atölyeler',skills.map((s,j)=>act('skill',s+' atölyesi',s+' +1 · İş başvuruları ve hikâye seçimlerinde avantaj sağlar.',14,3000,s+' becerin 1 arttı.',{},()=>{g.abilities[j]++;used('workshop')},once('workshop')?'Bu mevsim atölyeye katıldın.':g.level<2?'Seviye 2 gerekli.':g.abilities[j]>=10?'En yüksek seviyedesin.':'')).join(''),campus)))})}
+function extraShift62(){
+ return [0,6].includes(g.job)&&!once('extra')?mapAct62('work','Ek vardiya al','Bahşişleri paylaş',26,0,'Kapanışa kadar çalıştın.',{money:2400,mood:-3},()=>used('extra')):''
+}
+function cafe(){venue('Mahalle kafesi',{care:()=>mapAct62('cafe','Kahve molası','Enerji kazan',0,200,'Bir kahve içtin.',{energy:12,mood:5}),fun:nightOut})}
+function pier(){
+ if(g.here===13)return venue('Sarıyer İskelesi',{earn:()=>publicGame62(2)})
+ if(g.here===6)return venue('Bebek sahili',{fun:()=>mapAct62('heart','Sokak kedilerini besle','Sarı Site’de kedi sahiplenme seçeneği açılır.',6,350,'Bir tekir seni takip etti.',{mood:7},()=>mark('fed'))})
+ venue('Kadıköy İskelesi',{fun:()=>once('ferry62')?'':option('sea','Vapurla karşıya geç',town(1)+' · +10 mutluluk'+spend(transit(1,true).en,transit(1,true).bill),()=>cross(1,true))})
+}
+function park(){if(g.here!==8)return cross(8,false,park);venue(g.here?'Semt parkı':'Moda sahili',{care:()=>publicGame62(3)+mapAct62('park','Uzun yürüyüş','Fotoğraf grubuyla parkı gez. İlk yürüyüşte yeni bir arkadaş edinirsin.',g.strong===2?6:12,0,flag('ada')?'Parkta uzun bir tur attın.':'Yolunu şaşıran bir fotoğrafçıya eşlik ettin. '+names[3]+' ile tanıştın.',{heart:10,mood:7,...(flag('ada')?{}:{rel3:35})},()=>mark('ada')),social:()=>flag('ada')?'':mapAct62('people','Mahalle etkinliğine katıl','Yeni bir arkadaş edin',12,0,'Fotoğraf gezisinde '+names[3]+' ile tanıştın.',{rel3:35,mood:10},()=>mark('ada'),flag('ada')?names[3]+' ile tanıştın.':'')})}
+function home(){venue('Evim',{learn: ()=>mapAct62('book-open','Kendi başına çalış' ,'Evde ders videoları izleyip not çıkar. Öğrencilik gerekmez. Kampüs kütüphanesinde 15 enerjiyle 8 bilgi kazanabilirsin.',22,0,'Konuyu kendi kaynaklarınla öğrendin.',{skill:4}),care:()=>mapAct62('home','Dinlen','Dinlen',0,0,'Telefonu sessize aldın ve uyudun.',{energy:25,heart:4,mood:5},null,g.energy===100?'Enerjin zaten tam.':''),social:()=>goodWorks(),fun:()=>mapAct62('skill','Hobine zaman ayır','Sevdiğin parçayı çalmayı öğren.',12,0,'Bir parça öğrendin.',{mood:9,skill:4})+(has('cat')?mapAct62('heart','Kedinle oyna','Kedine vakit ayır.',5,0,'Kedin karton kutuyla oynadı.',{mood:15}):'')})}
+function stage(){
+ if(g.here===15)return venue('Tasarım stüdyosu',{earn:()=>publicGame62(7)})
+ venue('Sahne',{earn:()=>publicGame62(6),social:()=>flag('rehearsed')?'':mapAct62('people',names[2]+' ile prova yap','Sokakta müzik yapma etkinliği açılır.',12,0,names[2]+' ile prova yaptın. Burada müzik yapabilirsin.',{rel2:10},()=>mark('rehearsed'),flag('rehearsed')?'Provayı tamamladın.':g.rel[2]<40?names[2]+' ile 40 yakınlık gerekli.':'')})}

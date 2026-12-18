@@ -27,6 +27,12 @@ const followups=[
  ['Normalden daha kısa sürede işi bitirmen istendi.','Önce rotamı gözden geçiririm.','Yardım isteyip işi paylaşırım.','Riskli adımları aceleye getirmeden süreyi hesaplarım.'],
  ['Bir ekip arkadaşın aynı hatayı tekrar yapıyor.','Kontrol listesini paylaşırım.','Baş başa konuşup zorlandığı yeri sorarım.','Bir sonraki denemede birlikte kontrol ederim.']
 ]
-function interviewPrompt(k){
- return g.turn%2&&k%2===Math.floor(g.turn/2)%2?followups[jobs[k].s]:trials[k]
+const commonQuestions65=[
+ ['Bir işi iki kişi üstlenmiş, öteki iş sahipsiz kalmış.','Eksik kalan işe geçerim.','Kimin neyi üstlendiğini birlikte netleştiririm.','İşleri teslim saatlerine göre yeniden paylaştırırım.'],
+ ['Sana işi öğreten kişi bugün yok. Emin olmadığın bir istek geldi.','Eski örneklere bakarım.','Ekipten birlikte kontrol etmeyi rica ederim.','Önce yanlış yaparsak neyi geri alamayacağımızı belirlerim.'],
+ ['Günün sonunda teslim ettiğin işte küçük bir hata fark ettin.','İlk fırsatta düzeltirim.','Etkilenen kişilere hemen haber veririm.','Hatayı düzeltip tekrarlanmaması için kontrol eklerim.']
+]
+function interviewDraw65(k){return tale65('interview'+k,commonQuestions65.length+2)}
+function interviewPrompt(k,draw=interviewDraw65(k)){
+ return [trials[k],followups[jobs[k].s],...commonQuestions65][draw.index]
 }

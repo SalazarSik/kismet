@@ -6,7 +6,7 @@ gameIcons.push('ball60')
 placesFor.push('Saha')
 scoreLimit.push(10)
 function hoops(){
- modal('Saha 34',hud+'<canvas id="court" aria-label="Topu çembere doğru sürükle ve bırak"></canvas><b id="courtHint">Topu potaya doğru kaydır ve bırak</b>',null,'playing courtGame')
+ modal(gameTitle62(9),hud+'<canvas id="court" aria-label="Topu çembere doğru sürükle ve bırak"></canvas><b id="courtHint">Topu potaya doğru kaydır ve bırak</b>',null,'playing courtGame')
  const canvas=$('court'),x=canvas.getContext('2d')
  const level=pace60(9),travel=[0,27,48,69][level],speed=[0,.82,1.06,1.25][level]
  const hoopAt=(t,n)=>level?180+travel*Math.sin(n*2.1+t*speed):[180,110,251,146,277,77,212,100,245,163][n%10]

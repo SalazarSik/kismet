@@ -20,5 +20,19 @@ Object.assign(art,{
  plane60:'<path fill="#a6d4ff" d="M13 11Q13 2 16 2t3 9l11 8v3l-11-3v5l4 4v2l-7-2-7 2v-2l4-4v-5L2 22v-3z"/><path d="M15 8h2" stroke="#485da7"/><path d="M8 16l3-2m13 2-3-2" stroke="#ee5962" stroke-width="3"/>',
  ticket60:'<path d="M2 6h28v7a3 3 0 0 0 0 6v7H2v-7a3 3 0 0 0 0-6z" fill="#ffdb83"/><path d="M22 7v18" stroke-dasharray="3 3"/><path fill="#f96268" d="m13 10 2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z"/>'
 })
+// Shop and perk icons use the same rounded strokes as the map and profile.
+// Navigation always uses the bag. The chest belongs to the Plus product.
+Object.assign(art,{
+ store67:'<path d="M10 12V9a6 6 0 0 1 12 0v3" stroke-width="4.2"/><path d="M10 10V9a6 6 0 0 1 12 0v1" stroke="#ffe173" stroke-width="1.6"/><path fill="#ff897b" d="M7 9h18q2 0 2 2l2 15q0 3-3 3H6q-3 0-3-3l2-15q0-2 2-2z"/><path d="M10 9v3m12-3v3"/><path d="M16 13.5l2 3.8 4.4.7-3.2 3.1.8 4.4-4-2.1-4 2.1.8-4.4L9.6 18l4.4-.7z" fill="#ffe173" stroke-width="1.65"/>',
+ chest67:'<rect x="3" y="10" width="26" height="18" rx="3" fill="#a28af1"/><path d="M3 16V12q0-7 7-7h12q7 0 7 7v4z" fill="#8e80dc"/><path d="M7 16v-5q0-3 2-5M25 16v-5q0-3-2-5M7 20v5m18-5v5" stroke="#ffcd5d" stroke-width="2.8"/><rect x="2" y="14" width="28" height="5" rx="1.7" fill="#ffb74b"/><path d="m16 10 2.6 4.9 5.4.8-4 3.9.9 5.4-4.9-2.6-4.9 2.6.9-5.4-4-3.9 5.4-.8z" fill="#ffe471" stroke-width="1.9"/>',
+ adFree67:'<rect x="2" y="5" width="28" height="22" rx="5" fill="#9cceff"/><path d="M12 11v10l9-5z" fill="#fff1bf"/><path d="M4 3l24 26" stroke-width="5"/><path d="M4 3l24 26" stroke="#ff736c" stroke-width="2.8"/>',
+ hourglass67:'<path d="M7 6q0 7 7 10-7 4-7 10h18q0-6-7-10 7-3 7-10z" fill="#cdf1fa"/><path d="M10.5 10h11Q20 13 16 14q-4-1-5.5-4M8 26l8-6 8 6" fill="#ffb94d" stroke="none"/><path d="M16 18v1" stroke="#ffb345" stroke-width="2"/><rect x="4" y="2" width="24" height="5" rx="2" fill="#ae99ed"/><rect x="4" y="25" width="24" height="5" rx="2" fill="#ae99ed"/>',
+ invest67:'<path fill="#8ad9b3" d="M2 14 11 5l5 5 5-5-3-3h11v11l-3-3-10 10-5-5-5 5z"/><circle cx="19" cy="21" r="9" fill="#ffcb4d"/><path d="M17 16v10q6 0 6-6m-9 1 6-3m-6 6 6-3" stroke-width="1.65"/>',
+ boost67:'<rect x="5" y="5" width="22" height="25" rx="6" fill="#79d9c0"/><rect x="10" y="2" width="12" height="5" rx="2" fill="#bbebef"/><path d="m16 10-7 10h6l-1 7 9-11h-6l2-6z" fill="#ffe173" stroke-width="1.9"/>',
+ coach67:'<rect x="5" y="5" width="22" height="25" rx="3" fill="#78b5fc"/><rect x="8" y="9" width="16" height="18" rx="1.6" fill="#fff6d9" stroke="none"/><rect x="10" y="2" width="12" height="7" rx="2" fill="#ffbb61"/><path d="m11 18 3 3 7-7" stroke="#277765" stroke-width="2.7"/>',
+ pen67:'<path d="M10 18 23 3q2-2 4 0l2 2q2 2 0 4L14 22z" fill="#c6a7ff"/><path d="M11 15 5 18 2 30l12-3 3-6z" fill="#ffce64"/><path d="m3 29 6-6m2-11 9 9m-6-2 6-6"/><circle cx="9.6" cy="22.5" r="1" fill="#302941"/>',
+ gift67:'<path d="M16 11C2 12 4 1 9 3q4 1 7 8C30 12 28 1 23 3q-4 1-7 8z" fill="#ffcf54"/><rect x="5" y="13" width="22" height="16" rx="2" fill="#ff7883"/><rect x="2.5" y="10" width="27" height="7" rx="2" fill="#ff9694"/><path d="M13 10h6v19h-6z" fill="#ffdb73"/>',
+ crown67:'<path d="M6 24 2 8l8 6 6-11 6 11 8-6-4 16z" fill="#ffd45d"/><path d="m16 13 3 4-3 4-3-4z" fill="#76d9e9" stroke-width="1.6"/><rect x="5" y="23" width="22" height="5" rx="2" fill="#ffad4b"/><path d="M8 18v1m16-1v1" stroke="#fff5bd"/>'
+})
 const jobIcon=j=>['cafe','van60','design60','code60','lab60','shop','chef60','mic60','ball60','sea','money','home','school','van60','people','tool60','cinema60','code60','bell60','park','medic60','law60','money','tool60','home','auto60','pad','plane60'][j]||'work'
 const jobArt60=(j,size)=>i(jobIcon(j),size)

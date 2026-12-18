@@ -68,7 +68,7 @@ function dynastyProfile59(){
  if(past.length)body+='<div class="lineage59">'+past.map((a,k)=>
   '<div class="row">'+avatar(cleanLook({appearance:a.appearance,face:0}),a.age,42)+
   '<div class="fill"><b>'+esc(a.name)+'</b><small>'+a.year+' · '+a.age+' yaş · '+esc(a.job||'')+'</small><small>Miras · '+tl(a.legacy)+'</small></div><b>'+(k+1)+'.</b></div>').reverse().join('')+'</div>'
- return fold(sprite58(9,'mini58'),'Hanedan · '+(past.length+1)+'. nesil',h?heirName59()+' · '+tl(h.legacy):past.length?'Aile geçmişi':'Aileni büyüt',body,'family59')
+ return fold(sprite58(9,'mini58'),'Hanedan','',pair('Nesil',past.length+1)+body,'family59')
 }
 function dynastyEnding59(){
  if(!hasHeir59())return familyGuide59()

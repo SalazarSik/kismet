@@ -121,5 +121,5 @@ function schoolBook(){
  const b=g.yearbook52
  if(!b)return ''
  const a=schoolBonuses(b)
- return fold('school','Okul yıllığım',streams[a.stream]+' · '+skills[a.top],pair('Yıldızlar · '+schoolTotals(b).stars,'+'+Math.floor(schoolTotals(b).stars/2)+' bilgi')+(b.campus?report53(b.campus):'')+schoolScenes.map(([title,...rest],j)=>pair((j+6)+' yaş · '+title,schoolText(rest[1+b.picks[j]][1],b))).join(''))
+ return fold('school','Okul yıllığım','',pair(streams[a.stream],skills[a.top])+pair('Yıldızlar · '+schoolTotals(b).stars,'+'+Math.floor(schoolTotals(b).stars/2)+' bilgi')+(b.campus?report53(b.campus):'')+schoolScenes.map(([title,...rest],j)=>pair((j+6)+' yaş · '+title,schoolText(rest[1+b.picks[j]][1],b))).join(''))
 }

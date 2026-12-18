@@ -37,6 +37,40 @@ function nextPitch(){
  const unseen=pool.filter(j=>!g.pitchAfter[j])
  return 'pitch:'+pick(unseen.length?unseen:pool)
 }
+// Only a renewed offer draws a story. The first invitation keeps its introduction.
+// Each row is the new invitation, acceptance, postponement and refusal.
+const followUp65=[
+ [
+  ['Butiğin sahibi vitrinine senin deseni asmış. Üç parçalık bir seri hazırlayalım mı?','Derya vitrin fotoğrafını yolladı. Desenin altına adını yazmışlar.','Derya gelecek yılın numunelerinde sana yer ayırdı.','Derya vitrine kendi çizimlerinden birini koyacak.'],
+  ['Depoda senin aradığın lacivert kumaştan çıktı. İlk koleksiyonu onunla yapalım mı?','Derya kumaşı ayırdı. Ceketin çizimi sende.','Kumaştan bir parça kestiniz. Gelecek yıl aynı tonu arayacaksınız.','Lacivert kumaşı başka bir atölye aldı.'],
+  ['Atölyede bir makine boşa çıktı. Senin koleksiyona başlayalım mı?','Derya makinenin üstüne bir mezura ve senin eskizlerini bıraktı.','Makineyi şimdilik çırak kullanacak. Bir yıl sonra yine konuşacaksınız.','Derya sıradaki tasarımcıyı aradı.']
+ ],
+ [
+  ['Filmin açılışını değiştirdim. Şimdi vapuru görmeden önce duyacağız. O sesi sen kaydeder misin?','Eren ilk on saniyeyi yolladı. Ekran kapkara, sahne sana kalmış.','Eren ses kaydını gelecek yılki çekimlere bıraktı.','Eren filmi iskeledeki kalabalığın görüntüsüyle açacak.'],
+  ['Son vapurun düdüğü kayıtta hâlâ yok. Ekipmanı buldum, iskeleye birlikte inelim mi?','Eren mikrofonu denedi. Kayıtta önce heyecandan atan kalbini duydu.','Eren kayıt cihazını iade etti. Gelecek yıl yeniden kiralayacak.','Eren başka bir sesçiyle anlaştı.'],
+  ['Bir salon kısa filmimizi sordu. Eksik sesleri tamamlayıp filmi beraber yetiştirir miyiz?','Eren ilk gösterim için en arka sırada sana yer ayırdı.','Bu yılki programı pas geçtiniz. Gelecek yıl yeniden başvuracaksınız.','Eren salona başka bir kısa filmini önerdi.']
+ ],
+ [
+  ['Eski gezi teknesinin dümenini buldum. Tekneyi birlikte ayağa kaldıralım mı?','İlyas Usta dümeni tezgâha koydu. Üstünde eski kaptanın baş harfleri var.','Usta dümeni depoya kaldırdı. Gelecek yıl yine arayacak.','Usta tekneyi komşu tersaneye devretti.'],
+  ['Tersanede kızağa yer açıldı. O tekneyi artık suya indirelim mi?','Usta ilk iş sana teknenin anahtarını verdi.','Usta kızağı başka bir tekneye ayırdı. Sıra seneye sizde.','Teknenin sahibi onarım için başka bir ekip buldu.'],
+  ['Yelken kulübü bizim tekneye talip. Bakımını üstlenir misin?','Usta sana kulübün istek listesini gönderdi. En başta sağlam bir yüzme merdiveni var.','Kulüp bir yıllığına tekne kiralayacak. Sonra tekrar görüşeceksiniz.','Usta işi kendi ekibiyle yapacak.']
+ ],
+ [
+  ['Turnuva kayıtları açıldı. Bu sene seçmeleri sen yönetir misin?','Buse sana bir düdük verdi. Takım ilk düdükte sahaya doldu.','Buse gelecek yılın kayıt tarihini takvimine ekledi.','Buse bu yıl takımı kendisi çalıştıracak.'],
+  ['Mahallede bir takım daha kurulmuş. Bizimkileri derbiye hazırlar mısın?','Buse rakibin maç görüntülerini yolladı. Kamerayı tutan kişi de tezahürat yapmış.','Bu derbiyi tribünden izleyeceksin. Seneye yeniden konuşacaksınız.','Buse antrenör ilanını sahanın kapısına astı.'],
+  ['Bu kez takım tamam, antrenör eksik. Kenarda seni görelim mi?','Buse taktik tahtasını getirdi. Mıknatıslardan biri kayıp, yerine şişe kapağı koydunuz.','Buse bir yıllığına başka bir antrenörle anlaştı.','Takımdakiler antrenörlerini oylamayla seçti.']
+ ],
+ [
+  ['Kapanışta ne kaldığını artık herkes tek tek arayıp soruyor. Şu uygulamayı yapalım mı?','Metin ilk deneme için sana bir kasa domatesin fotoğrafını gönderdi.','Metin bir yıl daha telefondan sipariş alacak.','Metin kalan ürünleri mahallenin mesaj grubuna yazacak.'],
+  ['Yan sıradaki pazarcılar da uygulamayı istiyor. Tezgâhları beraber gezer miyiz?','Metin seni pazarın en kalabalık sırasındaki esnafla tanıştırdı.','Esnaf gelecek yıla kadar günlük satışları not edecek.','Esnaf ortak bir sipariş hattı açmaya karar verdi.'],
+  ['Dün pazar dağıldıktan sonra üç kasa çilek kaldı. Mahalleye haber verecek sistemi kuralım mı?','Metin boş bir defter getirdi. İlk sayfaya dünkü çilekleri yazdınız.','Metin gelecek yılki çilek mevsiminde seni arayacak.','Metin kapanış indirimini tezgâhta duyuracak.']
+ ],
+ [
+  ['Eski fotoğrafın arkasındaki tarihi okuyabildim. Aydos’a çıkıp bugünkü hâlini çekelim mi?','Arkadaşın büyüteçle çektiği tarihi gönderdi. Hemen altında silik bir imza var.','Aynı ışığı yakalamak için gelecek yılın bu gününe sözleştiniz.','Arkadaşın eski kareyi sahibine geri verdi.'],
+  ['Sahildeki sergide bize bir duvar ayırdılar. O eski manzaranın peşine düşüyor muyuz?','Sergi duvarının ölçüleri geldi. İki büyük baskı tam sığıyor.','Duvarı bu yıl başka bir grup kullanacak. Seneye yine başvuracaksınız.','Arkadaşın sergiye kendi portrelerini götürecek.'],
+  ['Fotoğraftaki tepeyi tanıyan birini buldum. Tarif ettiği patikayı deneyelim mi?','Arkadaşın rotayı çizdi. Başlangıç noktası tek başına duran bir çınar.','Yol tarifini sakladınız. Bir yıl sonra yeniden buluşacaksınız.','Fotoğraf grubundan iki kişi patikayı araştırmayı üstlendi.']
+ ]
+]
 function pitchInfo(j){
  if(!canPitch(j))return null
  const [title,repeat,legs]=circuits[j]
@@ -48,27 +82,28 @@ function pitchInfo(j){
   ['Metin · Pazar esnafı',true,'shop','Her akşam kasalar dolusu ürün elimizde kalıyor. Mahalledekiler kapanışa yakın ne kaldığını telefondan görebilse nasıl olur? Bunu beraber deneyelim mi?','Metin ilk deneme için üç tezgâh buldu. Biri hâlâ siparişlerini kâğıt peçeteye yazıyor.','Metin şimdilik tezgâhın önüne bir kara tahta koymaya karar verdi.'],
   [names[3]+' · Fotoğraf grubu',false,'people','Bir sahafta İstanbul’un eski bir fotoğrafını buldum. Aynı açıdan bugünkü hâlini çekip iki kareyi yan yana sergilemek istiyorum. Aydos’a beraber çıkar mıyız?','“Fotoğrafın arkasına da bak” diye bir mesaj daha geldi. Kurşun kalemle çizilmiş küçük bir kroki var.','Arkadaşın bu kez tek başına yola çıkacak. İlk baskıyı sana göstermeye söz verdi.']
  ][j]
- const delayed=g.pitchAfter[j]>0
+ const draw=g.pitchAfter[j]>0?tale65('delay'+j,3):null
+ const [invite,accept,wait,decline]=draw?followUp65[j][draw.index]:[ask,yes,'“'+title+'” için bir yıl sonra yeniden konuşmak üzere sözleştiniz.',no]
  const route=legs.map(([area])=>town(area)).join(' → ')
  return {
   pitch:j,channel:call?'Gelen arama':'Yeni mesaj',person:j===5?3:null,icon,title:sender,
-  text:'“'+(delayed?'Geçen konuştuğumuz iş için tekrar haber vereyim dedim. ':'')+ask+'”',
+  text:'“'+invite+'”',tale65:draw,
   offer:'<div class="pitch"><strong>'+title+'</strong><small>'+route+'</small><b>Tamamlayınca '+tl(legs[2][4])+' · '+repeat+'</b></div>',
   choices:[
-   {label:'Teklifi kabul et',msg:yes+' “'+title+'” projelerine eklendi. İlk durak '+town(legs[0][0])+'.',f:()=>mark('acceptedProject'+j)},
-   {label:'Bir yıl ertele',msg:'“'+title+'” için bir yıl sonra yeniden konuşmak üzere sözleştiniz.',f:()=>{g.pitchAfter[j]=g.turn+4}},
-   {label:'Kalıcı olarak reddet',msg:'“'+title+'” teklifini geri çevirdin. '+no,f:()=>mark('declinedProject'+j)}
+   {label:'Teklifi kabul et',msg:accept+' “'+title+'” projelerine eklendi. İlk durak '+town(legs[0][0])+'.',f:()=>mark('acceptedProject'+j)},
+   {label:'Bir yıl ertele',msg:wait,f:()=>{g.pitchAfter[j]=g.turn+4}},
+   {label:'Kalıcı olarak reddet',msg:'“'+title+'” teklifini geri çevirdin. '+decline,f:()=>mark('declinedProject'+j)}
   ]
  }
 }
 function projectList(){
  const order=circuits.map((_,j)=>j).filter(projectOpen)
- if(!order.length)return '<div class="emptyProjects">'+i('briefcase-business',30)+'<strong>Teklif bekleniyor</strong><small>İş, beceri ve çevre yeni kapılar açar.</small></div>'
+ if(!order.length)return '<div class="emptyProjects">'+i('briefcase-business',30)+'<strong>Teklif bekleniyor</strong></div>'
  const priority=j=>g.trips[j]===3?2:g.trips[j]>0?0:1
  return order.sort((a,b)=>priority(a)-priority(b)).map(j=>{
   const [title,repeat,legs]=circuits[j],done=g.trips[j],d=legs[Math.min(2,done)][0]
-  const status=done===3?i('circle-check',14)+' Tamamlandı':done?done+'/3 · '+town(d):'Başla · '+town(d)
-  const info=done===3?repeat+' · '+town(d):legs.map(l=>town(l[0])).join(' → ')+' · '+tl(legs[2][4])
+  const status=(done===3?i('circle-check',14)+' ':'')+town(d)
+  const info=done===3?repeat+' · '+tl(Math.floor(legs[2][4]*.32)):tl(legs[2][4])
   return btn('<span class="fill"><span class="between"><strong>'+title+'</strong><b>'+status+'</b></span><small>'+info+'</small></span>'+i('chevron-right',16),()=>{
    if(d!==g.here)return cross(d,false,project)
    filterBy('');project()

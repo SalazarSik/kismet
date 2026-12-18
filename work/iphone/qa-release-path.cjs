@@ -167,6 +167,22 @@ async function exercise(engine){
   await restart(ctx,dest,previous,slots,true)
   const direct=await ctx.newPage(),imported=await importSave(direct,fresh,v60,fixture)
   if(preview)await update(direct,fresh,v60,preview,imported)
+  if(await direct.evaluate(()=>typeof hasUpdate66==='function')){
+   const notifications=await direct.evaluate(()=>{
+    const initial=g
+    g=readSlot(1);g.event=null
+    renderCity(calendarSeason59());settings()
+    const state=()=>[...document.querySelectorAll('.updateSettings66,.menuFoot .version,.updateLink66')].map(b=>b.classList.contains('pending66'))
+    offer({build:'other',label:'9.9.9'})
+    const ready=state()
+    if($('releaseNotice')||$('pane').innerText.includes('9.9.9'))throw Error('duplicate update prompt')
+    offer({build:currentBuild})
+    const cleared=state()
+    pop.close();g=initial
+    return {ready,cleared}
+   })
+   assert.deepEqual(notifications,{ready:[true,true,true],cleared:[false,false,false]})
+  }
   await restart(ctx,direct,fresh,imported,!!preview)
   assert.equal(await source.evaluate(()=>localStorage.getItem(keyFor(1))),fixture.raw)
   for(const s of [old,previous,fresh])assert.deepEqual(s.rejected,[])

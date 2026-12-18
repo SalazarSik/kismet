@@ -1,4 +1,5 @@
 const art={
+mosque65:'<g stroke-width="1.9"><path fill="#fff1ce" d="M3 29V10h4v19zm22 0V10h4v19z"/><path fill="#74cacc" d="M2 10l3-8 3 8zm22 0 3-8 3 8z"/><path d="M2 14h6m16 0h6M16 5v5"/><path fill="#ffbf5d" d="M18 6a3 3 0 0 1-3-4 3 3 0 1 0 3 4" stroke-width="1.3"/><path fill="#56c7bb" d="M7 19c0-6 4-10 9-10s9 4 9 10Z"/><path fill="#ffe6ba" d="M6 18h20v11H6z"/><path d="M13 29v-4q0-2 3-4 3 2 3 4v4" fill="#4483b6"/><path d="M10 22v2m12-2v2M2 29h28"/></g>',
 sunrise:'<circle cx="16" cy="17" r="11" fill="#ffae45"/><path d="M9 16a7 7 0 0 1 7-6" stroke="#fff3a1"/><path d="M2 19h28v5l-5 4H7l-5-4z" fill="#64cecd"/><path d="M2 23h10m4 1h6m5-2h3M16 1v2M3 6l2 2m23-2-2 2M1 13h2m26 0h2"/>',
 city:'<path fill="#69cbb7" d="M2 8l9-4 10 4 9-4v20l-9 4-10-4-9 4z"/><path fill="#ffeb9d" d="M11 4v20l10 4V8z"/><path fill="#ff7561" d="M23 10q0 5-7 12-7-7-7-12a7 7 0 0 1 14 0"/><circle fill="#fff9eb" cx="16" cy="10" r="2.7"/>',
 people:'<path fill="#8cafff" d="M15 27v-4a7 7 0 0 1 15 0v4z"/><circle cx="22" cy="12" r="5" fill="#ffbe89"/><path fill="#f99885" d="M2 27v-4a9 8 0 0 1 18 0v4z"/><circle cx="11" cy="10" r="6" fill="#ffdc9f"/><path d="M8 24v3m7-3v3"/>',
