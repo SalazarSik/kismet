@@ -2,6 +2,10 @@
 
 [**İstanbul'da hayatına başla**](https://salazarsik.github.io/kismet/)
 
+[**Unity deneme sürümünü aç**](https://salazarsik.github.io/kismet/unity/) · iPhone'da Safari üzerinden **Paylaş → Ana Ekrana Ekle** ile **Kısmet Test** simgesini oluştur. İlk açılışta indirme bitene kadar internete bağlı kal. Denemeler için sol üstten **Mini oyunlar**'ı aç.
+
+Unity ve klasik sürüm kayıtları ayrıdır. Yerel sunucudan geçiyorsan bilgisayarı kapatmadan önce eski oyunda **Kayıtlarım → ⋯ → Yedek indir** ile kaydını sakla. Yeni simgeden **Kayıt yükle** ile içe aktar.
+
 Mevsimlik hayat simülasyonu. Karakterini oluştur, okulda seçimler yap, bir meslek edin ve İstanbul'da kendi hikâyeni yaşa.
 
 ## iPhone'da oyna

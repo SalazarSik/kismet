@@ -31,6 +31,8 @@ jobs:
           cd "outputs/Kismet-$version-PWA"
           mkdir ../pages
           cp index.html oyun.bin surum.json manifest.webmanifest sw.js kismet-180.png kismet-192.png kismet-512.png ../pages/
+      - name: Unity deneme sürümünü ayrı bir adreste hazırla
+        run: node work/unity-pages.cjs
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: outputs/pages

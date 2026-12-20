@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="640" height="186" viewBox="0 0 640 186">
+<defs>
+ <linearGradient id="paper" x1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#fffbe6"/><stop offset="1" stop-color="#ffdc85"/></linearGradient>
+ <linearGradient id="trail" x1="0" x2="0" y2="1"><stop stop-color="#fff7a7"/><stop offset=".46" stop-color="#ffc543"/><stop offset="1" stop-color="#f28b20"/></linearGradient>
+ <g id="type">
+  <path d="M29 42Q29 35 37 34L64 30Q70 30 70 36L68 73L100 30Q104 24 112 24L140 22Q147 22 142 29L98 82C117 108 127 132 168 143C198 151 230 147 263 144C245 155 218 164 182 164C124 164 96 138 74 107L66 116L65 139Q65 145 59 146L30 151Q23 152 24 144Z"/>
+  <path d="M154 27Q154 21 160 21L187 19Q194 18 193 25L188 123Q188 129 182 130L154 133Q148 134 149 127Z"/>
+  <path d="M288 27L278 44Q276 48 271 46C261 41 241 39 241 46C240 57 291 52 289 86C288 112 266 127 239 127Q216 127 199 116Q196 114 199 109L209 92Q211 89 216 91C228 97 249 100 250 91C251 82 201 84 202 51C203 27 223 12 252 12Q274 12 287 20Q291 22 288 27Z"/>
+  <path d="M300 19Q300 13 306 13L331 13Q336 13 339 18L360 60L384 20Q387 15 392 15L419 16Q425 16 425 22L423 120Q423 126 417 126L392 125Q386 125 386 119L387 75L366 106Q360 115 354 106L336 74L333 117Q333 123 327 123L301 123Q295 123 295 117Z"/>
+  <path d="M437 24Q437 18 443 18L515 24Q521 25 520 31L518 48Q517 54 511 53L472 50L472 62L503 65Q509 65 508 71L507 85Q507 90 501 90L471 87L470 101L510 105Q516 106 515 112L514 130Q514 136 508 135L439 128Q433 127 433 121Z"/>
+  <path d="M532 26L614 38Q621 39 620 46L617 67Q616 72 610 71L588 67L586 145Q586 151 580 150L552 145Q546 144 547 138L550 61L529 58Q524 58 525 52L527 31Q528 26 532 26Z"/>
+ </g>
+</defs>
+<g stroke-linejoin="round" stroke-linecap="round">
+<use xlink:href="#type" fill="#061d55" stroke="#061d55" stroke-width="18" y="9"/>
+<use xlink:href="#type" fill="#061d55" stroke="#061d55" stroke-width="17"/>
+<use xlink:href="#type" fill="#f6a03b" stroke="#f6a03b" stroke-width="2" y="5"/>
+<use xlink:href="#type" fill="url(#paper)" stroke="#fff9e5" stroke-width="2"/>
+<path fill="url(#trail)" stroke="#061d55" stroke-width="5" d="M341 144Q466 128 589 170Q454 148 341 154ZM306 127Q309 145 334 148Q311 151 306 172Q302 151 280 148Q302 145 306 127Z"/>
+</g></svg>

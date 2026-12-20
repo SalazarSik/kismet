@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Kısmet · İstanbul",
+  "short_name": "Kısmet Test",
+  "lang": "tr",
+  "description": "İstanbul’da bir hayat kur. Kısmet’in mobil deneme sürümü.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0b3891",
+  "background_color": "#08285e",
+  "icons": [
+    {"src": "./kismet-192.png", "type": "image/png", "sizes": "192x192"},
+    {"src": "./kismet-512.png", "type": "image/png", "sizes": "512x512"}
+  ]
+}
