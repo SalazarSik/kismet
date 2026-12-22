@@ -4,9 +4,9 @@ const shellRevision = 7;
 const root = self.registration.scope;
 const prefix = "kismet-unity:" + root + "|";
 const buildFiles = [
-  "4b07fcbba52d130c6d7642d2370758c5.loader.js", "4d5500c40b631adfac13119933bf998d.framework.js", "6c12e1fd2d2ca1ff02db4c8d47823a94.data", "7848af75b6e64276a26b9fb2bad77496.wasm",
+  "8b69dd5546e83751f467ac5e0b9eec6a.loader.js", "ba98a31b2b1105b749f45289e52ffbc6.framework.js", "1e468fa0139e31c8d37e5d9fec2be639.data", "43fd6fa80d562d4db5b5ba3d0a191475.wasm",
 ];
-const cacheName = prefix + shellRevision + "|0.7.1|" + buildFiles.join("|");
+const cacheName = prefix + shellRevision + "|0.7.3|" + buildFiles.join("|");
 const urls = [
   "index.html", "manifest.webmanifest", "kismet.svg", "istanbul.webp",
   "kismet-180.png", "kismet-192.png", "kismet-512.png",
