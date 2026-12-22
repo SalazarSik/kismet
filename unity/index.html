@@ -64,6 +64,19 @@
       max-width: min(92vw, 350px); padding: 10px 16px; font-size: 14px;
       background: #06275af2; border-radius: 16px; text-align: center;
     }
+    #updatePanel {
+      position: fixed; z-index: 3; top: calc(env(safe-area-inset-top, 0px) + 10px);
+      left: 50%; transform: translateX(-50%); width: min(94vw, 364px);
+      background: #08285efc; border-radius: 22px; padding: 14px 16px;
+      box-shadow: 0 5px 22px #03143455; border: 1px solid #ffffff42;
+    }
+    #updatePanel header { display: flex; align-items: center; justify-content: space-between; gap: 8px }
+    #updateVersion { color: #ffda7c; font-variant-numeric: tabular-nums }
+    #updateDetail { font-size: 13px; line-height: 1.3; margin: 5px 0 12px; color: #d6e6ff }
+    #updatePanel .actions { display: flex; gap: 8px }
+    #updatePanel button { flex: 1; padding: 9px 3px; font-size: 15px; font-weight: 750; touch-action: manipulation }
+    #deferUpdate { background: #254678; color: white }
+    #applyUpdate:disabled { opacity: .8 }
     .rotate { display: none }
     @media (orientation: landscape) and (pointer: coarse) and (max-height: 580px) {
       .rotate { display: grid; place-items: center; text-align: center; position: fixed; inset: 0; padding: 30px; background: #08285e }
@@ -88,6 +101,14 @@
     </section>
   </main>
   <div id="notice" class="toast" role="status" hidden></div>
+  <aside id="updatePanel" aria-labelledby="updateStatus" hidden>
+    <header aria-live="polite"><strong id="updateStatus"></strong><span id="updateVersion"></span></header>
+    <p id="updateDetail"></p>
+    <div class="actions">
+      <button id="deferUpdate">Daha sonra</button>
+      <button id="applyUpdate">Güncelle ve aç</button>
+    </div>
+  </aside>
   <div class="rotate">Oyuna devam etmek için telefonu dik tut.</div>
   <script>
   (() => {
@@ -124,13 +145,13 @@
     const workerURL = new URL("./sw.js", location.href).href;
     const build = "./Build/";
     const config = {
-      dataUrl: build + "932c34f14790761b83519ddd88919e23.data",
-      frameworkUrl: build + "cc8353a4b372c3a22896eea013f4ec59.framework.js",
-      codeUrl: build + "437fdebe0c2a5d797addf4018a2623d8.wasm",
+      dataUrl: build + "ff8a7045a44ddbd8dd09db53ac206203.data",
+      frameworkUrl: build + "f4fb8b75084134c3f83581e031f9d4c9.framework.js",
+      codeUrl: build + "02afad845b3a10dabe546a4dbca41a86.wasm",
       streamingAssetsUrl: "./StreamingAssets",
       companyName: "Kismet",
       productName: "Kısmet Test",
-      productVersion: "0.7.4",
+      productVersion: "0.7.5",
       devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
       showBanner(message, type) {
         if (type === "error") fail(message);
@@ -164,22 +185,115 @@
     byId("retry").onclick = () => location.reload();
     canvas.addEventListener("webglcontextlost", () => fail("WebGL", "Görüntü durdu. Oyunu yeniden açarak son kaydına dönebilirsin."));
 
+    // An install is complete only after the worker has cached every file.
+    // Never interrupt play on controllerchange (another tab may have updated).
+    function watchUpdates(sw, registration, initial = sw.controller) {
+      const panel = byId("updatePanel"), apply = byId("applyUpdate"), later = byId("deferUpdate");
+      let candidate, version = "", ratio = 0, deferred = false;
+      let requested = false, switching = false, reloading = false, checking = false;
+
+      function reloadOnce() {
+        if (!requested || reloading) return;
+        reloading = true;
+        location.reload();
+      }
+      function activate() {
+        if (switching || candidate.state === "installing") return;
+        switching = true;
+        if (candidate.state === "installed") candidate.postMessage("kismet-activate");
+        // Some WebKit versions delay controllerchange when resuming an app.
+        setTimeout(() => {
+          if (!switching || reloading) return;
+          if (registration.active === candidate && candidate.state === "activated") return reloadOnce();
+          switching = requested = false;
+          render();
+          byId("updateDetail").textContent = "Geçiş tamamlanamadı. Tekrar deneyebilirsin.";
+        }, 10000);
+      }
+      function render() {
+        if (!candidate || deferred) return;
+        const loading = candidate.state === "installing";
+        if (requested && candidate.state === "activated" && sw.controller === candidate) return reloadOnce();
+        byId("notice").hidden = true;
+        byId("updateVersion").textContent = version;
+        byId("updateStatus").textContent = loading ? "Yeni sürüm indiriliyor" :
+          requested ? "Yeni sürüm açılıyor…" : "Güncelleme hazır";
+        byId("updateDetail").textContent = loading ?
+          (requested ? "İnince otomatik açılacak." : "İnerken oynamaya devam edebilirsin.") +
+            (ratio ? "  %" + Math.floor(100 * ratio) : "") :
+          "Oyun yeniden açılır. Son kaydından devam edebilirsin.";
+        apply.disabled = requested;
+        apply.textContent = requested ? (loading ? "Bekleniyor…" : "Açılıyor…") : "Güncelle ve aç";
+        later.hidden = requested && !loading;
+        later.textContent = requested ? "Vazgeç" : "Daha sonra";
+        panel.hidden = false;
+        if (requested && !loading) activate();
+      }
+      function watch(worker) {
+        if (!worker || worker === initial || worker === candidate || switching) return;
+        candidate = worker;
+        version = "";
+        ratio = 0;
+        deferred = requested = false;
+        worker.addEventListener("statechange", () => {
+          if (worker !== candidate) return;
+          if (worker.state === "redundant") {
+            panel.hidden = true;
+            candidate = null;
+            switching = requested = false;
+            toast("Güncelleme indirilemedi. Mevcut sürümle devam edebilirsin.");
+            watch(registration.waiting);
+          } else render();
+        });
+        worker.postMessage("kismet-version");
+        render();
+      }
+      sw.addEventListener("message", event => {
+        if (event.source !== candidate) return;
+        if (event.data?.type === "kismet-install") ratio = event.data.ratio;
+        else if (event.data?.type !== "kismet-version") return;
+        version = event.data.version;
+        render();
+      });
+      sw.addEventListener("controllerchange", () => {
+        watch(sw.controller);
+        render();
+      });
+      registration.addEventListener("updatefound", () => watch(registration.installing));
+      apply.onclick = () => { requested = true; render(); };
+      later.onclick = () => {
+        if (requested) { requested = false; render(); }
+        else { deferred = true; panel.hidden = true; }
+      };
+      async function check() {
+        if (document.hidden || checking || switching) return;
+        deferred = false;
+        watch(registration.installing || registration.waiting || registration.active);
+        if (candidate) return render();
+        if (!navigator.onLine) return;
+        checking = true;
+        toast("Güncelleme kontrol ediliyor…");
+        try {
+          await registration.update();
+          watch(registration.installing || registration.waiting);
+          if (!candidate) byId("notice").hidden = true;
+        } catch {
+          if (!candidate) toast("Güncellemeler kontrol edilemedi.");
+        } finally { checking = false; }
+      }
+      document.addEventListener("visibilitychange", check);
+      window.addEventListener("online", check);
+      window.addEventListener("pageshow", e => { if (e.persisted) check(); });
+      check();
+    }
     async function prepareOffline() {
       if (!("serviceWorker" in navigator) || !window.isSecureContext) return false;
       const sw = navigator.serviceWorker;
-      const registered = await sw.register(workerURL, { scope: "./", updateViaCache: "none" });
       if (sw.controller?.scriptURL === workerURL) {
-        // Finish an existing play session before switching to the next complete build.
-        const ready = () => toast("Güncelleme hazır. Oyunu kapatıp yeniden aç.");
-        if (registered.waiting) ready();
-        const watch = () => {
-          const next = registered.installing;
-          next?.addEventListener("statechange", () => { if (next.state === "installed") ready(); });
-        };
-        watch();
-        registered.addEventListener("updatefound", watch);
-        return true;
+        const active = await sw.getRegistration("./");
+        if (active) { watchUpdates(sw, active); return true; }
       }
+      const registered = await sw.register(workerURL, { scope: "./", updateViaCache: "none" });
       byId("status").textContent = "Oyun indiriliyor";
       const report = event => {
         if (event.source?.scriptURL === workerURL && event.data?.type === "kismet-install") {
@@ -200,7 +314,9 @@
           first.addEventListener("statechange", check);
           check();
         });
-        return first.state === "activated";
+        if (first.state !== "activated") return false;
+        watchUpdates(sw, registered, first);
+        return true;
       } finally {
         sw.removeEventListener("message", report);
       }
@@ -219,7 +335,7 @@
       byId("status").textContent = "İstanbul hazırlanıyor";
       progress(credit);
       const script = document.createElement("script");
-      script.src = build + "4389a5a793648df4395a6f32fc11dd51.loader.js";
+      script.src = build + "4a5e16076d07ec168a86e0f994d8ef19.loader.js";
       await new Promise((resolve, reject) => {
         script.onload = resolve;
         script.onerror = reject;

@@ -1,12 +1,13 @@
 // Hashed Unity filenames distinguish builds even if the marketing version stays the same.
 // Increment shellRevision when changing only the surrounding HTML or static assets.
-const shellRevision = 7;
+const shellRevision = 8;
+const version = "0.7.5";
 const root = self.registration.scope;
 const prefix = "kismet-unity:" + root + "|";
 const buildFiles = [
-  "4389a5a793648df4395a6f32fc11dd51.loader.js", "cc8353a4b372c3a22896eea013f4ec59.framework.js", "932c34f14790761b83519ddd88919e23.data", "437fdebe0c2a5d797addf4018a2623d8.wasm",
+  "4a5e16076d07ec168a86e0f994d8ef19.loader.js", "f4fb8b75084134c3f83581e031f9d4c9.framework.js", "ff8a7045a44ddbd8dd09db53ac206203.data", "02afad845b3a10dabe546a4dbca41a86.wasm",
 ];
-const cacheName = prefix + shellRevision + "|0.7.4|" + buildFiles.join("|");
+const cacheName = prefix + shellRevision + "|" + version + "|" + buildFiles.join("|");
 const urls = [
   "index.html", "manifest.webmanifest", "kismet.svg", "istanbul.webp",
   "kismet-180.png", "kismet-192.png", "kismet-512.png",
@@ -20,7 +21,8 @@ async function cacheFile(cache, url) {
   }
   if (url === urls[0]) {
     const html = await response.clone().text();
-    if (!buildFiles.every(name => html.includes(name))) throw Error("Farklı oyun sürümü");
+    if (!html.includes('productVersion: "' + version + '"') ||
+        !buildFiles.every(name => html.includes(name))) throw Error("Farklı oyun sürümü");
   }
   await cache.put(url, response);
 }
@@ -46,7 +48,7 @@ self.addEventListener("install", event => event.waitUntil((async () => {
     await cacheFile(cache, url);
     const ratio = ++count / urls.length;
     for (const client of windows) {
-      if (client.url.startsWith(root)) client.postMessage({type: "kismet-install", ratio});
+      if (client.url.startsWith(root)) client.postMessage({type: "kismet-install", version, ratio});
     }
   }));
   if (files.some(file => file.status === "rejected")) {
@@ -56,6 +58,7 @@ self.addEventListener("install", event => event.waitUntil((async () => {
 })()));
 
 self.addEventListener("message", event => {
+  if(event.data==="kismet-version") event.source?.postMessage({type:"kismet-version", version});
   if(event.data==="kismet-activate") event.waitUntil(self.skipWaiting());
 });
 self.addEventListener("activate", event => event.waitUntil((async () => {
