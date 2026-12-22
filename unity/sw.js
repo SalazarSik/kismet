@@ -1,11 +1,11 @@
 // Hashed Unity filenames distinguish builds even if the marketing version stays the same.
 // Increment shellRevision when changing only the surrounding HTML or static assets.
 const shellRevision = 8;
-const version = "0.7.7";
+const version = "0.7.8";
 const root = self.registration.scope;
 const prefix = "kismet-unity:" + root + "|";
 const buildFiles = [
-  "1d5a8596d83038c3c09405d12055feb9.loader.js", "466252bce6605c5e76e7f103779e8a67.framework.js", "117254af216c7f63b5a740da7e4c1dc4.data", "4e36c269c5ed5d3f5d3f47fbe4436dd9.wasm",
+  "15e8981c5dfc234a3e162d7c42fb5f3f.loader.js", "bcf51f50cacee8f749cb977f8af9c287.framework.js", "c8241fc2d2e953871c44b3635b37d4e4.data", "78f16050c860a925231069234524ba03.wasm",
 ];
 const cacheName = prefix + shellRevision + "|" + version + "|" + buildFiles.join("|");
 const urls = [
