@@ -145,13 +145,13 @@
     const workerURL = new URL("./sw.js", location.href).href;
     const build = "./Build/";
     const config = {
-      dataUrl: build + "b43140dfd037952fb519cf7d9fb3ddd5.data",
-      frameworkUrl: build + "be3922e126f9963c68aaf9a4afd6ee7e.framework.js",
-      codeUrl: build + "770a1dafd6b6b569a456d815fec6fcfb.wasm",
+      dataUrl: build + "1dfc5a88e8cbc3085fd61581db11458d.data",
+      frameworkUrl: build + "8a4dfc1db4c89c3643d964d61c2b9e82.framework.js",
+      codeUrl: build + "6f224674eb263f51fb022ebafc491e93.wasm",
       streamingAssetsUrl: "./StreamingAssets",
       companyName: "Kismet",
       productName: "Kısmet Test",
-      productVersion: "0.8.0",
+      productVersion: "0.8.3",
       devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
       showBanner(message, type) {
         if (type === "error") fail(message);
@@ -335,7 +335,7 @@
       byId("status").textContent = "İstanbul hazırlanıyor";
       progress(credit);
       const script = document.createElement("script");
-      script.src = build + "5555ed47feebcb9c6d6bf7b9d7046c30.loader.js";
+      script.src = build + "23bd58c4e74e55fdb9b6e66b163675a3.loader.js";
       await new Promise((resolve, reject) => {
         script.onload = resolve;
         script.onerror = reject;
